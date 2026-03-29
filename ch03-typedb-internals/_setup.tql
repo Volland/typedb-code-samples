@@ -1,0 +1,161 @@
+# _setup.tql — Chapter 3: TypeDB Internals
+# Auto-generated setup providing all types needed by chapter blocks.
+#
+# This chapter has many independent schema blocks demonstrating different
+# concepts. This file provides a superset of all types so that query blocks
+# can find the types they reference.
+
+define
+
+# ── Attribute types ──────────────────────────────────────────────────────────
+
+attribute name, value string;
+attribute email, value string;
+attribute headquarters, value string;
+attribute budget, value integer;
+attribute birth-date, value string;
+attribute age, value integer;
+attribute version, value integer;
+attribute matriculation-number, value string;
+attribute department, value string;
+attribute configuration, value string;
+attribute error, value string;
+attribute config-version, value integer;
+attribute status, value string;
+attribute id, value string;
+
+# ── Entity types ─────────────────────────────────────────────────────────────
+
+entity person,
+  owns name,
+  owns email,
+  owns birth-date,
+  owns budget,
+  plays employment:employee,
+  plays employment:employer,
+  plays parent:child,
+  plays parent:parent,
+  plays participant:attendee,
+  plays named-entity:has-name,
+  plays friendship:person,
+  plays direct-contact:contacted,
+  plays recommendation:recommender,
+  plays recommendation:item;
+
+entity student sub person,
+  owns matriculation-number;
+
+entity teacher sub person,
+  owns department;
+
+entity company,
+  owns name,
+  owns headquarters,
+  plays employment:employer,
+  plays participant:attendee;
+
+entity event,
+  owns name,
+  plays participant:host;
+
+entity living-thing,
+  owns age;
+
+entity animal sub living-thing,
+  plays predation:prey,
+  plays predation:predator;
+
+entity product,
+  plays named-entity:has-name;
+
+entity location,
+  plays named-entity:has-name;
+
+entity agent,
+  owns name,
+  owns id,
+  owns error,
+  owns config-version,
+  plays recommendation:recommender,
+  plays recommendation:item,
+  plays coordination:leader,
+  plays coordination:collaborator,
+  plays belongs-to:agent;
+
+entity ai-agent sub agent,
+  owns version,
+  plays agent-relation:training-data-source,
+  plays agent-relation:deployment;
+
+entity training-data,
+  plays agent-relation:training-data-source;
+
+entity environment,
+  owns name;
+
+entity organization,
+  owns name,
+  owns status,
+  plays belongs-to:organization;
+
+# ── Relation types ───────────────────────────────────────────────────────────
+
+relation employment,
+  relates employee,
+  relates employer;
+
+relation parent,
+  relates child,
+  relates parent;
+
+relation account-holder,
+  relates accountant,
+  relates account,
+  plays restricted-account:account;
+
+relation restricted-account,
+  relates account,
+  relates budget-limit;
+
+relation participation,
+  relates attendee,
+  relates host;
+
+relation predation,
+  relates predator,
+  relates prey;
+
+relation named-entity,
+  relates has-name;
+
+relation friendship,
+  relates person;
+
+relation direct-contact,
+  relates contacted;
+
+relation recommendation,
+  relates recommender,
+  relates item;
+
+relation agent-relation,
+  relates training-data-source,
+  relates deployment;
+
+relation deployment,
+  relates agent,
+  relates environment;
+
+relation coordination,
+  relates leader,
+  relates collaborator;
+
+relation belongs-to,
+  relates agent,
+  relates organization;
+
+# ── Alias for participant (block 11) ────────────────────────────────────────
+
+relation participant,
+  relates attendee,
+  relates host;

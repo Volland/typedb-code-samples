@@ -1,0 +1,14 @@
+# Source: manuscript/01-typedb-vs-world.md:398
+# Chapter: Chapter 1: TypeDB vs the World: Why Existing Databases Fall Short
+# Block: 4 | Type: schema
+define
+  entity doctor,
+    owns person-name,
+    owns person-age,
+    plays prescription:prescriber;
+
+  entity surgeon sub doctor,
+    owns surgical-hours;
+
+  entity general-practitioner sub doctor,
+    owns patient-limit;

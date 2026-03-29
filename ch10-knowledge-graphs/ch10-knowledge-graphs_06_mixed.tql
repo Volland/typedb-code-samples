@@ -1,0 +1,99 @@
+# Source: manuscript/10-knowledge-graphs.md:345
+# Chapter: Chapter 6: Knowledge Graphs and Why TypeDB Is Built for Them
+# Block: 6 | Type: mixed
+define
+
+  # Core entities
+  entity customer,
+    owns customer-id,
+    owns customer-name,
+    owns customer-email,
+    owns registration-date;
+
+  entity product,
+    owns product-id,
+    owns product-name,
+    owns product-price,
+    owns product-category;
+
+  entity order,
+    owns order-id,
+    owns order-date,
+    owns order-status;
+
+  entity supplier,
+    owns supplier-id,
+    owns supplier-name,
+    owns supplier-location;
+
+  # Attributes
+  attribute customer-id, value string;
+  attribute customer-name, value string;
+  attribute customer-email, value string;
+  attribute registration-date, value datetime;
+
+  attribute product-id, value string;
+  attribute product-name, value string;
+  attribute product-price, value double;
+  attribute product-category, value string;
+
+  attribute order-id, value string;
+  attribute order-date, value datetime;
+  attribute order-status, value string;
+
+  attribute supplier-id, value string;
+  attribute supplier-name, value string;
+  attribute supplier-location, value string;
+
+  # Relations
+  relation places-order,
+    relates placing-customer,
+    relates placed-order;
+
+  relation contains-item,
+    relates containing-order,
+    relates contained-product,
+    owns item-quantity;
+
+  relation supplies,
+    relates supplying-supplier,
+    relates supplied-product;
+
+  relation inventory,
+    relates stocked-product,
+    relates stocking-supplier,
+    owns stock-level;
+
+  attribute item-quantity, value integer;
+  attribute stock-level, value integer;
+
+  customer plays places-order:placing-customer;
+  order plays places-order:placed-order;
+
+  order plays contains-item:containing-order;
+  product plays contains-item:contained-product;
+
+  supplier plays supplies:supplying-supplier;
+  product plays supplies:supplied-product;
+
+  product plays inventory:stocked-product;
+  supplier plays inventory:stocking-supplier;
+
+  # In TypeDB 3.0, inference rules are expressed as functions:
+
+  fun high_demand_products($customer: customer) -> { product }:
+    match
+      $product isa product;
+      $order isa order;
+      $ci isa contains-item, links (containing-order: $order, contained-product: $product);
+      $po isa places-order, links (placing-customer: $customer, placed-order: $order);
+    return { $product };
+
+  fun low_inventory_alerts() -> { product, supplier }:
+    match
+      $product isa product;
+      $supplier isa supplier;
+      $inv isa inventory, links (stocked-product: $product, stocking-supplier: $supplier);
+      $inv has stock-level $level;
+      $level < 5;
+    return { $product, $supplier };

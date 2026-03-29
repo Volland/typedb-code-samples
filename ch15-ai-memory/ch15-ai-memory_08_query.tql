@@ -1,0 +1,10 @@
+# Source: manuscript/15-ai-memory.md:791
+# Chapter: Chapter 11: Metagraph Applications in AI Agent Memory
+# Block: 8 | Type: query
+# Find all properties for a person
+match
+  $p isa person, has person-id "p_bob";
+  $hp isa has-property, links (subject: $p, property: $p-prop),
+    has property-value $prop-val;
+  $p-prop isa property, has property-name $prop-name;
+select $prop-name, $prop-val;

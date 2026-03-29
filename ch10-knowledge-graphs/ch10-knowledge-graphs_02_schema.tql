@@ -1,0 +1,27 @@
+# Source: manuscript/10-knowledge-graphs.md:138
+# Chapter: Chapter 6: Knowledge Graphs and Why TypeDB Is Built for Them
+# Block: 2 | Type: schema
+define
+
+  entity supplier,
+    owns supplier-name,
+    owns supplier-location,
+    owns supplier-rating;
+
+  attribute supplier-name, value string;
+  attribute supplier-location, value string;
+  attribute supplier-rating, value double;
+
+  entity product,
+    owns product-name,
+    owns product-price;
+
+  attribute product-name, value string;
+  attribute product-price, value double;
+
+  relation supplies,
+    relates supplier,
+    relates product;
+
+  supplier plays supplies:supplier;
+  product plays supplies:product;

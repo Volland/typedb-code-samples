@@ -1,0 +1,7 @@
+# Source: manuscript/07-typeql-deep-dive.md:728
+# Chapter: Chapter 3: TypeQL Deep Dive and Programmable TypeDB
+# Block: 39 | Type: query
+match
+$person isa person;
+
+fetch { "name": $person.name, "email": $person.email };

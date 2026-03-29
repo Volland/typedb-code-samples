@@ -1,0 +1,15 @@
+# Source: manuscript/15-ai-memory.md:803
+# Chapter: Chapter 11: Metagraph Applications in AI Agent Memory
+# Block: 9 | Type: query
+# For a person property, find the episodes that ground it
+match
+$p isa person, has person-id "p_bob";
+$prop isa property, has property-name "reliable";
+$has-prop isa has-property, links (subject: $p, property: $prop);
+# Find schema that created this property
+$schema-inst isa schema-instance, links (schema: $schema, event: $e);
+$schema isa memory-schema, has schema-name "consistent-delivery";
+# Find the underlying events
+$mem isa memory, links (episode: $e);
+$e isa event, has description $desc;
+select $e, $desc, $schema;

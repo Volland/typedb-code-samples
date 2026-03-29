@@ -1,0 +1,22 @@
+# Source: manuscript/16-semantic-spacetime.md:676
+# Chapter: Chapter 12: Semantic Space-Time in TypeDB: Extra Benefits of Types
+# Block: 16 | Type: query
+match
+  $agent isa learning-agent, has agent-id "mobile-robot-alpha";
+
+  # What did the agent observe?
+  $hpe isa has-property-edge, links (owner: $agent, property-value: $reading),
+    has recorded-at $obs-time;
+  $reading isa sensor-reading,
+    has raw-value $value;
+
+  # What conclusions did it reach?
+  $lt isa leads-to-edge, links (cause: $reading, effect: $conclusion),
+    has causal-strength $strength;
+  $conclusion isa fact,
+    has description $desc,
+    has learned-at $learned;
+
+  $strength > 0.7;
+
+select $agent, $reading, $value, $obs-time, $conclusion, $desc, $strength, $learned;

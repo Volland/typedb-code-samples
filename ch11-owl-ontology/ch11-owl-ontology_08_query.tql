@@ -1,0 +1,8 @@
+# Source: manuscript/11-owl-ontology.md:439
+# Chapter: Chapter 7: OWL Ontology Modeling with TypeDB: A Better Tool for Ontology
+# Block: 8 | Type: query
+# Check for orphaned packages (not in any delivery)
+match
+$p isa package;
+not { (cargo: $p) isa delivery; };
+select $p;

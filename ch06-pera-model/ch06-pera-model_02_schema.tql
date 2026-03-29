@@ -1,0 +1,29 @@
+# Source: manuscript/06-pera-model.md:94
+# Chapter: Chapter 2: The PERA Model: Entities, Relations, and Attributes
+# Block: 2 | Type: schema
+define
+
+entity agent,
+  owns agent-model,
+  owns context-window-size,
+  plays conversation:agent;
+
+entity user,
+  owns username,
+  owns user-id,
+  plays conversation:user;
+
+relation conversation,
+  relates agent,
+  relates user,
+  owns timestamp,
+  owns topic,
+  owns turn-count;
+
+attribute agent-model, value string;
+attribute context-window-size, value integer;
+attribute username, value string;
+attribute user-id, value string;
+attribute timestamp, value datetime;
+attribute topic, value string;
+attribute turn-count, value integer;

@@ -1,0 +1,26 @@
+# Source: manuscript/08-dependent-types.md:388
+# Chapter: Chapter 4: Dependent Types: A Deep Dive
+# Block: 9 | Type: schema
+define
+  entity user,
+    owns email,
+    owns age,
+    plays verified-account:account,
+    plays unverified-account:account;
+
+  attribute email,
+    value string,
+    @regex("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+
+  attribute age,
+    value integer;
+
+  relation verified-account,
+    relates account;
+
+  relation unverified-account,
+    relates account;
+
+  # Note: TypeDB 3.0 uses functions (fun) for derived knowledge.
+  # The constraint that a verified account must have an email
+  # would be enforced via schema constraints or application logic.

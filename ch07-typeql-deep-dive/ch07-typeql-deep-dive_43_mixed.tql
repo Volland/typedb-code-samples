@@ -1,0 +1,17 @@
+# Source: manuscript/07-typeql-deep-dive.md:800
+# Chapter: Chapter 3: TypeQL Deep Dive and Programmable TypeDB
+# Block: 43 | Type: mixed
+define
+
+# Base case: direct connection (1 hop)
+fun network-members($source: person) -> { person }:
+  match
+    $rel1 isa knows, links (knower: $source, known: $target);
+  return { $target };
+
+# Recursive case: hop through intermediary (up to N hops)
+fun network-members($source: person) -> { person }:
+  match
+    let $intermediate in network-members($source);
+    $rel1 isa knows, links (knower: $intermediate, known: $target);
+  return { $target };

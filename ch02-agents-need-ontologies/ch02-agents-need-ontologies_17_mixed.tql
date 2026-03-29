@@ -1,0 +1,57 @@
+# Source: manuscript/02-agents-need-ontologies.md:495
+# Chapter: Chapter 2: Why Agents Need Ontologies
+# Block: 17 | Type: mixed
+define
+  # Attributes
+  attribute account-id, value string;
+  attribute account-status, value string;
+  attribute account-type, value string;
+  attribute regulatory-jurisdiction, value string;
+  attribute daily-limit, value double;
+  attribute per-transaction-limit, value double;
+  attribute monthly-limit, value double;
+  attribute transaction-type, value string;
+  attribute approval-level, value string;
+  attribute threshold-amount, value double;
+
+  # Account and transaction types
+  entity account,
+    owns account-id,
+    owns account-status,
+    owns account-type,
+    owns regulatory-jurisdiction;
+
+  relation transaction,
+    relates initiator,
+    relates recipient,
+    relates account,
+    relates amount,
+    relates timestamp;
+
+  # Limit rules as first-class constraints
+  relation transaction-limit,
+    relates account,
+    owns daily-limit,
+    owns per-transaction-limit,
+    owns monthly-limit;
+
+  # Approval requirements as relationship types
+  relation approval-requirement,
+    relates account,
+    owns transaction-type,
+    owns approval-level,
+    owns threshold-amount;
+
+  entity account,
+    plays transaction:account,
+    plays transaction-limit:account,
+    plays approval-requirement:account;
+
+  # Function: check if a transaction exceeds the daily limit for an account
+  fun exceeds-daily-limit($account: account, $amount: double) -> { boolean }:
+    match
+      $r isa transaction-limit, links (account: $account);
+      $r has daily-limit $limit-value;
+      $amount > $limit-value;
+      let $result = true;
+    return { $result };

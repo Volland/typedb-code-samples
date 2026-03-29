@@ -1,0 +1,7 @@
+# Source: manuscript/08-dependent-types.md:270
+# Chapter: Chapter 4: Dependent Types: A Deep Dive
+# Block: 7 | Type: query
+match
+  $expr = pair(z, s(z));
+  $expr has type $type;
+fetch { $type.* };

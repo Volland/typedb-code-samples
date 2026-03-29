@@ -1,0 +1,10 @@
+# Source: manuscript/02-agents-need-ontologies.md:554
+# Chapter: Chapter 2: Why Agents Need Ontologies
+# Block: 18 | Type: query
+# Agent query: What is the daily transaction limit for this account?
+match
+  $account isa account,
+    has account-id "ACC123";
+  $r isa transaction-limit, links (account: $account);
+  $r has daily-limit $daily-limit;
+select $daily-limit;

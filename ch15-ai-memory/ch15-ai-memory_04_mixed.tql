@@ -1,0 +1,58 @@
+# Source: manuscript/15-ai-memory.md:224
+# Chapter: Chapter 11: Metagraph Applications in AI Agent Memory
+# Block: 4 | Type: mixed
+define
+
+# Memory about memories
+relation memory,
+  relates rememberer,
+  relates episode,
+  owns created-at,
+  owns last-accessed,
+  owns access-count,
+  owns consolidation-level,
+  plays memory-link:from-memory,
+  plays memory-link:to-memory;
+
+# How memories reinforce or contradict each other
+relation memory-link,
+  relates from-memory,
+  relates to-memory,
+  owns link-type,
+  owns strength;
+
+# Memory schemas—patterns in episodic memories
+entity memory-schema,
+  owns schema-id,
+  owns schema-name,
+  owns frequency,
+  plays schema-instance:schema;
+
+relation schema-instance,
+  relates schema,
+  relates event;
+
+# Attributes for meta-memory
+attribute created-at, value datetime;
+attribute last-accessed, value datetime;
+attribute access-count, value integer;
+attribute consolidation-level, value double;
+attribute link-type, value string;
+attribute schema-id, value string;
+attribute schema-name, value string;
+attribute frequency, value integer;
+
+# Memory consolidation function (replaces 2.x rule)
+# Note: In TypeDB 2.x this was a rule; in 3.0, use a function or application logic.
+fun consolidate-episodic-to-semantic($agent: agent) -> { memory, memory }:
+  match
+    $mem1 isa memory, links (rememberer: $agent, episode: $e1);
+    $mem2 isa memory, links (rememberer: $agent, episode: $e2);
+    $e1 has event-id $id1;
+    $e2 has event-id $id2;
+    $id1 != $id2;
+    $int1 isa interaction, links (event: $e1, participant: $same-actor);
+    $int2 isa interaction, links (event: $e2, participant: $same-actor);
+    $link isa memory-link, links (from-memory: $mem1, to-memory: $mem2);
+    $link has link-type "similar-actor";
+  return { $mem1, $mem2 };

@@ -1,0 +1,14 @@
+# Source: manuscript/17-promise-graphs.md:695
+# Chapter: Chapter 13: Promise Graph Theory and TypeDB for Edge AI Agents
+# Block: 13 | Type: schema
+define
+  entity translation-agent sub agent;
+  entity validation-agent sub agent;
+  entity orchestration-agent sub agent;
+
+  entity api-promise sub promise,
+    owns api-endpoint,
+    owns timeout-seconds;
+
+  entity task-coordination-promise sub promise,
+    owns task-id;

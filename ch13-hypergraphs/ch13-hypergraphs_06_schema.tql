@@ -1,0 +1,63 @@
+# Source: manuscript/13-hypergraphs.md:265
+# Chapter: Chapter 9: Hypergraphs and PERA as Natural Hyperedges
+# Block: 6 | Type: schema
+define
+
+  entity patient,
+    owns name,
+    owns patient-id @key,
+    plays trial-enrollment:patient,
+    plays adverse-event:patient;
+
+  entity trial,
+    owns trial-id @key,
+    owns title,
+    owns start-date,
+    owns end-date,
+    plays trial-enrollment:trial;
+
+  entity doctor,
+    owns name,
+    owns license-id @key,
+    plays trial-enrollment:prescriber,
+    plays adverse-event:reporting-physician;
+
+  entity hospital,
+    owns name,
+    owns hospital-id @key,
+    plays trial-enrollment:site;
+
+  entity medication,
+    owns name,
+    owns drug-code @key,
+    plays trial-enrollment:medication;
+
+  entity adverse-event-type,
+    owns event-code @key,
+    owns description,
+    plays adverse-event:event-type;
+
+  relation trial-enrollment,
+    relates patient @card(1..1),
+    relates trial @card(1..1),
+    relates prescriber @card(1..),
+    relates medication @card(1..),
+    relates site @card(0..1);
+
+  relation adverse-event,
+    relates patient @card(1..1),
+    relates event-type @card(1..1),
+    relates reporting-physician @card(1..1),
+    relates enrollment @card(0..1);
+
+  attribute name, value string;
+  attribute patient-id, value string;
+  attribute trial-id, value string;
+  attribute title, value string;
+  attribute start-date, value datetime;
+  attribute end-date, value datetime;
+  attribute license-id, value string;
+  attribute hospital-id, value string;
+  attribute drug-code, value string;
+  attribute event-code, value string;
+  attribute description, value string;

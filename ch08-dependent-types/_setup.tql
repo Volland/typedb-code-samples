@@ -1,0 +1,196 @@
+# _setup.tql — Chapter 8: Dependent Types: A Deep Dive
+# Auto-generated setup providing all types needed by chapter blocks.
+#
+# This chapter has many independent schema blocks. This file provides
+# the superset of all types referenced across all 18 blocks.
+
+define
+
+# ── Attribute types ──────────────────────────────────────────────────────────
+
+attribute name, value string;
+attribute email, value string;
+attribute age, value integer;
+attribute statement, value string;
+attribute reputation, value double;
+attribute reputation-score, value double;
+attribute certification-level, value integer;
+attribute location, value string;
+attribute trust-level, value integer;
+attribute amount, value double;
+attribute rating, value integer;
+attribute id, value string;
+attribute confidence-score, value double;
+
+# ── Entity types ─────────────────────────────────────────────────────────────
+
+entity person,
+  owns name,
+  plays residency:resident,
+  plays parent-of:parent,
+  plays parent-of:child,
+  plays friendship:friend;
+
+entity adult sub person,
+  plays parent-of:parent;
+
+entity child-person sub person,
+  plays parent-of:child;
+
+entity verified-person sub person,
+  plays trusted-friend:trusted-person;
+
+entity city,
+  plays residency:location;
+
+entity company,
+  plays employment:employer;
+
+entity user,
+  owns email,
+  owns age,
+  owns id,
+  owns trust-level,
+  plays verified-account:account,
+  plays unverified-account:account,
+  plays follows-reviewer:viewer,
+  plays access-grant:subject;
+
+entity authenticated-user sub user,
+  plays access-grant:subject;
+
+entity high-level-user sub user,
+  plays approval:authorizer;
+
+entity product,
+  owns name,
+  plays review:subject;
+
+entity action-type,
+  plays access-grant:action;
+
+entity data-resource,
+  plays access-grant:resource;
+
+entity supplier,
+  owns certification-level,
+  plays supply-contract:supplier;
+
+entity certified-supplier sub supplier,
+  plays storage:stored-by;
+
+entity warehouse,
+  owns location,
+  plays storage:warehouse;
+
+entity fact,
+  owns statement,
+  plays sourced-from:fact;
+
+entity source,
+  owns name,
+  plays sourced-from:source;
+
+entity scientist,
+  owns reputation;
+
+entity reputable-scientist sub scientist,
+  plays fact-validation:validator;
+
+entity transaction,
+  owns amount,
+  plays approval:transaction;
+
+# ── Relation types ───────────────────────────────────────────────────────────
+
+relation residency,
+  relates resident,
+  relates location;
+
+relation parent-of,
+  relates parent,
+  relates child;
+
+relation friendship,
+  relates friend;
+
+relation trusted-friend,
+  relates trusted-person;
+
+relation employment,
+  relates employee,
+  relates employer;
+
+relation employment-history,
+  relates employment-instance,
+  relates start-date,
+  relates end-date;
+
+employment plays employment-history:employment-instance;
+person plays employment:employee;
+
+relation verified-account,
+  relates account;
+
+relation unverified-account,
+  relates account;
+
+relation review,
+  relates reviewer,
+  relates subject,
+  owns rating;
+
+verified-account plays review:reviewer;
+verified-account plays follows-reviewer:reviewer;
+verified-account plays fake-review:reviewer;
+verified-account owns reputation-score;
+
+relation tagged-review,
+  relates reviewer,
+  relates subject,
+  relates quality;
+
+relation fake-review,
+  relates reviewer,
+  relates subject;
+
+relation follows-reviewer,
+  relates viewer,
+  relates reviewer;
+
+relation access-grant,
+  relates subject,
+  relates action,
+  relates resource;
+
+relation supply-contract,
+  relates supplier,
+  relates product;
+
+product plays supply-contract:product;
+
+relation storage,
+  relates warehouse,
+  relates product,
+  relates stored-by;
+
+product plays storage:product;
+
+relation verified-supply,
+  relates supplier,
+  relates product;
+
+relation sourced-from,
+  relates fact,
+  relates source;
+
+relation fact-validation,
+  relates validated-fact,
+  relates validator,
+  relates confidence-score;
+
+sourced-from plays fact-validation:validated-fact;
+
+relation approval,
+  relates authorizer,
+  relates transaction;

@@ -1,0 +1,39 @@
+# Source: manuscript/10-knowledge-graphs.md:249
+# Chapter: Chapter 6: Knowledge Graphs and Why TypeDB Is Built for Them
+# Block: 5 | Type: schema
+define
+
+  entity employee,
+    owns employee-id,
+    owns salary;
+
+  entity manager sub employee,
+    owns budget,
+    owns team-size;
+
+  entity contributor sub employee,
+    owns skill-level;
+
+  entity document,
+    owns title,
+    owns created-date;
+
+  entity contract sub document,
+    owns contract-value,
+    owns renewal-date;
+
+  entity policy sub document,
+    owns version,
+    owns effective-date;
+
+  attribute employee-id, value string;
+  attribute salary, value double;
+  attribute budget, value double;
+  attribute team-size, value integer;
+  attribute skill-level, value string;
+  attribute title, value string;
+  attribute created-date, value datetime;
+  attribute contract-value, value double;
+  attribute renewal-date, value datetime;
+  attribute version, value string;
+  attribute effective-date, value datetime;

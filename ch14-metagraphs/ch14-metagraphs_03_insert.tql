@@ -1,0 +1,26 @@
+# Source: manuscript/14-metagraphs.md:253
+# Chapter: Chapter 10: Metagraphs in TypeDB: The Bipartite Graph Approach
+# Block: 3 | Type: insert
+insert
+$agent isa agent, has agent-id "agent-001", has name "EdgeMind";
+$person isa person, has person-id "person-001", has name "Alice";
+$project isa project, has project-id "project-001", has name "DataPipeline";
+
+# Event 1: Alice starts the DataPipeline project
+$event1 isa episodic-event, links (actor: $person, action-target: $project),
+  has action-type "started-project",
+  has timestamp 2026-03-28T09:00:00,
+  has description "Alice initiated the DataPipeline project";
+
+# Event 2: Alice learns about graph databases
+$concept isa concept, has concept-id "concept-001", has name "TypeDB";
+$event2 isa episodic-event, links (actor: $person, action-target: $concept),
+  has action-type "learned-concept",
+  has timestamp 2026-03-28T11:00:00,
+  has description "Alice learned about TypeDB";
+
+# Event 3: Alice completes project milestone
+$event3 isa episodic-event, links (actor: $person, action-target: $project),
+  has action-type "completed-milestone",
+  has timestamp 2026-03-28T14:00:00,
+  has description "Alice completed first milestone";

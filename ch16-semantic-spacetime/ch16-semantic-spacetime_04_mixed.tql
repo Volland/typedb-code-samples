@@ -1,0 +1,31 @@
+# Source: manuscript/16-semantic-spacetime.md:226
+# Chapter: Chapter 12: Semantic Space-Time in TypeDB: Extra Benefits of Types
+# Block: 4 | Type: mixed
+define
+
+# Note: In TypeDB 2.x these were rules; in 3.0, use functions or application logic.
+
+# Transitive similarity detection
+fun transitive-similarity($a: concept, $c: concept) -> { double }:
+  match
+    $s1 isa similar-edge, links (from-entity: $a, to-entity: $b), has semantic-distance $d1;
+    $s2 isa similar-edge, links (from-entity: $b, to-entity: $c), has semantic-distance $d2;
+    let $combined-distance = $d1 + $d2;
+    $combined-distance < 0.5;
+  return { $combined-distance };
+
+# Transitive causality detection
+fun transitive-causality($event-a: event, $event-c: event) -> { event }:
+  match
+    $l1 isa leads-to-edge, links (cause: $event-a, effect: $event-b);
+    $event-b isa event;
+    $l2 isa leads-to-edge, links (cause: $event-b, effect: $event-c);
+  return { $event-b };
+
+# Containment transitivity detection
+fun containment-transitivity($x: concept, $z: concept) -> { concept }:
+  match
+    $c1 isa contains-edge, links (container: $x, contained: $y);
+    $y isa concept;
+    $c2 isa contains-edge, links (container: $y, contained: $z);
+  return { $y };

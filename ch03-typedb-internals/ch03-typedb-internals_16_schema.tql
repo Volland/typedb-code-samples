@@ -1,0 +1,13 @@
+# Source: manuscript/03-typedb-internals.md:360
+# Chapter: Chapter 3: TypeDB Internals: The Power of Types You Don't Need to Fear
+# Block: 16 | Type: schema
+define
+
+entity person,
+  owns name,
+  plays friendship:friend;
+
+relation friendship,
+  relates friend;
+
+attribute name, value string;

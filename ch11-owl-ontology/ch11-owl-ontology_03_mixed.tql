@@ -1,0 +1,15 @@
+# Source: manuscript/11-owl-ontology.md:289
+# Chapter: Chapter 7: OWL Ontology Modeling with TypeDB: A Better Tool for Ontology
+# Block: 3 | Type: mixed
+define
+truck sub vehicle,
+    owns max-weight;
+
+# Insert
+insert
+$t isa truck, has max-weight 5000;
+
+# Query
+match
+$t isa truck;
+select $t;

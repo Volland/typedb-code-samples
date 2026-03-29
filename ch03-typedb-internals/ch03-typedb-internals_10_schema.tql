@@ -1,0 +1,13 @@
+# Source: manuscript/03-typedb-internals.md:229
+# Chapter: Chapter 3: TypeDB Internals: The Power of Types You Don't Need to Fear
+# Block: 10 | Type: schema
+define
+
+entity student sub person,
+  owns matriculation-number;
+
+entity teacher sub person,
+  owns department;
+
+attribute matriculation-number, value string;
+attribute department, value string;

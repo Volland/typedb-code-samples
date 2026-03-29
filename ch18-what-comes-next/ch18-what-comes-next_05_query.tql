@@ -1,0 +1,15 @@
+# SKIP: illustrative fragment or intentional error
+# Source: manuscript/18-what-comes-next.md:128
+# Chapter: Chapter 14: What Comes Next — The Edges We Haven't Reached
+# Block: 5 | Type: query
+# Find agents that have the "medical" tag
+match
+  $agent isa agent, has tags $t;
+  "medical" in $t;
+select $agent;
+
+# Find agents whose configuration has a specific key
+match
+  $agent isa agent, has configuration $config;
+  $config contains "model-version";
+select $agent;

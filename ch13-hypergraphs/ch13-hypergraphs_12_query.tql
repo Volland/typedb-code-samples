@@ -1,0 +1,11 @@
+# Source: manuscript/13-hypergraphs.md:421
+# Chapter: Chapter 9: Hypergraphs and PERA as Natural Hyperedges
+# Block: 12 | Type: query
+match
+  $enrollment isa trial-enrollment, links (patient: $p, prescriber: $doc, medication: $med);
+  $adverse isa adverse-event, links (patient: $p, event-type: $evt, reporting-physician: $doc);
+  $p has name $patient-name;
+  $doc has name $doc-name;
+  $med has name $med-name;
+  $evt has description $event-desc;
+select $patient-name, $med-name, $doc-name, $event-desc;

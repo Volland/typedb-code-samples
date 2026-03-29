@@ -1,0 +1,20 @@
+# Source: manuscript/07-typeql-deep-dive.md:508
+# Chapter: Chapter 3: TypeQL Deep Dive and Programmable TypeDB
+# Block: 29 | Type: mixed
+define
+
+# TypeDB 3.0 uses functions (fun) for derived knowledge.
+
+# Function 1: Second-degree friends (friends of friends)
+fun second-degree-friends($person: person) -> { person }:
+  match
+    $rel3 isa friend, links (person: $person, person: $bob);
+    $rel4 isa friend, links (person: $bob, person: $charlie);
+  return { $charlie };
+
+# Function 2: Uses the result of Function 1
+fun third-degree-friends($person: person) -> { person }:
+  match
+    let $bob in second-degree-friends($person);
+    $rel5 isa friend, links (person: $bob, person: $charlie);
+  return { $charlie };

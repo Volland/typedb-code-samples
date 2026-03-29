@@ -1,0 +1,14 @@
+# Source: manuscript/03-typedb-internals.md:113
+# Chapter: Chapter 3: TypeDB Internals: The Power of Types You Don't Need to Fear
+# Block: 4 | Type: schema
+define
+
+entity person,
+  owns budget,
+  plays account-holding:holder;
+
+relation account-holding,
+  relates holder,
+  relates account;
+
+attribute budget, value integer;

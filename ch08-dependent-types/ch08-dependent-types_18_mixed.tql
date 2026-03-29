@@ -1,0 +1,34 @@
+# Source: manuscript/08-dependent-types.md:650
+# Chapter: Chapter 4: Dependent Types: A Deep Dive
+# Block: 18 | Type: mixed
+define
+  entity user,
+    owns trust-level;
+
+  attribute trust-level,
+    value integer;
+
+  entity transaction,
+    owns amount;
+
+  attribute amount,
+    value double;
+
+  relation approval,
+    relates authorizer,
+    relates transaction;
+  transaction plays approval:transaction;
+
+  # Dependent type: the authorizer's role depends on transaction amount
+  entity high-level-user sub user,
+    plays approval:authorizer;
+
+  # Note: TypeDB 3.0 uses functions (fun) for derived knowledge.
+  # Function: high-trust users can approve large transactions
+  fun auto_approve_large($user: high-level-user, $transaction: transaction) -> { amount }:
+    match
+      $user has trust-level $trust;
+      $trust >= 8;
+      $transaction has amount $amt;
+      $amt > 10000;
+    return { $amt };

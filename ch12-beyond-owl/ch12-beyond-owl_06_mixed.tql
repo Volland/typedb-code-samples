@@ -1,0 +1,32 @@
+# Source: manuscript/12-beyond-owl.md:405
+# Chapter: Chapter 8: Beyond OWL and SHACL: Why Dependent Type Theory Is the Future of Knowledge Representation
+# Block: 6 | Type: mixed
+define
+  entity evidence,
+    owns source-name,
+    owns confidence;
+
+  entity recommendation;
+
+  relation trusts,
+    relates trustor,
+    relates trustee;
+
+  relation supports,
+    relates supporting-evidence,
+    relates supported-claim;
+
+  evidence plays supports:supporting-evidence;
+  recommendation plays supports:supported-claim;
+
+  attribute source-name, value string;
+  attribute confidence, value double;
+
+  # Note: TypeDB 3.0 uses functions (fun) for derived knowledge.
+  fun valid-recommendation($claim: recommendation) -> boolean:
+    match
+      $s isa supports, links (supporting-evidence: $evidence, supported-claim: $claim);
+      $evidence has source-name $source;
+      $t isa trusts, links (trustor: $agent, trustee: $source);
+      let $result = true;
+    return first $result;

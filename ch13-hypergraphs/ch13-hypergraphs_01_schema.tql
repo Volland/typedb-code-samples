@@ -1,0 +1,10 @@
+# Source: manuscript/13-hypergraphs.md:140
+# Chapter: Chapter 9: Hypergraphs and PERA as Natural Hyperedges
+# Block: 1 | Type: schema
+define
+  relation trial-enrollment,
+    relates patient,
+    relates trial,
+    relates prescriber,
+    relates medication,
+    relates dosage-value;

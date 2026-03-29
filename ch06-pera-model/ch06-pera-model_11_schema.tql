@@ -1,0 +1,21 @@
+# Source: manuscript/06-pera-model.md:397
+# Chapter: Chapter 2: The PERA Model: Entities, Relations, and Attributes
+# Block: 11 | Type: schema
+define
+
+entity person,
+  owns name,
+  plays attendance:attendee;
+
+entity conference,
+  owns name,
+  owns venue-location,
+  plays attendance:conference;
+
+relation attendance,
+  relates attendee,
+  relates conference,
+  owns date;
+
+attribute venue-location, value string;
+attribute date, value datetime;

@@ -1,0 +1,15 @@
+# Source: manuscript/06-pera-model.md:215
+# Chapter: Chapter 2: The PERA Model: Entities, Relations, and Attributes
+# Block: 5 | Type: mixed
+define
+
+relation trusted-prediction,
+  relates trusted-predictor,
+  relates trusted-prediction;
+
+fun is-trusted-model($model: ai-model) -> boolean:
+    match
+      $model has confidence-score $cs;
+      $cs >= 0.95;
+      let $result = true;
+    return first $result;

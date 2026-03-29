@@ -1,0 +1,25 @@
+# Source: manuscript/07-typeql-deep-dive.md:759
+# Chapter: Chapter 3: TypeQL Deep Dive and Programmable TypeDB
+# Block: 41 | Type: mixed
+define
+
+fun message-count($person: person) -> { integer }:
+  match
+    $person isa person;
+    $rel0 isa sends, links (sender: $person, message: $anon);
+    reduce $count = count;
+  return { $count };
+
+fun is-high-value($person: person) -> boolean:
+  match
+    let $count in message-count($person);
+    $count > 10;
+    not { let $d = has-disputes($person); $d == true; };
+    let $result = true;
+  return first $result;
+
+fun has-disputes($person: person) -> boolean:
+  match
+    $rel6 isa flagged-dispute, links (person: $person, dispute: $anon);
+    let $result = true;
+  return first $result;

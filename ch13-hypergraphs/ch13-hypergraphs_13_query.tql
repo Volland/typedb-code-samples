@@ -1,0 +1,6 @@
+# Source: manuscript/13-hypergraphs.md:491
+# Chapter: Chapter 9: Hypergraphs and PERA as Natural Hyperedges
+# Block: 13 | Type: query
+$enrollment isa trial-enrollment,
+  links (patient: $alice, trial: $trial-x, prescriber: $dr-smith,
+         medication: $med-alpha, site: $hospital-a);

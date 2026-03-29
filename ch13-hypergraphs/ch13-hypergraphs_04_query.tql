@@ -1,0 +1,15 @@
+# Source: manuscript/13-hypergraphs.md:216
+# Chapter: Chapter 9: Hypergraphs and PERA as Natural Hyperedges
+# Block: 4 | Type: query
+relation trial-enrollment:
+  relates patient [1],
+  relates trial [1],
+  relates prescriber [1..],
+  relates medication [1..],
+  relates dosage-value [0..1];
+
+patient plays trial-enrollment:patient;
+trial plays trial-enrollment:trial;
+doctor plays trial-enrollment:prescriber;
+medication plays trial-enrollment:medication;
+dosage-definition plays trial-enrollment:dosage-value;

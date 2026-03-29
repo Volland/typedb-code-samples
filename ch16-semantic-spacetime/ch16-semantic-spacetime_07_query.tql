@@ -1,0 +1,12 @@
+# Source: manuscript/16-semantic-spacetime.md:466
+# Chapter: Chapter 12: Semantic Space-Time in TypeDB: Extra Benefits of Types
+# Block: 7 | Type: query
+# Query multi-level containment
+# Agent already plays contains-edge:container and contains-edge:contained
+match
+  $system isa agent, has name "EdgeAI-System-Alpha";
+  $c1 isa contains-edge, links (container: $system, contained: $subsystem);
+  $c2 isa contains-edge, links (container: $subsystem, contained: $module);
+  $c3 isa contains-edge, links (container: $module, contained: $component);
+  $component isa concept, has definition $def;
+select $system, $subsystem, $module, $component, $def;

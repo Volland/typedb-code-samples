@@ -1,0 +1,5 @@
+# Source: manuscript/01-typedb-vs-world.md:426
+# Chapter: Chapter 1: TypeDB vs the World: Why Existing Databases Fall Short
+# Block: 6 | Type: schema
+define
+  attribute person-age, value integer @range(0..150);

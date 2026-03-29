@@ -1,0 +1,8 @@
+# Source: manuscript/03-typedb-internals.md:594
+# Chapter: Chapter 3: TypeDB Internals: The Power of Types You Don't Need to Fear
+# Block: 27 | Type: query
+match
+  $agent isa agent;
+  $peer isa agent;
+  $coord (leader: $agent, collaborator: $peer) isa coordination;
+select $agent, $peer;

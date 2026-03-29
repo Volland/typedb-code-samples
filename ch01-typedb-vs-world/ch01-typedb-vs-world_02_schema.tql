@@ -1,0 +1,10 @@
+# Source: manuscript/01-typedb-vs-world.md:341
+# Chapter: Chapter 1: TypeDB vs the World: Why Existing Databases Fall Short
+# Block: 2 | Type: schema
+define
+  relation prescription,
+    relates subject,      # the patient receiving the prescription
+    relates prescriber,   # the doctor issuing it
+    relates medication,   # the medication itself
+    relates site,         # where it was issued
+    owns prescription-date;

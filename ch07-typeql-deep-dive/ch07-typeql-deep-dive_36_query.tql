@@ -1,0 +1,8 @@
+# Source: manuscript/07-typeql-deep-dive.md:609
+# Chapter: Chapter 3: TypeQL Deep Dive and Programmable TypeDB
+# Block: 36 | Type: query
+match
+$message isa message,
+  has timestamp $ts;
+
+reduce $max = max($ts);

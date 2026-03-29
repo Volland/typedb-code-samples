@@ -1,0 +1,44 @@
+# _setup.tql — Chapter 0: Russell's Paradox
+# Auto-generated setup providing all types needed by chapter blocks.
+#
+# Blocks 01 and 04 are schema blocks that define their own types.
+# Block 02 is a mixed block with its own defines.
+# Block 03 is a query fragment referencing types from block 02.
+# This file pre-defines the union of all types so every block can execute.
+
+define
+
+# ── Attribute types ──────────────────────────────────────────────────────────
+
+attribute name, value string;
+attribute age, value integer;
+attribute industry, value string;
+attribute nationality, value string;
+
+# ── Entity types ─────────────────────────────────────────────────────────────
+
+entity person,
+  owns name,
+  owns age,
+  owns nationality,
+  plays travel-history:traveler,
+  plays employment:employee;
+
+entity organization,
+  owns name,
+  owns industry,
+  plays employment:employer;
+
+entity country,
+  owns name,
+  plays travel-history:destination;
+
+# ── Relation types ───────────────────────────────────────────────────────────
+
+relation travel-history,
+  relates traveler,
+  relates destination;
+
+relation employment,
+  relates employer,
+  relates employee;

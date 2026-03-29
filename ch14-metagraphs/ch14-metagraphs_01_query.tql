@@ -1,0 +1,14 @@
+# Source: manuscript/14-metagraphs.md:122
+# Chapter: Chapter 10: Metagraphs in TypeDB: The Bipartite Graph Approach
+# Block: 1 | Type: query
+# A relation that references another relation
+match
+$c isa causality,
+  links (cause-event: $cause-event, effect-event: $effect-event),
+  has confidence $conf,
+  has timestamp $ts;
+
+# The cause-event and effect-event are themselves relations:
+$cause-event isa episodic-event;
+$effect-event isa episodic-event;
+select $c, $cause-event, $effect-event, $conf;

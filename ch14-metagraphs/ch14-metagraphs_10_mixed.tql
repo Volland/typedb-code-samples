@@ -1,0 +1,10 @@
+# Source: manuscript/14-metagraphs.md:396
+# Chapter: Chapter 10: Metagraphs in TypeDB: The Bipartite Graph Approach
+# Block: 10 | Type: mixed
+define
+
+fun involvement-affects-perspective($person: person, $project: project) -> { episodic-event }:
+  match
+    $involvement isa project-involvement, links (participant: $person, project: $project);
+    $event isa episodic-event, links (actor: $person, action-target: $project);
+  return { $event };

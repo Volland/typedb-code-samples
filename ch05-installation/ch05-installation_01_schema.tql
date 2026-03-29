@@ -1,0 +1,27 @@
+# Source: manuscript/05-installation.md:186
+# Chapter: Chapter 1: Getting Started: Installing TypeDB and TypeDB Studio
+# Block: 1 | Type: schema
+define
+
+entity person,
+  owns name,
+  owns email;
+
+entity device,
+  owns device-id,
+  owns status;
+
+relation uses,
+  relates user,
+  relates equipment;
+
+person plays uses:user;
+device plays uses:equipment;
+
+attribute name, value string;
+
+attribute email, value string;
+
+attribute device-id, value string;
+
+attribute status, value string;

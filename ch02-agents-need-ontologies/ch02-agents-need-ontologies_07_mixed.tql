@@ -1,0 +1,18 @@
+# Source: manuscript/02-agents-need-ontologies.md:237
+# Chapter: Chapter 2: Why Agents Need Ontologies
+# Block: 7 | Type: mixed
+define
+  attribute date-of-birth, value datetime;
+  attribute age-group, value string;
+
+  entity patient,
+    owns name,
+    owns date-of-birth,
+    owns age-group;
+
+  # Note: TypeDB 3.0 uses functions (fun) for derived knowledge.
+  fun calculate-age-group($patient: patient) -> { age-group }:
+    match
+      $patient has date-of-birth $dob;
+      $patient has age-group $group;
+    return { $group };

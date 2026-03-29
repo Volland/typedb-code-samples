@@ -1,0 +1,6 @@
+# SKIP: illustrative fragment or intentional error
+# Source: manuscript/12-beyond-owl.md:302
+# Chapter: Chapter 8: Beyond OWL and SHACL: Why Dependent Type Theory Is the Future of Knowledge Representation
+# Block: 2 | Type: query
+entity employee sub person,
+  owns salary;

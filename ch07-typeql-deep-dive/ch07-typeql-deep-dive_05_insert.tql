@@ -1,0 +1,16 @@
+# Source: manuscript/07-typeql-deep-dive.md:115
+# Chapter: Chapter 3: TypeQL Deep Dive and Programmable TypeDB
+# Block: 5 | Type: insert
+match
+
+$person isa person,
+  has name "Alice",
+  has age $old-age;
+
+delete
+
+has $old-age of $person;
+
+insert
+
+$person has age 29;

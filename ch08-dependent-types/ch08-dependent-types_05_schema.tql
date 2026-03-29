@@ -1,0 +1,23 @@
+# Source: manuscript/08-dependent-types.md:172
+# Chapter: Chapter 4: Dependent Types: A Deep Dive
+# Block: 5 | Type: schema
+# Define a bidirectional relationship with dependent type constraints
+define
+  entity person,
+    owns name,
+    plays friendship:friend;
+
+  attribute name, value string;
+
+  relation friendship,
+    relates friend;
+
+  # Now define subtypes with additional constraints
+  relation trusted-friend sub friendship,
+    relates friend as friend;
+
+  entity verified-person sub person,
+    plays trusted-friend:friend;
+
+  # The schema is validated: every entity that plays 'trusted-friend:friend'
+  # must be a 'verified-person', which automatically plays 'friendship:friend'

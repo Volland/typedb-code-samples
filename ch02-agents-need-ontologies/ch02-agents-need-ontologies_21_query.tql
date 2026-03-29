@@ -1,0 +1,13 @@
+# Source: manuscript/02-agents-need-ontologies.md:635
+# Chapter: Chapter 2: Why Agents Need Ontologies
+# Block: 21 | Type: query
+# Agent query: Which suppliers can handle this shipment?
+match
+  $shipment isa shipment,
+    has shipment-id "SHP001",
+    has goods-type $type,
+    has special-handling $handling;
+  $supplier isa supplier,
+    has certifications $cert;
+  $cert == $handling;
+select $supplier;

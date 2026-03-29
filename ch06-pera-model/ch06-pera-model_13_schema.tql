@@ -1,0 +1,71 @@
+# Source: manuscript/06-pera-model.md:475
+# Chapter: Chapter 2: The PERA Model: Entities, Relations, and Attributes
+# Block: 13 | Type: schema
+define
+
+entity vehicle,
+  owns license-plate,
+  owns make,
+  owns vehicle-model,
+  owns software-version,
+  plays sensor-reading:vehicle,
+  plays collision-risk:vehicle;
+
+entity sensor @abstract sub device,
+  owns unit,
+  owns accuracy,
+  plays sensor-reading:sensor;
+
+entity lidar-sensor sub sensor;
+entity camera-sensor sub sensor;
+entity radar-sensor sub sensor;
+
+entity obstacle-detection,
+  owns object-type,
+  owns confidence,
+  owns x-coord,
+  owns y-coord,
+  owns z-coord,
+  plays detection:detection,
+  plays trajectory-forecast:obstacle,
+  plays collision-risk:obstacle;
+
+entity trajectory-prediction,
+  owns predicted-x,
+  owns predicted-y,
+  owns predicted-z,
+  owns time-horizon,
+  plays trajectory-forecast:prediction;
+
+relation sensor-reading,
+  relates sensor,
+  relates vehicle,
+  owns timestamp,
+  owns processing-time-ms,
+  plays detection:reading;
+
+relation detection,
+  relates reading,
+  relates detection,
+  owns sensor-confidence;
+
+relation trajectory-forecast,
+  relates obstacle,
+  relates prediction,
+  owns algorithm;
+
+attribute license-plate, value string;
+attribute make, value string;
+attribute vehicle-model, value string;
+attribute software-version, value string;
+attribute object-type, value string;
+attribute x-coord, value double;
+attribute y-coord, value double;
+attribute z-coord, value double;
+attribute predicted-x, value double;
+attribute predicted-y, value double;
+attribute predicted-z, value double;
+attribute time-horizon, value integer;
+attribute processing-time-ms, value integer;
+attribute sensor-confidence, value double;
+attribute algorithm, value string;

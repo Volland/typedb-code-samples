@@ -1,0 +1,16 @@
+# Source: manuscript/03-typedb-internals.md:297
+# Chapter: Chapter 3: TypeDB Internals: The Power of Types You Don't Need to Fear
+# Block: 13 | Type: schema
+define
+
+entity living-thing,
+  owns age;
+
+entity animal sub living-thing,
+  plays predation:prey;
+
+relation predation,
+  relates predator,
+  relates prey;
+
+attribute age, value integer;

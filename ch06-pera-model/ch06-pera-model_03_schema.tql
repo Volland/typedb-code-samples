@@ -1,0 +1,22 @@
+# Source: manuscript/06-pera-model.md:133
+# Chapter: Chapter 2: The PERA Model: Entities, Relations, and Attributes
+# Block: 3 | Type: schema
+define
+
+entity measurement,
+  owns measurement-value,
+  owns unit,
+  plays observation:measurement;
+
+relation observation,
+  relates sensor,
+  relates measurement,
+  relates observed-location,
+  owns recorded-at,
+  owns confidence;
+
+location plays observation:observed-location;
+
+attribute measurement-value, value double;
+attribute recorded-at, value datetime;
+attribute confidence, value double;

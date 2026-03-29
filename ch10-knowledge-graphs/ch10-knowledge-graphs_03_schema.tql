@@ -1,0 +1,21 @@
+# Source: manuscript/10-knowledge-graphs.md:173
+# Chapter: Chapter 6: Knowledge Graphs and Why TypeDB Is Built for Them
+# Block: 3 | Type: schema
+define
+
+  relation purchase,
+    relates buyer,
+    relates seller,
+    relates purchased-product,
+    owns purchase-quantity,
+    owns purchase-date;
+
+  attribute purchase-quantity, value integer;
+  attribute purchase-date, value datetime;
+
+  entity customer,
+    plays purchase:buyer;
+  entity supplier,
+    plays purchase:seller;
+  entity product,
+    plays purchase:purchased-product;

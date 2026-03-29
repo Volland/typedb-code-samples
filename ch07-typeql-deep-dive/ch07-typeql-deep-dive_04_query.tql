@@ -1,0 +1,9 @@
+# Source: manuscript/07-typeql-deep-dive.md:100
+# Chapter: Chapter 3: TypeQL Deep Dive and Programmable TypeDB
+# Block: 4 | Type: query
+match
+
+$person isa person,
+  has name "Charlie";
+
+delete $person;

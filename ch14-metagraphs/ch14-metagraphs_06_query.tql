@@ -1,0 +1,9 @@
+# Source: manuscript/14-metagraphs.md:324
+# Chapter: Chapter 10: Metagraphs in TypeDB: The Bipartite Graph Approach
+# Block: 6 | Type: query
+match
+$start isa episodic-event, has action-type "started-project";
+$end isa episodic-event;
+$derived isa causality, links (cause-event: $start, effect-event: $end);
+
+select $end;

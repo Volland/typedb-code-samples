@@ -1,0 +1,22 @@
+# Source: manuscript/16-semantic-spacetime.md:493
+# Chapter: Chapter 12: Semantic Space-Time in TypeDB: Extra Benefits of Types
+# Block: 9 | Type: mixed
+define
+
+# If an agent "causes" another, the cause must be learned or occur before the effect
+fun detect-causality-violations() -> { fact, fact }:
+  match
+    $cause isa fact, has learned-at $cause-learned;
+    $effect isa fact, has learned-at $effect-learned;
+    $l isa leads-to-edge, links (cause: $cause, effect: $effect);
+    $cause-learned > $effect-learned;
+  return { $cause, $effect };
+
+# A fact cannot expire before it is learned
+fun detect-expiration-violations() -> { fact, learned-at, expired-at }:
+  match
+    $fact isa fact,
+      has learned-at $learned,
+      has expired-at $expired;
+    $learned > $expired;
+  return { $fact, $learned, $expired };

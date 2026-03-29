@@ -1,0 +1,8 @@
+# Source: manuscript/08-dependent-types.md:471
+# Chapter: Chapter 4: Dependent Types: A Deep Dive
+# Block: 11 | Type: query
+# Query 1: Direct lookup
+match
+  $user isa user, has id "user-123";
+  $fr isa follows-reviewer, links (viewer: $user, reviewer: $reviewer);
+fetch { $reviewer.* };

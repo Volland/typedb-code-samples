@@ -1,0 +1,95 @@
+# Source: manuscript/14-metagraphs.md:144
+# Chapter: Chapter 10: Metagraphs in TypeDB: The Bipartite Graph Approach
+# Block: 2 | Type: mixed
+# Entities: the basic nodes in the agent's world
+define
+
+entity agent,
+  owns agent-id @key,
+  owns name,
+  owns model-version;
+
+entity person,
+  owns person-id @key,
+  owns name,
+  owns email;
+
+entity project,
+  owns project-id @key,
+  owns name,
+  owns status;
+
+entity concept,
+  owns concept-id @key,
+  owns name,
+  owns domain;
+
+# Attributes for temporal tracking
+attribute timestamp, value datetime;
+attribute duration, value duration;
+attribute confidence, value double;
+attribute description, value string;
+attribute agent-id, value string;
+attribute person-id, value string;
+attribute project-id, value string;
+attribute concept-id, value string;
+attribute name, value string;
+attribute email, value string;
+attribute status, value string;
+attribute domain, value string;
+attribute model-version, value string;
+attribute action-type, value string;
+attribute reason, value string;
+
+# First-order relations: basic relationships between entities
+relation episodic-event,
+  relates actor,
+  relates action-target,
+  owns timestamp,
+  owns action-type,
+  owns description;
+
+relation project-involvement,
+  relates participant,
+  relates project,
+  relates assigned-role,
+  owns timestamp,
+  owns duration;
+
+relation agent-learns-concept,
+  relates learner,
+  relates concept-learned,
+  owns timestamp,
+  owns confidence;
+
+# Meta-relations: relationships between relationships
+relation causality,
+  relates cause-event,
+  relates effect-event,
+  owns timestamp,
+  owns confidence,
+  owns reason;
+
+# Role constraints
+agent plays episodic-event:actor;
+person plays episodic-event:actor;
+
+person plays project-involvement:participant;
+project plays project-involvement:project;
+
+concept plays episodic-event:action-target;
+project plays episodic-event:action-target;
+
+agent plays agent-learns-concept:learner;
+concept plays agent-learns-concept:concept-learned;
+
+episodic-event plays causality:cause-event;
+episodic-event plays causality:effect-event;
+
+# Note: Rules from TypeDB 2.x are replaced by functions in 3.0
+# Transitive causality can be expressed as a recursive function
+fun transitive-causality($e1: episodic-event, $e3: episodic-event) -> { causality }:
+  match
+    $c1 isa causality, links (cause-event: $e1, effect-event: $e2);
+    $c2 isa causality, links (cause-event: $e2, effect-event: $e3);
+  return { $c2 };

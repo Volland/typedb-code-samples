@@ -1,0 +1,21 @@
+# Source: manuscript/01-typedb-vs-world.md:591
+# Chapter: Chapter 1: TypeDB vs the World: Why Existing Databases Fall Short
+# Block: 9 | Type: query
+match
+  $patient isa patient, has person-name "Alice";
+  $prescription isa prescription, links (
+    subject: $patient,
+    prescriber: $doctor,
+    medication: $medication,
+    site: $site
+  );
+  $doctor has person-name $doctor-name;
+  $doctor has doctor-specialty $specialty;
+  $medication has medication-name $med-name;
+  $site has site-name $site-name;
+fetch {
+  "doctor": $doctor-name,
+  "specialty": $specialty,
+  "medication": $med-name,
+  "site": $site-name
+};

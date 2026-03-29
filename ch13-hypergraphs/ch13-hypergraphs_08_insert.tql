@@ -1,0 +1,22 @@
+# Source: manuscript/13-hypergraphs.md:348
+# Chapter: Chapter 9: Hypergraphs and PERA as Natural Hyperedges
+# Block: 8 | Type: insert
+# Insert trial enrollments—each is a 5-ary hyperedge
+match
+  $alice isa patient, has patient-id "P001";
+  $bob isa patient, has patient-id "P002";
+  $dr-smith isa doctor, has license-id "D001";
+  $dr-jones isa doctor, has license-id "D002";
+  $hospital-a isa hospital, has hospital-id "H001";
+  $trial-x isa trial, has trial-id "TX-2026";
+  $med-alpha isa medication, has drug-code "DA-001";
+  $med-beta isa medication, has drug-code "DB-001";
+insert
+  $e1 isa trial-enrollment,
+    links (patient: $alice, trial: $trial-x, prescriber: $dr-smith,
+           prescriber: $dr-jones, medication: $med-alpha, medication: $med-beta,
+           site: $hospital-a);
+
+  $e2 isa trial-enrollment,
+    links (patient: $bob, trial: $trial-x, prescriber: $dr-smith,
+           medication: $med-alpha, site: $hospital-a);

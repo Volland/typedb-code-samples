@@ -1,0 +1,15 @@
+# Source: manuscript/14-metagraphs.md:445
+# Chapter: Chapter 10: Metagraphs in TypeDB: The Bipartite Graph Approach
+# Block: 11 | Type: schema
+define
+  # Relations are first-class with identity
+  relation causality,
+    relates cause-event,
+    relates effect-event,
+    owns timestamp,
+    owns confidence,
+    owns reason;
+
+  # Relations can play roles in other relations
+  episodic-event plays causality:cause-event;
+  episodic-event plays causality:effect-event;

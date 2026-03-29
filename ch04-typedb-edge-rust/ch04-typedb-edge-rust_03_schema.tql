@@ -1,0 +1,12 @@
+# Source: manuscript/04-typedb-edge-rust.md:116
+# Chapter: Chapter 4: TypeDB at the Edge: Open Source, Rust, and the Future
+# Block: 3 | Type: schema
+define
+
+  entity device,
+    owns status @card(1..1) @values("online", "offline", "degraded"),
+    owns temperature;
+
+  attribute temperature, value double @range(-50..150);    # Celsius bounds
+
+  attribute status, value string;

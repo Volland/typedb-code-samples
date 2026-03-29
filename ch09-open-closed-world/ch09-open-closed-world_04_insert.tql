@@ -1,0 +1,10 @@
+# SKIP: illustrative fragment or intentional error
+# Source: manuscript/09-open-closed-world.md:186
+# Chapter: Chapter 5: Open and Closed World Principles: Why Types Favor the Closed World
+# Block: 4 | Type: insert
+insert $p isa person, has name "Alice", has age 25;
+# Valid: age is an integer
+
+# NOTE: This query intentionally demonstrates type validation — it will fail
+insert $p isa person, has name "Bob", has age "thirty";
+# Invalid: age must be integer, not string. Rejected by TypeDB.

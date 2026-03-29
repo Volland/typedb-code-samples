@@ -1,0 +1,7 @@
+# Source: manuscript/02-agents-need-ontologies.md:306
+# Chapter: Chapter 2: Why Agents Need Ontologies
+# Block: 10 | Type: query
+# Agent query: What are the roles in a medication-prescription?
+match
+  medication-prescription relates $role;
+select $role;

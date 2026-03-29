@@ -1,0 +1,6 @@
+# Source: manuscript/07-typeql-deep-dive.md:179
+# Chapter: Chapter 3: TypeQL Deep Dive and Programmable TypeDB
+# Block: 9 | Type: query
+match
+
+$rel0 isa sends, links (sender: $sender, recipient: $recipient);

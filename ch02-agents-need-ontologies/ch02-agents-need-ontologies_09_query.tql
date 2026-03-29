@@ -1,0 +1,7 @@
+# Source: manuscript/02-agents-need-ontologies.md:293
+# Chapter: Chapter 2: Why Agents Need Ontologies
+# Block: 9 | Type: query
+# Agent query: What entities exist in the healthcare domain?
+match
+  $entity-type sub entity;
+select $entity-type;

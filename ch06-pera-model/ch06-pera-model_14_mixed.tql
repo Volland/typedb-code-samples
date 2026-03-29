@@ -1,0 +1,19 @@
+# Source: manuscript/06-pera-model.md:550
+# Chapter: Chapter 2: The PERA Model: Entities, Relations, and Attributes
+# Block: 14 | Type: mixed
+define
+
+relation collision-risk,
+  relates vehicle,
+  relates obstacle;
+
+fun has-collision-risk($vehicle: vehicle) -> { obstacle-detection }:
+    match
+      $reading isa sensor-reading, links (vehicle: $vehicle);
+      $det isa detection, links (reading: $reading, detection: $obstacle);
+      $det has sensor-confidence $c;
+      $c >= 0.8;
+      $forecast isa trajectory-forecast, links (obstacle: $obstacle, prediction: $pred);
+      $pred has predicted-x $px;
+      $px < 5.0;
+    return { $obstacle };

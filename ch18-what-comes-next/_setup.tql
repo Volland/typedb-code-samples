@@ -1,0 +1,66 @@
+# _setup.tql — Chapter 18: What Comes Next
+# Auto-generated setup providing all types needed by chapter blocks.
+#
+# Block 01 defines embedding/document/concept/similarity types.
+# Block 04 defines agent with tags/configuration/feature-scores.
+# Block 06 defines a hypothetical external reasoner function.
+# Blocks 02-03, 05 are queries referencing types from healthcare domain.
+
+define
+
+# ── Attribute types ──────────────────────────────────────────────────────────
+
+attribute name, value string;
+attribute content, value string;
+attribute embedding, value double;
+attribute distance, value double;
+attribute tags, value string;
+attribute configuration, value string;
+attribute feature-scores, value string;
+attribute patient-id, value string;
+attribute medication-name, value string;
+
+# ── Entity types ─────────────────────────────────────────────────────────────
+
+entity document,
+  owns content,
+  owns embedding;
+
+entity concept,
+  owns name,
+  owns embedding;
+
+entity agent,
+  owns name,
+  owns tags,
+  owns configuration,
+  owns feature-scores;
+
+entity patient,
+  owns patient-id,
+  plays contraindication:patient;
+
+entity medication,
+  owns name,
+  owns medication-name,
+  owns embedding,
+  plays contraindication:medication;
+
+entity node,
+  owns name;
+
+# ── Relation types ───────────────────────────────────────────────────────────
+
+relation similarity,
+  relates source,
+  relates target,
+  owns distance;
+
+document plays similarity:source;
+document plays similarity:target;
+concept plays similarity:source;
+concept plays similarity:target;
+
+relation contraindication,
+  relates patient,
+  relates medication;

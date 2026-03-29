@@ -1,0 +1,8 @@
+# Source: manuscript/13-hypergraphs.md:395
+# Chapter: Chapter 9: Hypergraphs and PERA as Natural Hyperedges
+# Block: 10 | Type: query
+match
+  $alice has name "Alice";
+  $enrollment isa trial-enrollment, links (patient: $alice, medication: $med);
+  $med has name $med-name;
+select $med-name;

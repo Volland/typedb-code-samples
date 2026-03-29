@@ -1,0 +1,38 @@
+# Source: manuscript/08-dependent-types.md:595
+# Chapter: Chapter 4: Dependent Types: A Deep Dive
+# Block: 16 | Type: schema
+define
+  # Base entities
+  entity fact,
+    owns statement;
+
+  entity source,
+    owns source-name;
+
+  entity scientist,
+    owns reputation;
+
+  attribute statement, value string;
+  attribute source-name, value string;
+  attribute reputation, value integer;
+
+  # 1-cube: provenance relationship
+  relation sourced-from,
+    relates sourced-fact,
+    relates origin-source;
+  fact plays sourced-from:sourced-fact;
+  source plays sourced-from:origin-source;
+
+  # 2-cube: relationship between provenance relationships
+  relation fact-validation,
+    relates validated-fact,
+    relates validator,
+    owns confidence-score;
+
+  attribute confidence-score, value integer;
+
+  sourced-from plays fact-validation:validated-fact;
+
+  # Constraint: only reputable scientists can validate
+  entity reputable-scientist sub scientist,
+    plays fact-validation:validator;

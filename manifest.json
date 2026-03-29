@@ -1,0 +1,2291 @@
+{
+  "generatedAt": "2026-03-29T19:20:39.222Z",
+  "totalBlocks": 269,
+  "chapters": {
+    "ch00-russells-paradox": {
+      "title": "Chapter 0: Russell's Paradox and How Type Theory Rebuilt the Foundations of Mathematics and Logic",
+      "manuscriptFile": "manuscript/00-russells-paradox.md",
+      "blockCount": 4,
+      "blocks": [
+        {
+          "filename": "ch00-russells-paradox_01_schema.tql",
+          "type": "schema",
+          "lineNumber": 173,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch00-russells-paradox_02_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 207,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch00-russells-paradox_03_query.tql",
+          "type": "query",
+          "lineNumber": 267,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch00-russells-paradox_04_schema.tql",
+          "type": "schema",
+          "lineNumber": 363,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        }
+      ]
+    },
+    "ch01-typedb-vs-world": {
+      "title": "Chapter 1: TypeDB vs the World: Why Existing Databases Fall Short",
+      "manuscriptFile": "manuscript/01-typedb-vs-world.md",
+      "blockCount": 9,
+      "blocks": [
+        {
+          "filename": "ch01-typedb-vs-world_01_schema.tql",
+          "type": "schema",
+          "lineNumber": 319,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch01-typedb-vs-world_02_schema.tql",
+          "type": "schema",
+          "lineNumber": 341,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch01-typedb-vs-world_03_query.tql",
+          "type": "query",
+          "lineNumber": 361,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch01-typedb-vs-world_04_schema.tql",
+          "type": "schema",
+          "lineNumber": 398,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch01-typedb-vs-world_05_query.tql",
+          "type": "query",
+          "lineNumber": 414,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch01-typedb-vs-world_06_schema.tql",
+          "type": "schema",
+          "lineNumber": 426,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch01-typedb-vs-world_07_schema.tql",
+          "type": "schema",
+          "lineNumber": 538,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch01-typedb-vs-world_08_insert.tql",
+          "type": "insert",
+          "lineNumber": 576,
+          "hasDefine": false,
+          "hasInsert": true,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch01-typedb-vs-world_09_query.tql",
+          "type": "query",
+          "lineNumber": 591,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        }
+      ]
+    },
+    "ch02-agents-need-ontologies": {
+      "title": "Chapter 2: Why Agents Need Ontologies",
+      "manuscriptFile": "manuscript/02-agents-need-ontologies.md",
+      "blockCount": 26,
+      "blocks": [
+        {
+          "filename": "ch02-agents-need-ontologies_01_query.tql",
+          "type": "query",
+          "lineNumber": 57,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch02-agents-need-ontologies_02_query.tql",
+          "type": "query",
+          "lineNumber": 80,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch02-agents-need-ontologies_03_schema.tql",
+          "type": "schema",
+          "lineNumber": 98,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch02-agents-need-ontologies_04_query.tql",
+          "type": "query",
+          "lineNumber": 122,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch02-agents-need-ontologies_05_schema.tql",
+          "type": "schema",
+          "lineNumber": 201,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch02-agents-need-ontologies_06_schema.tql",
+          "type": "schema",
+          "lineNumber": 219,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch02-agents-need-ontologies_07_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 237,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch02-agents-need-ontologies_08_schema.tql",
+          "type": "schema",
+          "lineNumber": 261,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch02-agents-need-ontologies_09_query.tql",
+          "type": "query",
+          "lineNumber": 293,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch02-agents-need-ontologies_10_query.tql",
+          "type": "query",
+          "lineNumber": 306,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch02-agents-need-ontologies_11_query.tql",
+          "type": "query",
+          "lineNumber": 313,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch02-agents-need-ontologies_12_query.tql",
+          "type": "query",
+          "lineNumber": 327,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch02-agents-need-ontologies_13_query.tql",
+          "type": "query",
+          "lineNumber": 345,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch02-agents-need-ontologies_14_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 365,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch02-agents-need-ontologies_15_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 410,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch02-agents-need-ontologies_16_query.tql",
+          "type": "query",
+          "lineNumber": 464,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch02-agents-need-ontologies_17_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 495,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch02-agents-need-ontologies_18_query.tql",
+          "type": "query",
+          "lineNumber": 554,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch02-agents-need-ontologies_19_query.tql",
+          "type": "query",
+          "lineNumber": 564,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch02-agents-need-ontologies_20_schema.tql",
+          "type": "schema",
+          "lineNumber": 592,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch02-agents-need-ontologies_21_query.tql",
+          "type": "query",
+          "lineNumber": 635,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch02-agents-need-ontologies_22_query.tql",
+          "type": "query",
+          "lineNumber": 648,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch02-agents-need-ontologies_23_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 672,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch02-agents-need-ontologies_24_query.tql",
+          "type": "query",
+          "lineNumber": 747,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch02-agents-need-ontologies_25_query.tql",
+          "type": "query",
+          "lineNumber": 756,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch02-agents-need-ontologies_26_query.tql",
+          "type": "query",
+          "lineNumber": 765,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        }
+      ]
+    },
+    "ch03-typedb-internals": {
+      "title": "Chapter 3: TypeDB Internals: The Power of Types You Don't Need to Fear",
+      "manuscriptFile": "manuscript/03-typedb-internals.md",
+      "blockCount": 27,
+      "blocks": [
+        {
+          "filename": "ch03-typedb-internals_01_query.tql",
+          "type": "query",
+          "lineNumber": 31,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch03-typedb-internals_02_schema.tql",
+          "type": "schema",
+          "lineNumber": 51,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch03-typedb-internals_03_query.tql",
+          "type": "query",
+          "lineNumber": 80,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch03-typedb-internals_04_schema.tql",
+          "type": "schema",
+          "lineNumber": 113,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch03-typedb-internals_05_query.tql",
+          "type": "query",
+          "lineNumber": 131,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch03-typedb-internals_06_schema.tql",
+          "type": "schema",
+          "lineNumber": 146,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch03-typedb-internals_07_query.tql",
+          "type": "query",
+          "lineNumber": 164,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch03-typedb-internals_08_schema.tql",
+          "type": "schema",
+          "lineNumber": 200,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch03-typedb-internals_09_schema.tql",
+          "type": "schema",
+          "lineNumber": 219,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch03-typedb-internals_10_schema.tql",
+          "type": "schema",
+          "lineNumber": 229,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch03-typedb-internals_11_schema.tql",
+          "type": "schema",
+          "lineNumber": 250,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch03-typedb-internals_12_query.tql",
+          "type": "query",
+          "lineNumber": 277,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch03-typedb-internals_13_schema.tql",
+          "type": "schema",
+          "lineNumber": 297,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch03-typedb-internals_14_schema.tql",
+          "type": "schema",
+          "lineNumber": 319,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch03-typedb-internals_15_query.tql",
+          "type": "query",
+          "lineNumber": 341,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch03-typedb-internals_16_schema.tql",
+          "type": "schema",
+          "lineNumber": 360,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch03-typedb-internals_17_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 375,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch03-typedb-internals_18_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 391,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch03-typedb-internals_19_schema.tql",
+          "type": "schema",
+          "lineNumber": 449,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch03-typedb-internals_20_query.tql",
+          "type": "query",
+          "lineNumber": 482,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch03-typedb-internals_21_schema.tql",
+          "type": "schema",
+          "lineNumber": 495,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch03-typedb-internals_22_query.tql",
+          "type": "query",
+          "lineNumber": 511,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch03-typedb-internals_23_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 525,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch03-typedb-internals_24_query.tql",
+          "type": "query",
+          "lineNumber": 551,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch03-typedb-internals_25_query.tql",
+          "type": "query",
+          "lineNumber": 569,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch03-typedb-internals_26_query.tql",
+          "type": "query",
+          "lineNumber": 576,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch03-typedb-internals_27_query.tql",
+          "type": "query",
+          "lineNumber": 594,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        }
+      ]
+    },
+    "ch04-typedb-edge-rust": {
+      "title": "Chapter 4: TypeDB at the Edge: Open Source, Rust, and the Future",
+      "manuscriptFile": "manuscript/04-typedb-edge-rust.md",
+      "blockCount": 4,
+      "blocks": [
+        {
+          "filename": "ch04-typedb-edge-rust_01_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 70,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch04-typedb-edge-rust_02_schema.tql",
+          "type": "schema",
+          "lineNumber": 97,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch04-typedb-edge-rust_03_schema.tql",
+          "type": "schema",
+          "lineNumber": 116,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch04-typedb-edge-rust_04_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 331,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        }
+      ]
+    },
+    "ch05-installation": {
+      "title": "Chapter 1: Getting Started: Installing TypeDB and TypeDB Studio",
+      "manuscriptFile": "manuscript/05-installation.md",
+      "blockCount": 5,
+      "blocks": [
+        {
+          "filename": "ch05-installation_01_schema.tql",
+          "type": "schema",
+          "lineNumber": 186,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch05-installation_02_insert.tql",
+          "type": "insert",
+          "lineNumber": 225,
+          "hasDefine": false,
+          "hasInsert": true,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch05-installation_03_insert.tql",
+          "type": "insert",
+          "lineNumber": 243,
+          "hasDefine": false,
+          "hasInsert": true,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch05-installation_04_query.tql",
+          "type": "query",
+          "lineNumber": 261,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch05-installation_05_query.tql",
+          "type": "query",
+          "lineNumber": 275,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        }
+      ]
+    },
+    "ch06-pera-model": {
+      "title": "Chapter 2: The PERA Model: Entities, Relations, and Attributes",
+      "manuscriptFile": "manuscript/06-pera-model.md",
+      "blockCount": 15,
+      "blocks": [
+        {
+          "filename": "ch06-pera-model_01_schema.tql",
+          "type": "schema",
+          "lineNumber": 33,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch06-pera-model_02_schema.tql",
+          "type": "schema",
+          "lineNumber": 94,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch06-pera-model_03_schema.tql",
+          "type": "schema",
+          "lineNumber": 133,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch06-pera-model_04_schema.tql",
+          "type": "schema",
+          "lineNumber": 185,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch06-pera-model_05_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 215,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch06-pera-model_06_schema.tql",
+          "type": "schema",
+          "lineNumber": 240,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch06-pera-model_07_query.tql",
+          "type": "query",
+          "lineNumber": 267,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch06-pera-model_08_schema.tql",
+          "type": "schema",
+          "lineNumber": 281,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch06-pera-model_09_schema.tql",
+          "type": "schema",
+          "lineNumber": 302,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch06-pera-model_10_schema.tql",
+          "type": "schema",
+          "lineNumber": 364,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch06-pera-model_11_schema.tql",
+          "type": "schema",
+          "lineNumber": 397,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch06-pera-model_12_schema.tql",
+          "type": "schema",
+          "lineNumber": 444,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch06-pera-model_13_schema.tql",
+          "type": "schema",
+          "lineNumber": 475,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch06-pera-model_14_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 550,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch06-pera-model_15_schema.tql",
+          "type": "schema",
+          "lineNumber": 575,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        }
+      ]
+    },
+    "ch07-typeql-deep-dive": {
+      "title": "Chapter 3: TypeQL Deep Dive and Programmable TypeDB",
+      "manuscriptFile": "manuscript/07-typeql-deep-dive.md",
+      "blockCount": 47,
+      "blocks": [
+        {
+          "filename": "ch07-typeql-deep-dive_01_schema.tql",
+          "type": "schema",
+          "lineNumber": 19,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_02_insert.tql",
+          "type": "insert",
+          "lineNumber": 53,
+          "hasDefine": false,
+          "hasInsert": true,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_03_query.tql",
+          "type": "query",
+          "lineNumber": 79,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_04_query.tql",
+          "type": "query",
+          "lineNumber": 100,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_05_insert.tql",
+          "type": "insert",
+          "lineNumber": 115,
+          "hasDefine": false,
+          "hasInsert": true,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_06_query.tql",
+          "type": "query",
+          "lineNumber": 143,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_07_query.tql",
+          "type": "query",
+          "lineNumber": 150,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_08_query.tql",
+          "type": "query",
+          "lineNumber": 159,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_09_query.tql",
+          "type": "query",
+          "lineNumber": 179,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_10_query.tql",
+          "type": "query",
+          "lineNumber": 187,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_11_query.tql",
+          "type": "query",
+          "lineNumber": 200,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_12_query.tql",
+          "type": "query",
+          "lineNumber": 213,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_13_query.tql",
+          "type": "query",
+          "lineNumber": 241,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_14_query.tql",
+          "type": "query",
+          "lineNumber": 259,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_15_query.tql",
+          "type": "query",
+          "lineNumber": 268,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_16_query.tql",
+          "type": "query",
+          "lineNumber": 276,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_17_query.tql",
+          "type": "query",
+          "lineNumber": 293,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_18_query.tql",
+          "type": "query",
+          "lineNumber": 303,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_19_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 321,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_20_query.tql",
+          "type": "query",
+          "lineNumber": 367,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_21_query.tql",
+          "type": "query",
+          "lineNumber": 377,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_22_query.tql",
+          "type": "query",
+          "lineNumber": 386,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_23_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 400,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_24_query.tql",
+          "type": "query",
+          "lineNumber": 418,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_25_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 432,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_26_query.tql",
+          "type": "query",
+          "lineNumber": 460,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_27_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 476,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_28_query.tql",
+          "type": "query",
+          "lineNumber": 496,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_29_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 508,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_30_query.tql",
+          "type": "query",
+          "lineNumber": 538,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_31_query.tql",
+          "type": "query",
+          "lineNumber": 549,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_32_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 562,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_33_query.tql",
+          "type": "query",
+          "lineNumber": 581,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_34_query.tql",
+          "type": "query",
+          "lineNumber": 590,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_35_query.tql",
+          "type": "query",
+          "lineNumber": 599,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_36_query.tql",
+          "type": "query",
+          "lineNumber": 609,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_37_query.tql",
+          "type": "query",
+          "lineNumber": 621,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_38_query.tql",
+          "type": "query",
+          "lineNumber": 632,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_39_query.tql",
+          "type": "query",
+          "lineNumber": 728,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_40_query.tql",
+          "type": "query",
+          "lineNumber": 741,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_41_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 759,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_42_query.tql",
+          "type": "query",
+          "lineNumber": 786,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_43_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 800,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_44_query.tql",
+          "type": "query",
+          "lineNumber": 819,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_45_query.tql",
+          "type": "query",
+          "lineNumber": 831,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_46_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 849,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch07-typeql-deep-dive_47_query.tql",
+          "type": "query",
+          "lineNumber": 883,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        }
+      ]
+    },
+    "ch08-dependent-types": {
+      "title": "Chapter 4: Dependent Types: A Deep Dive",
+      "manuscriptFile": "manuscript/08-dependent-types.md",
+      "blockCount": 18,
+      "blocks": [
+        {
+          "filename": "ch08-dependent-types_01_schema.tql",
+          "type": "schema",
+          "lineNumber": 103,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch08-dependent-types_02_schema.tql",
+          "type": "schema",
+          "lineNumber": 129,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch08-dependent-types_03_query.tql",
+          "type": "query",
+          "lineNumber": 148,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch08-dependent-types_04_query.tql",
+          "type": "query",
+          "lineNumber": 158,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch08-dependent-types_05_schema.tql",
+          "type": "schema",
+          "lineNumber": 172,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch08-dependent-types_06_insert.tql",
+          "type": "insert",
+          "lineNumber": 197,
+          "hasDefine": false,
+          "hasInsert": true,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch08-dependent-types_07_schema.tql",
+          "type": "schema",
+          "lineNumber": 350,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch08-dependent-types_08_schema.tql",
+          "type": "schema",
+          "lineNumber": 389,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch08-dependent-types_09_query.tql",
+          "type": "query",
+          "lineNumber": 421,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch08-dependent-types_10_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 444,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch08-dependent-types_11_query.tql",
+          "type": "query",
+          "lineNumber": 471,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch08-dependent-types_12_query.tql",
+          "type": "query",
+          "lineNumber": 479,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch08-dependent-types_13_schema.tql",
+          "type": "schema",
+          "lineNumber": 501,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch08-dependent-types_14_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 530,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch08-dependent-types_15_query.tql",
+          "type": "query",
+          "lineNumber": 579,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch08-dependent-types_16_schema.tql",
+          "type": "schema",
+          "lineNumber": 595,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch08-dependent-types_17_query.tql",
+          "type": "query",
+          "lineNumber": 635,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch08-dependent-types_18_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 650,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        }
+      ]
+    },
+    "ch09-open-closed-world": {
+      "title": "Chapter 5: Open and Closed World Principles: Why Types Favor the Closed World",
+      "manuscriptFile": "manuscript/09-open-closed-world.md",
+      "blockCount": 13,
+      "blocks": [
+        {
+          "filename": "ch09-open-closed-world_01_schema.tql",
+          "type": "schema",
+          "lineNumber": 132,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch09-open-closed-world_02_schema.tql",
+          "type": "schema",
+          "lineNumber": 164,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch09-open-closed-world_03_insert.tql",
+          "type": "insert",
+          "lineNumber": 174,
+          "hasDefine": false,
+          "hasInsert": true,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch09-open-closed-world_04_insert.tql",
+          "type": "insert",
+          "lineNumber": 186,
+          "hasDefine": false,
+          "hasInsert": true,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch09-open-closed-world_05_schema.tql",
+          "type": "schema",
+          "lineNumber": 252,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch09-open-closed-world_06_schema.tql",
+          "type": "schema",
+          "lineNumber": 299,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch09-open-closed-world_07_schema.tql",
+          "type": "schema",
+          "lineNumber": 324,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch09-open-closed-world_08_insert.tql",
+          "type": "insert",
+          "lineNumber": 337,
+          "hasDefine": false,
+          "hasInsert": true,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch09-open-closed-world_09_schema.tql",
+          "type": "schema",
+          "lineNumber": 350,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch09-open-closed-world_10_insert.tql",
+          "type": "insert",
+          "lineNumber": 368,
+          "hasDefine": false,
+          "hasInsert": true,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch09-open-closed-world_11_schema.tql",
+          "type": "schema",
+          "lineNumber": 382,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch09-open-closed-world_12_insert.tql",
+          "type": "insert",
+          "lineNumber": 393,
+          "hasDefine": false,
+          "hasInsert": true,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch09-open-closed-world_13_query.tql",
+          "type": "query",
+          "lineNumber": 404,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        }
+      ]
+    },
+    "ch10-knowledge-graphs": {
+      "title": "Chapter 6: Knowledge Graphs and Why TypeDB Is Built for Them",
+      "manuscriptFile": "manuscript/10-knowledge-graphs.md",
+      "blockCount": 7,
+      "blocks": [
+        {
+          "filename": "ch10-knowledge-graphs_01_schema.tql",
+          "type": "schema",
+          "lineNumber": 109,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch10-knowledge-graphs_02_schema.tql",
+          "type": "schema",
+          "lineNumber": 138,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch10-knowledge-graphs_03_schema.tql",
+          "type": "schema",
+          "lineNumber": 173,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch10-knowledge-graphs_04_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 202,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch10-knowledge-graphs_05_schema.tql",
+          "type": "schema",
+          "lineNumber": 249,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch10-knowledge-graphs_06_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 345,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch10-knowledge-graphs_07_query.tql",
+          "type": "query",
+          "lineNumber": 446,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        }
+      ]
+    },
+    "ch11-owl-ontology": {
+      "title": "Chapter 7: OWL Ontology Modeling with TypeDB: A Better Tool for Ontology",
+      "manuscriptFile": "manuscript/11-owl-ontology.md",
+      "blockCount": 8,
+      "blocks": [
+        {
+          "filename": "ch11-owl-ontology_01_schema.tql",
+          "type": "schema",
+          "lineNumber": 165,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch11-owl-ontology_02_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 230,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch11-owl-ontology_03_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 289,
+          "hasDefine": true,
+          "hasInsert": true,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch11-owl-ontology_04_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 330,
+          "hasDefine": true,
+          "hasInsert": true,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch11-owl-ontology_05_insert.tql",
+          "type": "insert",
+          "lineNumber": 391,
+          "hasDefine": false,
+          "hasInsert": true,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch11-owl-ontology_06_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 409,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch11-owl-ontology_07_query.tql",
+          "type": "query",
+          "lineNumber": 431,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch11-owl-ontology_08_query.tql",
+          "type": "query",
+          "lineNumber": 439,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        }
+      ]
+    },
+    "ch12-beyond-owl": {
+      "title": "Chapter 8: Beyond OWL and SHACL: Why Dependent Type Theory Is the Future of Knowledge Representation",
+      "manuscriptFile": "manuscript/12-beyond-owl.md",
+      "blockCount": 6,
+      "blocks": [
+        {
+          "filename": "ch12-beyond-owl_01_schema.tql",
+          "type": "schema",
+          "lineNumber": 262,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch12-beyond-owl_02_query.tql",
+          "type": "query",
+          "lineNumber": 302,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch12-beyond-owl_03_insert.tql",
+          "type": "insert",
+          "lineNumber": 309,
+          "hasDefine": false,
+          "hasInsert": true,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch12-beyond-owl_04_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 329,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch12-beyond-owl_05_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 375,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch12-beyond-owl_06_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 405,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        }
+      ]
+    },
+    "ch13-hypergraphs": {
+      "title": "Chapter 9: Hypergraphs and PERA as Natural Hyperedges",
+      "manuscriptFile": "manuscript/13-hypergraphs.md",
+      "blockCount": 18,
+      "blocks": [
+        {
+          "filename": "ch13-hypergraphs_01_schema.tql",
+          "type": "schema",
+          "lineNumber": 140,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch13-hypergraphs_02_query.tql",
+          "type": "query",
+          "lineNumber": 154,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch13-hypergraphs_03_insert.tql",
+          "type": "insert",
+          "lineNumber": 184,
+          "hasDefine": false,
+          "hasInsert": true,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch13-hypergraphs_04_schema.tql",
+          "type": "schema",
+          "lineNumber": 220,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch13-hypergraphs_05_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 248,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch13-hypergraphs_06_schema.tql",
+          "type": "schema",
+          "lineNumber": 265,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch13-hypergraphs_07_insert.tql",
+          "type": "insert",
+          "lineNumber": 330,
+          "hasDefine": false,
+          "hasInsert": true,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch13-hypergraphs_08_insert.tql",
+          "type": "insert",
+          "lineNumber": 348,
+          "hasDefine": false,
+          "hasInsert": true,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch13-hypergraphs_09_query.tql",
+          "type": "query",
+          "lineNumber": 383,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch13-hypergraphs_10_query.tql",
+          "type": "query",
+          "lineNumber": 395,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch13-hypergraphs_11_query.tql",
+          "type": "query",
+          "lineNumber": 407,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch13-hypergraphs_12_query.tql",
+          "type": "query",
+          "lineNumber": 421,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch13-hypergraphs_13_insert.tql",
+          "type": "insert",
+          "lineNumber": 499,
+          "hasDefine": false,
+          "hasInsert": true,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch13-hypergraphs_14_schema.tql",
+          "type": "schema",
+          "lineNumber": 542,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch13-hypergraphs_15_query.tql",
+          "type": "query",
+          "lineNumber": 557,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch13-hypergraphs_16_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 573,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch13-hypergraphs_17_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 590,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch13-hypergraphs_18_insert.tql",
+          "type": "insert",
+          "lineNumber": 621,
+          "hasDefine": false,
+          "hasInsert": true,
+          "hasQuery": true
+        }
+      ]
+    },
+    "ch14-metagraphs": {
+      "title": "Chapter 10: Metagraphs in TypeDB: The Bipartite Graph Approach",
+      "manuscriptFile": "manuscript/14-metagraphs.md",
+      "blockCount": 12,
+      "blocks": [
+        {
+          "filename": "ch14-metagraphs_01_query.tql",
+          "type": "query",
+          "lineNumber": 122,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch14-metagraphs_02_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 144,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch14-metagraphs_03_insert.tql",
+          "type": "insert",
+          "lineNumber": 253,
+          "hasDefine": false,
+          "hasInsert": true,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch14-metagraphs_04_insert.tql",
+          "type": "insert",
+          "lineNumber": 283,
+          "hasDefine": false,
+          "hasInsert": true,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch14-metagraphs_05_query.tql",
+          "type": "query",
+          "lineNumber": 311,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch14-metagraphs_06_query.tql",
+          "type": "query",
+          "lineNumber": 324,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch14-metagraphs_07_query.tql",
+          "type": "query",
+          "lineNumber": 339,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch14-metagraphs_08_query.tql",
+          "type": "query",
+          "lineNumber": 354,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch14-metagraphs_09_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 373,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch14-metagraphs_10_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 396,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch14-metagraphs_11_schema.tql",
+          "type": "schema",
+          "lineNumber": 445,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch14-metagraphs_12_query.tql",
+          "type": "query",
+          "lineNumber": 461,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        }
+      ]
+    },
+    "ch15-ai-memory": {
+      "title": "Chapter 11: Metagraph Applications in AI Agent Memory",
+      "manuscriptFile": "manuscript/15-ai-memory.md",
+      "blockCount": 9,
+      "blocks": [
+        {
+          "filename": "ch15-ai-memory_01_schema.tql",
+          "type": "schema",
+          "lineNumber": 69,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch15-ai-memory_02_schema.tql",
+          "type": "schema",
+          "lineNumber": 141,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch15-ai-memory_03_schema.tql",
+          "type": "schema",
+          "lineNumber": 182,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch15-ai-memory_04_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 224,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch15-ai-memory_05_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 292,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch15-ai-memory_06_query.tql",
+          "type": "query",
+          "lineNumber": 760,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch15-ai-memory_07_query.tql",
+          "type": "query",
+          "lineNumber": 776,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch15-ai-memory_08_query.tql",
+          "type": "query",
+          "lineNumber": 791,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch15-ai-memory_09_query.tql",
+          "type": "query",
+          "lineNumber": 803,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        }
+      ]
+    },
+    "ch16-semantic-spacetime": {
+      "title": "Chapter 12: Semantic Space-Time in TypeDB: Extra Benefits of Types",
+      "manuscriptFile": "manuscript/16-semantic-spacetime.md",
+      "blockCount": 16,
+      "blocks": [
+        {
+          "filename": "ch16-semantic-spacetime_01_schema.tql",
+          "type": "schema",
+          "lineNumber": 119,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch16-semantic-spacetime_02_schema.tql",
+          "type": "schema",
+          "lineNumber": 196,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch16-semantic-spacetime_03_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 212,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch16-semantic-spacetime_04_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 226,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch16-semantic-spacetime_05_schema.tql",
+          "type": "schema",
+          "lineNumber": 261,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch16-semantic-spacetime_06_query.tql",
+          "type": "query",
+          "lineNumber": 445,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch16-semantic-spacetime_07_query.tql",
+          "type": "query",
+          "lineNumber": 466,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch16-semantic-spacetime_08_query.tql",
+          "type": "query",
+          "lineNumber": 480,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch16-semantic-spacetime_09_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 493,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch16-semantic-spacetime_10_schema.tql",
+          "type": "schema",
+          "lineNumber": 519,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch16-semantic-spacetime_11_query.tql",
+          "type": "query",
+          "lineNumber": 538,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch16-semantic-spacetime_12_query.tql",
+          "type": "query",
+          "lineNumber": 557,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch16-semantic-spacetime_13_query.tql",
+          "type": "query",
+          "lineNumber": 573,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch16-semantic-spacetime_14_query.tql",
+          "type": "query",
+          "lineNumber": 594,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch16-semantic-spacetime_15_insert.tql",
+          "type": "insert",
+          "lineNumber": 633,
+          "hasDefine": false,
+          "hasInsert": true,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch16-semantic-spacetime_16_query.tql",
+          "type": "query",
+          "lineNumber": 676,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        }
+      ]
+    },
+    "ch17-promise-graphs": {
+      "title": "Chapter 13: Promise Graph Theory and TypeDB for Edge AI Agents",
+      "manuscriptFile": "manuscript/17-promise-graphs.md",
+      "blockCount": 19,
+      "blocks": [
+        {
+          "filename": "ch17-promise-graphs_01_schema.tql",
+          "type": "schema",
+          "lineNumber": 72,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch17-promise-graphs_02_schema.tql",
+          "type": "schema",
+          "lineNumber": 240,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch17-promise-graphs_03_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 327,
+          "hasDefine": true,
+          "hasInsert": true,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch17-promise-graphs_04_insert.tql",
+          "type": "insert",
+          "lineNumber": 386,
+          "hasDefine": false,
+          "hasInsert": true,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch17-promise-graphs_05_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 426,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch17-promise-graphs_06_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 443,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch17-promise-graphs_07_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 472,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch17-promise-graphs_08_schema.tql",
+          "type": "schema",
+          "lineNumber": 496,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch17-promise-graphs_09_insert.tql",
+          "type": "insert",
+          "lineNumber": 523,
+          "hasDefine": false,
+          "hasInsert": true,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch17-promise-graphs_10_insert.tql",
+          "type": "insert",
+          "lineNumber": 584,
+          "hasDefine": false,
+          "hasInsert": true,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch17-promise-graphs_11_query.tql",
+          "type": "query",
+          "lineNumber": 649,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch17-promise-graphs_12_query.tql",
+          "type": "query",
+          "lineNumber": 675,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch17-promise-graphs_13_schema.tql",
+          "type": "schema",
+          "lineNumber": 695,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch17-promise-graphs_14_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 715,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch17-promise-graphs_15_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 731,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch17-promise-graphs_16_query.tql",
+          "type": "query",
+          "lineNumber": 747,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch17-promise-graphs_17_schema.tql",
+          "type": "schema",
+          "lineNumber": 792,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch17-promise-graphs_18_query.tql",
+          "type": "query",
+          "lineNumber": 812,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch17-promise-graphs_19_mixed.tql",
+          "type": "mixed",
+          "lineNumber": 827,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": true
+        }
+      ]
+    },
+    "ch18-what-comes-next": {
+      "title": "Chapter 14: What Comes Next — The Edges We Haven't Reached",
+      "manuscriptFile": "manuscript/18-what-comes-next.md",
+      "blockCount": 6,
+      "blocks": [
+        {
+          "filename": "ch18-what-comes-next_01_schema.tql",
+          "type": "schema",
+          "lineNumber": 25,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch18-what-comes-next_02_query.tql",
+          "type": "query",
+          "lineNumber": 52,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch18-what-comes-next_03_query.tql",
+          "type": "query",
+          "lineNumber": 64,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch18-what-comes-next_04_schema.tql",
+          "type": "schema",
+          "lineNumber": 110,
+          "hasDefine": true,
+          "hasInsert": false,
+          "hasQuery": false
+        },
+        {
+          "filename": "ch18-what-comes-next_05_query.tql",
+          "type": "query",
+          "lineNumber": 128,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": true
+        },
+        {
+          "filename": "ch18-what-comes-next_06_query.tql",
+          "type": "query",
+          "lineNumber": 281,
+          "hasDefine": false,
+          "hasInsert": false,
+          "hasQuery": false
+        }
+      ]
+    }
+  }
+}

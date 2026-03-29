@@ -1,0 +1,20 @@
+# Source: manuscript/16-semantic-spacetime.md:594
+# Chapter: Chapter 12: Semantic Space-Time in TypeDB: Extra Benefits of Types
+# Block: 14 | Type: query
+match
+  $agent isa agent, has learned-at $agent-learned;
+
+  # Facts the agent has learned
+  $hpe isa has-property-edge, links (owner: $agent, property-value: $property-value),
+    has recorded-at $property-time,
+    has property-name $prop-name;
+
+  # Filter: properties recorded after the agent was created
+  $property-time >= $agent-learned;
+
+  # Filter: only active facts (not expired)
+  $fact isa fact,
+    has learned-at $fact-learned,
+    has expired-at $fact-expired;
+
+select $agent, $prop-name, $property-value, $property-time;

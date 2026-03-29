@@ -1,0 +1,14 @@
+# Source: manuscript/16-semantic-spacetime.md:557
+# Chapter: Chapter 12: Semantic Space-Time in TypeDB: Extra Benefits of Types
+# Block: 12 | Type: query
+match
+  $reference isa sensor-reading, has timestamp $ref-time;
+  $se isa similar-edge, links (from-entity: $reference, to-entity: $similar),
+    has semantic-distance $distance;
+  $similar isa sensor-reading,
+    has timestamp $sim-time;
+
+  # Similarity threshold
+  $distance < 0.3;
+
+select $reference, $similar, $distance;

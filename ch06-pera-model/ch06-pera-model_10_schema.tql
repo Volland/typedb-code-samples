@@ -1,0 +1,18 @@
+# Source: manuscript/06-pera-model.md:364
+# Chapter: Chapter 2: The PERA Model: Entities, Relations, and Attributes
+# Block: 10 | Type: schema
+define
+
+entity person,
+  owns name,
+  plays recommendation:recommender,
+  plays recommendation:recommendee;
+
+relation recommendation,
+  relates recommender,
+  relates recommendee,
+  owns confidence,
+  owns reason;
+
+attribute confidence, value double;
+attribute reason, value string;

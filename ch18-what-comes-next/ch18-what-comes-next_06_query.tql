@@ -1,0 +1,11 @@
+# Source: manuscript/18-what-comes-next.md:281
+# Chapter: Chapter 14: What Comes Next — The Edges We Haven't Reached
+# Block: 6 | Type: query
+# Hypothetical: calling an external reasoner from TypeQL
+# Note: External reasoner integration is a planned future feature.
+# define
+#   fun is-reachable($from: node, $to: node) -> { boolean }:
+#     match
+#       # Would delegate to external SAT solver
+#       # with constraint "path-exists($from, $to, max-depth: 10)"
+#     return { $result };

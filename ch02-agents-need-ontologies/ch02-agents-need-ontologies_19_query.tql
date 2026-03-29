@@ -1,0 +1,12 @@
+# Source: manuscript/02-agents-need-ontologies.md:564
+# Chapter: Chapter 2: Why Agents Need Ontologies
+# Block: 19 | Type: query
+# Agent query: Does this transaction require approval?
+match
+  $account isa account,
+    has account-id "ACC123",
+    has account-type $acc-type;
+  $ar isa approval-requirement,
+    has approval-level $approval-level,
+    has threshold-amount $threshold;
+select $approval-level, $threshold;

@@ -1,0 +1,7 @@
+# Source: manuscript/07-typeql-deep-dive.md:581
+# Chapter: Chapter 3: TypeQL Deep Dive and Programmable TypeDB
+# Block: 33 | Type: query
+match
+$person isa person;
+
+reduce $count = count;

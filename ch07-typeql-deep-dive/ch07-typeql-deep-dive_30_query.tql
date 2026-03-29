@@ -1,0 +1,9 @@
+# Source: manuscript/07-typeql-deep-dive.md:538
+# Chapter: Chapter 3: TypeQL Deep Dive and Programmable TypeDB
+# Block: 30 | Type: query
+match
+$person isa person;
+not {
+  let $active = is-active-sender($person);
+  $active == true;
+};

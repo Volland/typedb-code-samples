@@ -1,0 +1,10 @@
+# Source: manuscript/07-typeql-deep-dive.md:386
+# Chapter: Chapter 3: TypeQL Deep Dive and Programmable TypeDB
+# Block: 22 | Type: query
+match
+$person isa person,
+  has age $age;
+let $adult = is-adult($age);
+$adult == true;
+let $group = age-group($age);
+$group == "senior";

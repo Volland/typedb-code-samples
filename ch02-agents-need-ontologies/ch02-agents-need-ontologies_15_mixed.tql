@@ -1,0 +1,52 @@
+# Source: manuscript/02-agents-need-ontologies.md:410
+# Chapter: Chapter 2: Why Agents Need Ontologies
+# Block: 15 | Type: mixed
+define
+  # Attributes
+  attribute name, value string;
+  attribute active-ingredient, value string;
+  attribute recommended-specialization, value string;
+  attribute min-dosage, value double;
+  attribute max-dosage, value double;
+  attribute contraindicated-with, value string;
+  attribute patient-id, value string;
+  attribute medication-id, value string;
+  attribute date-of-birth, value datetime;
+  attribute weight-kg, value double;
+
+  # Medication types
+  entity medication,
+    owns name,
+    owns medication-id,
+    owns active-ingredient,
+    owns recommended-specialization,
+    owns min-dosage,
+    owns max-dosage,
+    owns contraindicated-with;
+
+  # Patient and their state
+  entity patient,
+    owns patient-id,
+    owns date-of-birth,
+    owns weight-kg;
+
+  # Relationships and constraints
+  relation active-medication,
+    relates patient,
+    relates medication;
+  entity patient, plays active-medication:patient;
+  entity medication, plays active-medication:medication;
+
+  relation medication-contraindication,
+    relates medication-1,
+    relates medication-2;
+  entity medication, plays medication-contraindication:medication-1;
+  entity medication, plays medication-contraindication:medication-2;
+
+  # Function: check for medication conflicts for a patient
+  fun has-medication-conflict($patient: patient) -> { medication }:
+    match
+      $am1 isa active-medication, links (patient: $patient, medication: $medication-1);
+      $am2 isa active-medication, links (patient: $patient, medication: $medication-2);
+      $mc isa medication-contraindication, links (medication-1: $medication-1, medication-2: $medication-2);
+    return { $medication-1 };

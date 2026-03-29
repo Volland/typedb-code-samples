@@ -1,0 +1,15 @@
+# Source: manuscript/08-dependent-types.md:129
+# Chapter: Chapter 4: Dependent Types: A Deep Dive
+# Block: 2 | Type: schema
+define
+  relation parent-of,
+    relates parent,
+    relates child;
+
+  entity person;
+
+  entity adult sub person,
+    plays parent-of:parent;  # Only adults can be parents
+
+  entity minor sub person,
+    plays parent-of:child;   # Only minors can be children

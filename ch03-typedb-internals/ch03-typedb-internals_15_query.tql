@@ -1,0 +1,7 @@
+# Source: manuscript/03-typedb-internals.md:341
+# Chapter: Chapter 3: TypeDB Internals: The Power of Types You Don't Need to Fear
+# Block: 15 | Type: query
+match
+  $x isa $type;
+  $x has name $n;
+select $x, $type, $n;

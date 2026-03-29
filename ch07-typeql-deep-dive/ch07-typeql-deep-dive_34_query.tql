@@ -1,0 +1,7 @@
+# Source: manuscript/07-typeql-deep-dive.md:590
+# Chapter: Chapter 3: TypeQL Deep Dive and Programmable TypeDB
+# Block: 34 | Type: query
+match
+$message isa message;
+
+reduce $count = count;

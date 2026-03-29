@@ -1,0 +1,8 @@
+# Source: manuscript/07-typeql-deep-dive.md:293
+# Chapter: Chapter 3: TypeQL Deep Dive and Programmable TypeDB
+# Block: 17 | Type: query
+match
+$person isa person;
+$rel0 isa sends, links (sender: $person, message: $anon);
+
+reduce $count = count;

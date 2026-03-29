@@ -1,0 +1,14 @@
+# Source: manuscript/16-semantic-spacetime.md:196
+# Chapter: Chapter 12: Semantic Space-Time in TypeDB: Extra Benefits of Types
+# Block: 2 | Type: schema
+define
+
+relation biological-containment sub contains-edge,
+  relates organism,
+  relates organ,
+  owns tissue-count;
+
+relation decision-causality sub leads-to-edge,
+  relates decision-cause,
+  relates outcome,
+  owns decision-quality;

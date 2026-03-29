@@ -1,0 +1,10 @@
+# Source: manuscript/03-typedb-internals.md:375
+# Chapter: Chapter 3: TypeDB Internals: The Power of Types You Don't Need to Fear
+# Block: 17 | Type: mixed
+define
+
+fun friends_of_friends($a: person) -> { person }:
+    match
+      (friend: $a, friend: $b) isa friendship;
+      (friend: $b, friend: $c) isa friendship;
+    return { $c };

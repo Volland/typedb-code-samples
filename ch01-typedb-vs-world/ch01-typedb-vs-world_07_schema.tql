@@ -1,0 +1,37 @@
+# Source: manuscript/01-typedb-vs-world.md:538
+# Chapter: Chapter 1: TypeDB vs the World: Why Existing Databases Fall Short
+# Block: 7 | Type: schema
+define
+  attribute person-name, value string;
+  attribute person-age, value integer;
+  attribute medication-name, value string;
+  attribute medication-dosage, value string;
+  attribute site-name, value string;
+  attribute doctor-specialty, value string;
+  attribute prescription-date, value date;
+
+  entity doctor,
+    owns person-name,
+    owns doctor-specialty,
+    plays prescription:prescriber;
+
+  entity patient,
+    owns person-name,
+    owns person-age,
+    plays prescription:subject;
+
+  entity medication,
+    owns medication-name,
+    owns medication-dosage,
+    plays prescription:medication;
+
+  entity site,
+    owns site-name,
+    plays prescription:site;
+
+  relation prescription,
+    relates subject,
+    relates prescriber,
+    relates medication,
+    relates site,
+    owns prescription-date;

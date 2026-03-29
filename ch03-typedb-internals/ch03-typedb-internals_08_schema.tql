@@ -1,0 +1,11 @@
+# Source: manuscript/03-typedb-internals.md:200
+# Chapter: Chapter 3: TypeDB Internals: The Power of Types You Don't Need to Fear
+# Block: 8 | Type: schema
+define
+
+entity person,
+  owns name,
+  owns birth-date;
+
+attribute name, value string;
+attribute birth-date, value string;

@@ -1,0 +1,10 @@
+# Source: manuscript/07-typeql-deep-dive.md:241
+# Chapter: Chapter 3: TypeQL Deep Dive and Programmable TypeDB
+# Block: 13 | Type: query
+match
+
+$person isa person;
+$person has name $name;
+$person has age $age;
+
+select $name, $age;

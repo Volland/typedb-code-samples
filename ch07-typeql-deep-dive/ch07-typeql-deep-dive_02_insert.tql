@@ -1,0 +1,20 @@
+# Source: manuscript/07-typeql-deep-dive.md:53
+# Chapter: Chapter 3: TypeQL Deep Dive and Programmable TypeDB
+# Block: 2 | Type: insert
+insert
+
+$alice isa person,
+  has name "Alice",
+  has email "alice@example.com",
+  has age 28;
+
+$bob isa person,
+  has name "Bob",
+  has email "bob@example.com";
+
+$msg isa message,
+  has content "Hello Bob!",
+  has timestamp 2026-03-28;
+
+$r isa sends, links (sender: $alice, message: $msg),
+  has timestamp 2026-03-28;

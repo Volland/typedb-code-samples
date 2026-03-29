@@ -1,0 +1,59 @@
+# Source: manuscript/17-promise-graphs.md:523
+# Chapter: Chapter 13: Promise Graph Theory and TypeDB for Edge AI Agents
+# Block: 9 | Type: insert
+match
+  $agent-a isa agent, has agent-id "agent:acme-translator-001";
+  $agent-b isa agent, has agent-id "agent:cloudml-lm-001";
+insert
+  # Create a shared translation task
+  $task isa shared-task,
+    has task-id "task:translate-user-input-2026-03",
+    has task-description "Translate user query and return results",
+    has task-status "in-progress",
+    has task-deadline 2026-03-28T15:00:00.000;
+
+  # Agent A (Acme) is responsible for input validation and result reporting
+  $to1 isa task-ownership, links (task: $task, responsible-agent: $agent-a);
+
+  # Agent B (CloudML) is responsible for translation execution
+  $to2 isa task-ownership, links (task: $task, responsible-agent: $agent-b);
+
+  # Promise chain: A's validation promise → B's translation promise → A's reporting promise
+
+  # Promise 1: Agent A promises to validate input and send clean request
+  $promise-validate isa promise,
+    has promise-id "promise:acme-validate-001",
+    has promise-type "input-validation",
+    has intent-description "Validate input and forward clean request",
+    has created-timestamp 2026-03-28T11:00:00.000,
+    has promise-status "declared";
+
+  $rp1 isa promise-binding, links (creator: $agent-a, target: $agent-b),
+    has promise-id "promise:acme-validate-001";
+
+  # Promise 2: Agent B promises to translate and return results
+  $promise-translate isa promise,
+    has promise-id "promise:cloudml-translate-001",
+    has promise-type "language-translation",
+    has intent-description "Translate input and return language codes",
+    has deadline 2026-03-28T14:55:00.000,
+    has created-timestamp 2026-03-28T11:00:00.000,
+    has promise-status "declared";
+
+  $rp2 isa promise-binding, links (creator: $agent-b, target: $agent-a),
+    has promise-id "promise:cloudml-translate-001";
+
+  # Promise 3: Agent A promises to report results accurately
+  $promise-report isa promise,
+    has promise-id "promise:acme-report-001",
+    has promise-type "result-reporting",
+    has intent-description "Report translation results to user",
+    has created-timestamp 2026-03-28T11:00:00.000,
+    has promise-status "declared";
+
+  $rp3 isa promise-binding, links (creator: $agent-a, target: $agent-b),
+    has promise-id "promise:acme-report-001";
+
+  # Promise dependencies
+  $pc1 isa promise-chain, links (predecessor: $promise-validate, successor: $promise-translate);
+  $pc2 isa promise-chain, links (predecessor: $promise-translate, successor: $promise-report);

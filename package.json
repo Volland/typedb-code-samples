@@ -1,0 +1,22 @@
+{
+  "name": "typedb-book-code-samples",
+  "version": "1.0.0",
+  "description": "TypeQL code samples extracted from 'TypeDB for Edge AI Agents' book, with test runner",
+  "private": true,
+  "scripts": {
+    "extract": "npx tsx extract-typeql.ts",
+    "test": "npx tsx run-samples.ts",
+    "test:chapter": "npx tsx run-samples.ts --chapter",
+    "test:dry": "npx tsx run-samples.ts --dry-run",
+    "docker:up": "docker compose up -d --wait",
+    "docker:down": "docker compose down -v"
+  },
+  "dependencies": {
+    "typedb-driver": "^2.29.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.21.0",
+    "typescript": "^5.5.0",
+    "@types/node": "^20.0.0"
+  }
+}

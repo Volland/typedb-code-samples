@@ -1,0 +1,16 @@
+# Source: manuscript/07-typeql-deep-dive.md:400
+# Chapter: Chapter 3: TypeQL Deep Dive and Programmable TypeDB
+# Block: 23 | Type: mixed
+define
+
+# Transitive closure: find all people reachable through "knows" relations
+fun knows-transitively($person1: person) -> { person }:
+  match
+    $rel1 isa knows, links (knower: $person1, known: $person2);
+  return { $person2 };
+
+fun knows-transitively($person1: person) -> { person }:
+  match
+    $rel1 isa knows, links (knower: $person1, known: $intermediate);
+    let $person2 in knows-transitively($intermediate);
+  return { $person2 };

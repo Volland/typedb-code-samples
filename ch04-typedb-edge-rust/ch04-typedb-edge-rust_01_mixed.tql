@@ -1,0 +1,21 @@
+# Source: manuscript/04-typedb-edge-rust.md:70
+# Chapter: Chapter 4: TypeDB at the Edge: Open Source, Rust, and the Future
+# Block: 1 | Type: mixed
+define
+
+  # Function: calculate network efficiency
+  fun network-efficiency($network: network) -> double:
+      match
+        $network has throughput $t;
+        $network has latency $l;
+        ?l-adj = $l + 1;
+        ?efficiency = $t / ?l-adj;
+      return first ?efficiency;
+
+  # Function using the first function
+  fun is-high-efficiency($network: network) -> boolean:
+      match
+        ?eff = network-efficiency($network);
+        ?eff > 0.8;
+        let $result = true;
+      return first $result;

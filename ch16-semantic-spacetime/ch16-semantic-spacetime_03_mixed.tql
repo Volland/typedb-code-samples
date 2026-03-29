@@ -1,0 +1,12 @@
+# Source: manuscript/16-semantic-spacetime.md:212
+# Chapter: Chapter 12: Semantic Space-Time in TypeDB: Extra Benefits of Types
+# Block: 3 | Type: mixed
+define
+
+fun detect-temporal-order-violation() -> { agent, agent, learned-at, learned-at }:
+  match
+    $cause isa agent, has learned-at $cause-time;
+    $effect isa agent, has learned-at $effect-time;
+    $l isa leads-to-edge, links (cause: $cause, effect: $effect), has causal-strength $strength;
+    $cause-time > $effect-time;
+  return { $cause, $effect, $cause-time, $effect-time };

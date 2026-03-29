@@ -1,0 +1,8 @@
+# Source: manuscript/17-promise-graphs.md:792
+# Chapter: Chapter 13: Promise Graph Theory and TypeDB for Edge AI Agents
+# Block: 17 | Type: schema
+define
+  # In TypeDB 3.x, uniqueness is enforced via @key annotations
+  entity agent, owns agent-id @key;
+  entity promise, owns promise-id @key;
+  entity assessment, owns assessment-id @key;

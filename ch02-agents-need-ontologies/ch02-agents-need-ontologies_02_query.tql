@@ -1,0 +1,10 @@
+# Source: manuscript/02-agents-need-ontologies.md:80
+# Chapter: Chapter 2: Why Agents Need Ontologies
+# Block: 2 | Type: query
+# Example: An agent learning what types of patients can receive a treatment
+match
+  $rel sub relation;
+  $rel relates prescribed-to;
+  $patient-type sub entity;
+  $patient-type plays $rel:prescribed-to;
+select $patient-type;

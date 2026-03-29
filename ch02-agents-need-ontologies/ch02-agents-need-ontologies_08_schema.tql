@@ -1,0 +1,22 @@
+# Source: manuscript/02-agents-need-ontologies.md:261
+# Chapter: Chapter 2: Why Agents Need Ontologies
+# Block: 8 | Type: schema
+define
+  attribute license-number, value string;
+  attribute specialization, value string;
+
+  entity healthcare-provider,
+    owns license-number,
+    owns specialization;
+
+  entity physician sub healthcare-provider;
+  entity nurse sub healthcare-provider;
+  entity pharmacist sub healthcare-provider;
+
+  relation medication-prescription,
+    relates prescriber,
+    relates medication,
+    relates patient;
+
+  entity physician, plays medication-prescription:prescriber;
+  entity pharmacist, plays medication-prescription:prescriber;

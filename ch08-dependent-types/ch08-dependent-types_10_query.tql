@@ -1,0 +1,17 @@
+# Source: manuscript/08-dependent-types.md:420
+# Chapter: Chapter 4: Dependent Types: A Deep Dive
+# Block: 10 | Type: query
+match
+  $reviewer isa verified-account;
+  $reviewer has reputation-score $score;
+  $score > 50;
+
+  $product isa product;
+  $review isa review, links (reviewer: $reviewer, subject: $product);
+  $review has rating $rating;
+  $rating >= 4;
+
+  not {
+    $fr isa fake-review, links (reviewer: $reviewer, subject: $product);
+  };
+fetch { $product.*, $reviewer.*, $rating.* };

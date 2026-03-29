@@ -1,0 +1,15 @@
+# Source: manuscript/10-knowledge-graphs.md:109
+# Chapter: Chapter 6: Knowledge Graphs and Why TypeDB Is Built for Them
+# Block: 1 | Type: schema
+define
+
+  entity person;
+  entity product;
+  entity supplier;
+
+  relation supplies,
+    relates supplier,
+    relates product;
+
+  supplier plays supplies:supplier;
+  product plays supplies:product;

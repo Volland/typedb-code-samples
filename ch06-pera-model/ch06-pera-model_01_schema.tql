@@ -1,0 +1,41 @@
+# Source: manuscript/06-pera-model.md:33
+# Chapter: Chapter 2: The PERA Model: Entities, Relations, and Attributes
+# Block: 1 | Type: schema
+define
+
+entity device,
+  owns model,
+  owns serial-number,
+  owns firmware-version;
+
+entity sensor sub device,
+  owns unit,
+  owns accuracy;
+
+entity camera sub sensor,
+  owns resolution,
+  owns frame-rate;
+
+entity temperature-sensor sub sensor;
+
+entity person,
+  owns name,
+  owns email;
+
+entity location,
+  owns address,
+  owns latitude,
+  owns longitude;
+
+attribute model, value string;
+attribute serial-number, value string;
+attribute firmware-version, value string;
+attribute unit, value string;
+attribute accuracy, value double;
+attribute resolution, value string;
+attribute frame-rate, value integer;
+attribute name, value string;
+attribute email, value string;
+attribute address, value string;
+attribute latitude, value double;
+attribute longitude, value double;

@@ -1,0 +1,16 @@
+# Source: manuscript/02-agents-need-ontologies.md:327
+# Chapter: Chapter 2: Why Agents Need Ontologies
+# Block: 12 | Type: query
+# Agent query: Can this patient receive this medication?
+# (Assumes schema from above with patient, medication, and their attributes defined)
+match
+  $patient isa patient,
+    has patient-id $patient-id;
+  $medication isa medication,
+    has medication-id $med-id;
+
+  # Check if there are contraindications
+  $medication has contraindications $contra;
+  $patient has condition $condition;
+  $condition == $contra;
+select $patient-id, $med-id, $contra, $condition;

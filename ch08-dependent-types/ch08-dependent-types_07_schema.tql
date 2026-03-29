@@ -1,0 +1,23 @@
+# Source: manuscript/08-dependent-types.md:350
+# Chapter: Chapter 4: Dependent Types: A Deep Dive
+# Block: 7 | Type: schema
+define
+  entity person;
+  entity company;
+
+  relation employment,
+    relates employee,
+    relates employer;
+  person plays employment:employee;
+  company plays employment:employer;
+
+  # A 2-cube: a relationship about relationships
+  relation employment-history,
+    relates employment-instance,
+    owns start-date,
+    owns end-date;
+
+  attribute start-date, value datetime;
+  attribute end-date, value datetime;
+
+  employment plays employment-history:employment-instance;

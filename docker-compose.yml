@@ -1,0 +1,18 @@
+services:
+  typedb:
+    image: typedb/typedb:latest
+    container_name: typedb-book-test
+    ports:
+      - "1729:1729"
+      - "8000:8000"
+    volumes:
+      - typedb-test-data:/var/lib/typedb/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8000/ || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+volumes:
+  typedb-test-data:

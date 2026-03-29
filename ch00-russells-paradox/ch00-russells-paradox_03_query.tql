@@ -1,0 +1,9 @@
+# SKIP: illustrative fragment or intentional error
+# Source: manuscript/00-russells-paradox.md:267
+# Chapter: Chapter 0: Russell's Paradox and How Type Theory Rebuilt the Foundations of Mathematics and Logic
+# Block: 3 | Type: query
+entity person,
+    plays travel-history:traveler;
+
+relation travel-history,
+    relates traveler;

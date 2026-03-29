@@ -1,0 +1,10 @@
+# Source: manuscript/07-typeql-deep-dive.md:460
+# Chapter: Chapter 3: TypeQL Deep Dive and Programmable TypeDB
+# Block: 26 | Type: query
+match
+$person isa person;
+let $trusted = is-trusted($person);
+$trusted == true;
+
+# Finds only people who are active senders AND have no complaints
+# The logic is nested three levels deep but reads simply at the top level

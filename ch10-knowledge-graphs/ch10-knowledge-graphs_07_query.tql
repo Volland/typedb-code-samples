@@ -1,0 +1,29 @@
+# Source: manuscript/10-knowledge-graphs.md:446
+# Chapter: Chapter 6: Knowledge Graphs and Why TypeDB Is Built for Them
+# Block: 7 | Type: query
+# Find all products ordered by a customer
+match
+  $customer isa customer, has customer-email "alice@example.com";
+  $po isa places-order, links (placing-customer: $customer, placed-order: $order);
+  $ci isa contains-item, links (containing-order: $order, contained-product: $product);
+fetch { $product.* };
+
+# Find products with low inventory
+match
+  $product isa product, has product-name $name;
+  $supplier isa supplier, has supplier-name $supplier-name;
+  $inv isa inventory, links (stocked-product: $product, stocking-supplier: $supplier);
+  $inv has stock-level $level;
+  $level < 5;
+select $name, $supplier-name;
+
+# Find potential recommendations for a customer
+match
+  $customer isa customer, has customer-email "bob@example.com";
+  $po1 isa places-order, links (placing-customer: $customer, placed-order: $order1);
+  $ci1 isa contains-item, links (containing-order: $order1, contained-product: $recent-product);
+  $po2 isa places-order, links (placing-customer: $other-customer, placed-order: $order2);
+  $ci2 isa contains-item, links (containing-order: $order2, contained-product: $recommended-product);
+  $other-customer != $customer;
+  $recent-product != $recommended-product;
+fetch { $recommended-product.* };

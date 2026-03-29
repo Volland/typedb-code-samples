@@ -1,0 +1,40 @@
+# Source: manuscript/15-ai-memory.md:182
+# Chapter: Chapter 11: Metagraph Applications in AI Agent Memory
+# Block: 3 | Type: schema
+define
+
+# Concept hierarchy
+entity semantic-link,
+  owns relation-id,
+  plays is-a:from-entity,
+  plays is-a:to-entity,
+  plays has-property:subject;
+
+relation is-a,
+  relates from-entity,
+  relates to-entity,
+  owns confidence;
+
+relation part-of,
+  relates from-entity,
+  relates to-entity,
+  owns composition-type;
+
+relation has-property,
+  relates subject,
+  relates property,
+  owns property-value;
+
+entity property,
+  owns property-id,
+  owns property-name,
+  owns property-type,
+  plays has-property:property;
+
+attribute relation-id, value string;
+attribute property-id, value string;
+attribute property-name, value string;
+attribute property-type, value string;
+attribute property-value, value string;
+attribute confidence, value double;
+attribute composition-type, value string;

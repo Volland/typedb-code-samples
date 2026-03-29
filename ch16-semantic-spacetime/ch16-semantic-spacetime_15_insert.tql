@@ -1,0 +1,41 @@
+# Source: manuscript/16-semantic-spacetime.md:633
+# Chapter: Chapter 12: Semantic Space-Time in TypeDB: Extra Benefits of Types
+# Block: 15 | Type: insert
+# Agent performs a learning session
+insert
+  $agent isa learning-agent,
+    has agent-id "mobile-robot-alpha",
+    has learned-at 2026-03-28T08:00:00;
+
+  $reading1 isa sensor-reading,
+    has timestamp 2026-03-28T08:15:00,
+    has raw-value 23.5,
+    has unit "celsius";
+
+  $reading2 isa sensor-reading,
+    has timestamp 2026-03-28T08:16:00,
+    has raw-value 23.7,
+    has unit "celsius";
+
+  # Readings are similar (both temperature, close values)
+  $se isa similar-edge, links (from-entity: $reading1, to-entity: $reading2),
+    has semantic-distance 0.05;
+
+  # Agent observes both readings
+  $hpe1 isa has-property-edge, links (owner: $agent, property-value: $reading1),
+    has recorded-at 2026-03-28T08:15:00;
+
+  $hpe2 isa has-property-edge, links (owner: $agent, property-value: $reading2),
+    has recorded-at 2026-03-28T08:16:00;
+
+  # Observation leads to a conclusion
+  $conclusion isa fact,
+    has fact-id "temp-stable",
+    has description "temperature is stable",
+    has learned-at 2026-03-28T08:20:00;
+
+  $l1 isa leads-to-edge, links (cause: $reading1, effect: $conclusion),
+    has causal-strength 0.8;
+
+  $l2 isa leads-to-edge, links (cause: $reading2, effect: $conclusion),
+    has causal-strength 0.9;

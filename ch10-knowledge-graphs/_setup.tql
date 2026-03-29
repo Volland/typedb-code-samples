@@ -1,0 +1,170 @@
+# _setup.tql — Chapter 10: Knowledge Graphs and Why TypeDB Is Built for Them
+# Auto-generated setup providing all types needed by chapter blocks.
+#
+# Blocks 01-06 define schemas progressively. Block 06 is the most comprehensive.
+# This file provides the superset of all types across all 7 blocks.
+
+define
+
+# ── Attribute types ──────────────────────────────────────────────────────────
+
+attribute supplier-name, value string;
+attribute supplier-location, value string;
+attribute supplier-rating, value double;
+attribute supplier-id, value string;
+attribute product-name, value string;
+attribute product-price, value double;
+attribute product-id, value string;
+attribute product-category, value string;
+attribute purchase-quantity, value integer;
+attribute purchase-date, value datetime;
+attribute customer-id, value string;
+attribute customer-name, value string;
+attribute customer-email, value string;
+attribute registration-date, value datetime;
+attribute order-id, value string;
+attribute order-date, value datetime;
+attribute order-status, value string;
+attribute quantity, value integer;
+attribute stock-level, value integer;
+attribute project-name, value string;
+attribute person-name, value string;
+attribute deliverable-name, value string;
+attribute employee-id, value string;
+attribute salary, value double;
+attribute budget, value double;
+attribute team-size, value integer;
+attribute skill-level, value string;
+attribute title, value string;
+attribute created-date, value datetime;
+attribute contract-value, value double;
+attribute renewal-date, value datetime;
+attribute version, value string;
+attribute effective-date, value datetime;
+
+# ── Entity types ─────────────────────────────────────────────────────────────
+
+entity person,
+  owns person-name,
+  plays manages:manager,
+  plays delivers:person;
+
+entity supplier,
+  owns supplier-name,
+  owns supplier-location,
+  owns supplier-rating,
+  owns supplier-id,
+  plays supplies:supplier,
+  plays purchase:seller,
+  plays inventory:supplier;
+
+entity product,
+  owns product-name,
+  owns product-price,
+  owns product-id,
+  owns product-category,
+  plays supplies:product,
+  plays purchase:product,
+  plays contains-item:product,
+  plays inventory:product,
+  plays high-demand:product;
+
+entity customer,
+  owns customer-id,
+  owns customer-name,
+  owns customer-email,
+  owns registration-date,
+  plays purchase:buyer,
+  plays places-order:customer,
+  plays high-demand:customer;
+
+entity order,
+  owns order-id,
+  owns order-date,
+  owns order-status,
+  plays places-order:order,
+  plays contains-item:order;
+
+entity project,
+  owns project-name,
+  plays manages:project;
+
+entity deliverable,
+  owns deliverable-name,
+  plays delivers:deliverable;
+
+entity employee,
+  owns employee-id,
+  owns salary;
+
+entity manager sub employee,
+  owns budget,
+  owns team-size;
+
+entity contributor sub employee,
+  owns skill-level;
+
+entity document,
+  owns title,
+  owns created-date;
+
+entity contract sub document,
+  owns contract-value,
+  owns renewal-date;
+
+entity policy sub document,
+  owns version,
+  owns effective-date;
+
+# ── Relation types ───────────────────────────────────────────────────────────
+
+relation supplies,
+  relates supplier,
+  relates product;
+
+relation purchase,
+  relates buyer,
+  relates seller,
+  relates product,
+  relates quantity,
+  relates date;
+
+purchase-quantity plays purchase:quantity;
+purchase-date plays purchase:date;
+
+relation places-order,
+  relates customer,
+  relates order;
+
+relation contains-item,
+  relates order,
+  relates product,
+  relates quantity;
+
+quantity plays contains-item:quantity;
+
+relation inventory,
+  relates product,
+  relates supplier,
+  relates stock-level;
+
+stock-level plays inventory:stock-level;
+
+relation manages,
+  relates manager,
+  relates project;
+
+relation delivers,
+  relates person,
+  relates deliverable;
+
+relation high-demand,
+  relates customer,
+  relates product;
+
+relation inventory-alert,
+  relates product,
+  relates supplier;
+
+product plays inventory-alert:product;
+supplier plays inventory-alert:supplier;

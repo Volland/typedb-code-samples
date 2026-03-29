@@ -1,0 +1,11 @@
+# Source: manuscript/08-dependent-types.md:479
+# Chapter: Chapter 4: Dependent Types: A Deep Dive
+# Block: 12 | Type: query
+# Query 2: Join with constraints
+match
+  $user isa user, has id "user-123";
+  $fr isa follows-reviewer, links (viewer: $user, reviewer: $reviewer);
+  $rv isa review, links (reviewer: $reviewer);
+  $reviewer has reputation-score $score;
+  $score >= 70;
+fetch { $reviewer.* };

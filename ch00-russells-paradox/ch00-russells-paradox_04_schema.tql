@@ -1,0 +1,11 @@
+# Source: manuscript/00-russells-paradox.md:363
+# Chapter: Chapter 0: Russell's Paradox and How Type Theory Rebuilt the Foundations of Mathematics and Logic
+# Block: 4 | Type: schema
+define
+
+entity person, plays employment:employee;
+entity organization, plays employment:employer;
+
+relation employment,
+    relates employer,
+    relates employee;

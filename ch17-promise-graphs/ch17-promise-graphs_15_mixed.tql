@@ -1,0 +1,12 @@
+# Source: manuscript/17-promise-graphs.md:731
+# Chapter: Chapter 13: Promise Graph Theory and TypeDB for Edge AI Agents
+# Block: 15 | Type: mixed
+define
+  # Only certain promise types can follow others
+  # Type constraints on promise-chain roles enforce valid sequencing.
+  # Only certain promise types can follow others:
+  fun valid-chain-check($p1: promise) -> { promise }:
+    match
+      $pc isa promise-chain, links (predecessor: $p1, successor: $p2);
+      $p2 isa promise;
+    return { $p2 };

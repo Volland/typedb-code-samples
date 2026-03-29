@@ -1,0 +1,14 @@
+# Source: manuscript/02-agents-need-ontologies.md:345
+# Chapter: Chapter 2: Why Agents Need Ontologies
+# Block: 13 | Type: query
+# Agent query: Is the prescriber authorized?
+match
+  $physician isa physician,
+    has license-status $status;
+  $status == "active";
+  $physician has specialization $spec;
+
+  $medication isa medication,
+    has recommended-specialization $med-spec;
+  $med-spec == $spec;
+select $physician;

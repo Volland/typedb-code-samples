@@ -1,0 +1,16 @@
+# Source: manuscript/17-promise-graphs.md:675
+# Chapter: Chapter 13: Promise Graph Theory and TypeDB for Edge AI Agents
+# Block: 12 | Type: query
+# A promise has full attributes
+match
+$promise isa promise,
+  has promise-id $pid,
+  has promise-type $ptype,
+  has intent-description $desc,
+  has promise-status $status,
+  has created-timestamp $ts;
+
+# Relations track the promise lifecycle
+$r isa promise-binding, links (creator: $agent, target: $target),
+  has promise-id $pid;
+select $pid, $ptype, $desc, $status;

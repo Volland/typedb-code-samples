@@ -1,0 +1,12 @@
+# Source: manuscript/13-hypergraphs.md:526
+# Chapter: Chapter 9: Hypergraphs and PERA as Natural Hyperedges
+# Block: 14 | Type: query
+relation trial-enrollment-review:
+  relates enrollment,
+  relates reviewer,
+  relates approval-status;
+
+relation adverse-event-escalation:
+  relates adverse-event,
+  relates escalation-level,
+  relates escalation-reviewer;

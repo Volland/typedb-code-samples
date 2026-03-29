@@ -1,0 +1,14 @@
+# Source: manuscript/15-ai-memory.md:760
+# Chapter: Chapter 11: Metagraph Applications in AI Agent Memory
+# Block: 6 | Type: query
+# Find all events in strict temporal order involving a specific person
+match
+$ag isa ai-agent, has agent-id "ag_alice_bot";
+$mem1 isa memory, links (rememberer: $ag, episode: $e1);
+$mem2 isa memory, links (rememberer: $ag, episode: $e2);
+$seq isa sequence, links (before: $e1, after: $e2);
+$int1 isa interaction, links (event: $e1, participant: $p);
+$int2 isa interaction, links (event: $e2, participant: $p);
+$p isa person, has name "Bob";
+$seq has gap-minutes $gap;
+select $e1, $e2, $gap;

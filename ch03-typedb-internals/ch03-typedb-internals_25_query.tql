@@ -1,0 +1,5 @@
+# Source: manuscript/03-typedb-internals.md:569
+# Chapter: Chapter 3: TypeDB Internals: The Power of Types You Don't Need to Fear
+# Block: 25 | Type: query
+# Schema fragment:
+# entity person, owns name;

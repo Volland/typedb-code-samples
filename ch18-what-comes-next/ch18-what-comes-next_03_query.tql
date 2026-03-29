@@ -1,0 +1,13 @@
+# SKIP: illustrative fragment or intentional error
+# Source: manuscript/18-what-comes-next.md:64
+# Chapter: Chapter 14: What Comes Next — The Edges We Haven't Reached
+# Block: 3 | Type: query
+# Find medications similar to a known drug AND contraindicated for the patient
+match
+  $patient isa patient, has patient-id "P123";
+  $known-med isa medication, has embedding $known-emb;
+  $candidate isa medication, has embedding $cand-emb;
+  $cand-emb similar_to $known-emb with distance < 0.2;
+  $c isa contraindication, links (patient: $patient, medication: $candidate);
+  $candidate has name $cand-name;
+select $cand-name;

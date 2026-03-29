@@ -1,0 +1,16 @@
+# Source: manuscript/18-what-comes-next.md:110
+# Chapter: Chapter 14: What Comes Next — The Edges We Haven't Reached
+# Block: 4 | Type: schema
+define
+
+  # Note: Set and map value types (set<string>, map<string, string>) are planned features for a future TypeDB release.
+  attribute tags, value string;
+
+  attribute configuration, value string;
+
+  attribute feature-scores, value string;
+
+  entity agent,
+    owns tags,
+    owns configuration,
+    owns feature-scores;

@@ -1,0 +1,16 @@
+# Source: manuscript/13-hypergraphs.md:330
+# Chapter: Chapter 9: Hypergraphs and PERA as Natural Hyperedges
+# Block: 7 | Type: insert
+# Insert base entities
+insert
+  $alice isa patient, has patient-id "P001", has name "Alice Johnson";
+  $bob isa patient, has patient-id "P002", has name "Bob Smith";
+  $dr-smith isa doctor, has license-id "D001", has name "Dr. Smith";
+  $dr-jones isa doctor, has license-id "D002", has name "Dr. Jones";
+  $hospital-a isa hospital, has hospital-id "H001", has name "Hospital A";
+  $trial-x isa trial, has trial-id "TX-2026", has title "Trial X",
+    has start-date 2026-01-01, has end-date 2026-12-31;
+  $med-alpha isa medication, has drug-code "DA-001", has name "Alpha Compound";
+  $med-beta isa medication, has drug-code "DB-001", has name "Beta Compound";
+  $adverse-dizziness isa adverse-event-type,
+    has event-code "AE-001", has description "Dizziness";

@@ -1,0 +1,7 @@
+# Source: manuscript/02-agents-need-ontologies.md:122
+# Chapter: Chapter 2: Why Agents Need Ontologies
+# Block: 4 | Type: query
+# Example: Agent introspecting the ontology to find all defined relationship types
+match
+  $relation-type sub relation;
+select $relation-type;

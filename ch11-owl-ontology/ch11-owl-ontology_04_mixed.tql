@@ -1,0 +1,27 @@
+# Source: manuscript/11-owl-ontology.md:330
+# Chapter: Chapter 7: OWL Ontology Modeling with TypeDB: A Better Tool for Ontology
+# Block: 4 | Type: mixed
+define
+
+relation delivery,
+    relates vehicle,
+    relates cargo;
+
+entity vehicle,
+    plays delivery:vehicle;
+entity package,
+    plays delivery:cargo;
+
+# Note: TypeDB 3.0 uses functions (fun) for derived knowledge.
+fun max_one_delivery($vehicle: vehicle) -> { delivery }:
+    match
+        $d1 (vehicle: $vehicle) isa delivery;
+        $d2 (vehicle: $vehicle) isa delivery;
+        not { $d1 is $d2; };
+    return { $d1 };
+
+# Insert
+insert
+$v isa vehicle;
+$p isa package;
+(vehicle: $v, cargo: $p) isa delivery;

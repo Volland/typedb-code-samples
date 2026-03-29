@@ -1,0 +1,15 @@
+# Source: manuscript/06-pera-model.md:281
+# Chapter: Chapter 2: The PERA Model: Entities, Relations, and Attributes
+# Block: 8 | Type: schema
+define
+
+entity device @abstract;
+
+entity sensor sub device,
+  owns unit,
+  owns accuracy;
+
+entity actuator sub device,
+  owns response-time;
+
+attribute response-time, value integer;

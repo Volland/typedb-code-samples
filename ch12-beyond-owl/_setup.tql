@@ -1,0 +1,70 @@
+# _setup.tql — Chapter 12: Beyond OWL and SHACL
+# Auto-generated setup providing all types needed by chapter blocks.
+#
+# Blocks 01-06 define various schemas for dependent-type constraints.
+# This file provides the superset of all types across all 6 blocks.
+
+define
+
+# ── Attribute types ──────────────────────────────────────────────────────────
+
+attribute name, value string;
+attribute age, value integer;
+attribute employee-id, value string;
+attribute salary, value double;
+attribute manager-attr, value string;
+attribute reports, value string;
+attribute security-level, value integer;
+attribute clearance-level, value integer;
+attribute source, value string;
+attribute confidence, value double;
+
+# ── Entity types ─────────────────────────────────────────────────────────────
+
+entity person,
+  owns name,
+  owns age,
+  owns clearance-level,
+  plays team-assignment:member;
+
+entity employee sub person,
+  owns employee-id,
+  owns salary,
+  plays manages:employee;
+
+entity manager sub employee,
+  plays manages:manager;
+
+entity project,
+  owns name,
+  owns security-level,
+  plays team-assignment:project;
+
+entity evidence,
+  owns source,
+  owns confidence,
+  plays supports:evidence;
+
+entity recommendation,
+  plays supports:claim;
+
+# ── Relation types ───────────────────────────────────────────────────────────
+
+relation manages,
+  relates manager,
+  relates employee;
+
+relation team-assignment,
+  relates member,
+  relates project;
+
+relation trusts,
+  relates trustor,
+  relates trustee;
+
+entity agent,
+  plays trusts:trustor;
+
+relation supports,
+  relates evidence,
+  relates claim;

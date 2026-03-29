@@ -1,0 +1,8 @@
+# Source: manuscript/07-typeql-deep-dive.md:418
+# Chapter: Chapter 3: TypeQL Deep Dive and Programmable TypeDB
+# Block: 24 | Type: query
+match
+$alice isa person, has name "Alice";
+let $someone in knows-transitively($alice);
+
+# Returns Alice and everyone she knows directly or indirectly

@@ -1,0 +1,21 @@
+# Source: manuscript/14-metagraphs.md:373
+# Chapter: Chapter 10: Metagraphs in TypeDB: The Bipartite Graph Approach
+# Block: 9 | Type: mixed
+define
+
+# Note: TypeDB 3.0 uses functions (fun) for derived knowledge.
+# This rule-like logic can be expressed as a function:
+fun learning-enables-completion($person: person) -> { causality }:
+  match
+    $learn isa episodic-event, links (actor: $person, action-target: $concept),
+      has action-type "learned-concept",
+      has timestamp $t1;
+
+    $complete isa episodic-event, links (actor: $person, action-target: $project),
+      has action-type "completed-milestone",
+      has timestamp $t2;
+
+    $t1 < $t2;
+
+    $causality isa causality, links (cause-event: $learn, effect-event: $complete);
+  return { $causality };

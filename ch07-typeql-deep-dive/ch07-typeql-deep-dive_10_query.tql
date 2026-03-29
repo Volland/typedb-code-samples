@@ -1,0 +1,11 @@
+# Source: manuscript/07-typeql-deep-dive.md:187
+# Chapter: Chapter 3: TypeQL Deep Dive and Programmable TypeDB
+# Block: 10 | Type: query
+match
+
+$sender isa person,
+  has name "Alice";
+
+$recipient isa person;
+
+$rel0 isa sends, links (sender: $sender, recipient: $recipient);

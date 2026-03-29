@@ -1,0 +1,11 @@
+# Source: manuscript/14-metagraphs.md:354
+# Chapter: Chapter 10: Metagraphs in TypeDB: The Bipartite Graph Approach
+# Block: 8 | Type: query
+match
+$c1 isa causality, links (cause-event: $e1, effect-event: $e2), has confidence $conf1;
+$c2 isa causality, links (cause-event: $e2, effect-event: $e3), has confidence $conf2;
+$e1 has timestamp $t1, has description $d1;
+$e2 has timestamp $t2, has description $d2;
+$e3 has timestamp $t3, has description $d3;
+
+select $d1, $t1, $d2, $t2, $d3, $t3, $conf1, $conf2;

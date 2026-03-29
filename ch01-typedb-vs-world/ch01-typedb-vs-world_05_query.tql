@@ -1,0 +1,6 @@
+# Source: manuscript/01-typedb-vs-world.md:414
+# Chapter: Chapter 1: TypeDB vs the World: Why Existing Databases Fall Short
+# Block: 5 | Type: query
+match
+  $doctor isa doctor;
+fetch { $doctor.* };

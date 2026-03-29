@@ -1,0 +1,11 @@
+# Source: manuscript/08-dependent-types.md:103
+# Chapter: Chapter 4: Dependent Types: A Deep Dive
+# Block: 1 | Type: schema
+define
+  entity person;
+  entity city;
+  relation residency,
+    relates resident,
+    relates location;
+  person plays residency:resident;
+  city plays residency:location;

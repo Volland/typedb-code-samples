@@ -1,0 +1,13 @@
+# Source: manuscript/15-ai-memory.md:776
+# Chapter: Chapter 11: Metagraph Applications in AI Agent Memory
+# Block: 7 | Type: query
+# Find the causal chain leading to a specific outcome
+match
+$c isa causality, links (effect: $e2), has strength $str;
+$e2 isa event, has description $effect-desc;
+$mem2 isa memory, links (episode: $e2);
+$c2 isa causality, links (cause: $prior, effect: $e2);
+$prior isa event;
+$mem1 isa memory, links (episode: $prior);
+select $prior, $e2, $str;
+sort $str desc;

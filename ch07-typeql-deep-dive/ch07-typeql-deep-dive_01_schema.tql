@@ -1,0 +1,28 @@
+# Source: manuscript/07-typeql-deep-dive.md:19
+# Chapter: Chapter 3: TypeQL Deep Dive and Programmable TypeDB
+# Block: 1 | Type: schema
+define
+
+entity person,
+  owns name,
+  owns email,
+  owns age,
+  plays sends:sender,
+  plays sends:recipient;
+
+entity message,
+  owns content,
+  owns timestamp,
+  plays sends:message;
+
+relation sends,
+  relates sender,
+  relates recipient,
+  relates message,
+  owns timestamp;
+
+attribute name, value string;
+attribute email, value string;
+attribute age, value integer;
+attribute content, value string;
+attribute timestamp, value datetime;

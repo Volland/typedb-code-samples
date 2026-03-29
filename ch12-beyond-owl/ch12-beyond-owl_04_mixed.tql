@@ -1,0 +1,13 @@
+# Source: manuscript/12-beyond-owl.md:329
+# Chapter: Chapter 8: Beyond OWL and SHACL: Why Dependent Type Theory Is the Future of Knowledge Representation
+# Block: 4 | Type: mixed
+define
+  # Note: TypeDB 3.0 uses functions (fun) for derived knowledge.
+  fun salary-constraint($emp: employee) -> boolean:
+    match
+      $emp has salary $sal;
+      $mgr isa manager, has salary $mgr-sal;
+      $m isa manages, links (managed-employee: $emp, manager: $mgr);
+      $sal > $mgr-sal;
+      let $result = true;
+    return first $result;

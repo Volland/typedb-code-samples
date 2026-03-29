@@ -1,0 +1,15 @@
+# Source: manuscript/04-typedb-edge-rust.md:97
+# Chapter: Chapter 4: TypeDB at the Edge: Open Source, Rust, and the Future
+# Block: 2 | Type: schema
+define
+
+  entity sensor,
+    owns sensor-reading;
+
+  attribute sensor-reading, value double;
+  # Note: Struct and list value types are planned features for a future TypeDB release.
+  # When available, sensor-reading would use list<double> and sensor-location would use a struct type.
+
+  attribute sensor-location, value string;
+  # Note: Struct and list value types are planned features for a future TypeDB release.
+  # When available, sensor-location would use struct { latitude: double, longitude: double, altitude: double }.

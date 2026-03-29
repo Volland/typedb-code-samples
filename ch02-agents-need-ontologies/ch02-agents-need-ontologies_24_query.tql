@@ -1,0 +1,9 @@
+# Source: manuscript/02-agents-need-ontologies.md:747
+# Chapter: Chapter 2: Why Agents Need Ontologies
+# Block: 24 | Type: query
+# Agent query: What operations must happen before this one?
+match
+  $operation isa operation,
+    has operation-id "OP123";
+  $od isa operation-dependency, links (source-operation: $source-op, target-operation: $operation);
+select $source-op;

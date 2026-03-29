@@ -1,0 +1,27 @@
+# Source: manuscript/15-ai-memory.md:292
+# Chapter: Chapter 11: Metagraph Applications in AI Agent Memory
+# Block: 5 | Type: mixed
+define
+
+meeting-schema sub memory-schema;
+
+# Retrieve participants and their roles for a meeting
+fun meeting-roles($ev: event) -> { person, role-type }:
+  match
+    $ev has category "team-meeting";
+    $int isa interaction, links (event: $ev, participant: $participant);
+    $participant isa person;
+    $int has role-type $role;
+  return { $participant, $role };
+
+# Retrieve the sequence of key roles in a meeting
+fun meeting-sequence($ev: event) -> { person, person }:
+  match
+    $ev has category "team-meeting";
+    $int1 isa interaction, links (event: $ev, participant: $facilitator);
+    $facilitator isa person;
+    $int1 has role-type "facilitator";
+    $int2 isa interaction, links (event: $ev, participant: $decider);
+    $decider isa person;
+    $int2 has role-type "decision-maker";
+  return { $facilitator, $decider };

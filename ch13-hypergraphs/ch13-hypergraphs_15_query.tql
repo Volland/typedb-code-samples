@@ -1,0 +1,10 @@
+# Source: manuscript/13-hypergraphs.md:557
+# Chapter: Chapter 9: Hypergraphs and PERA as Natural Hyperedges
+# Block: 15 | Type: query
+match
+  $enrollment isa trial-enrollment, links (patient: $alice, trial: $t1);
+  $review isa trial-enrollment-review,
+    links (enrollment: $enrollment, reviewer: $reviewer, approval-status: $status);
+  $reviewer has name $reviewer-name;
+  $status has status-code $code;
+select $reviewer-name, $code;

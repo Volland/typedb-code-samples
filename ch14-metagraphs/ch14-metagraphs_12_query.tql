@@ -1,0 +1,6 @@
+# Source: manuscript/14-metagraphs.md:461
+# Chapter: Chapter 10: Metagraphs in TypeDB: The Bipartite Graph Approach
+# Block: 12 | Type: query
+match
+$causality isa causality, links (cause-event: $e1, effect-event: $e2);
+select $e1, $e2;

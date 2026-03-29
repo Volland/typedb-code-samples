@@ -1,0 +1,10 @@
+# Source: manuscript/07-typeql-deep-dive.md:632
+# Chapter: Chapter 3: TypeQL Deep Dive and Programmable TypeDB
+# Block: 38 | Type: query
+match
+$sender isa person,
+  has age $age;
+$rel0 isa sends, links (sender: $sender, message: $message);
+
+select $sender, $age;
+reduce $mean = mean($age);

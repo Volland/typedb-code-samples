@@ -1,0 +1,7 @@
+# Source: manuscript/08-dependent-types.md:197
+# Chapter: Chapter 4: Dependent Types: A Deep Dive
+# Block: 6 | Type: insert
+insert
+  $alice isa verified-person, has name "Alice";
+  $bob isa person, has name "Bob";
+  $r isa friendship, links (friend: $alice, friend: $bob);

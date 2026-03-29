@@ -1,0 +1,5 @@
+# Source: manuscript/07-typeql-deep-dive.md:143
+# Chapter: Chapter 3: TypeQL Deep Dive and Programmable TypeDB
+# Block: 6 | Type: query
+match
+$person isa person;

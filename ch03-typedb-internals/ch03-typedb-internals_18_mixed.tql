@@ -1,0 +1,13 @@
+# Source: manuscript/03-typedb-internals.md:391
+# Chapter: Chapter 3: TypeDB Internals: The Power of Types You Don't Need to Fear
+# Block: 18 | Type: mixed
+define
+
+relation direct-contact,
+  relates contacted;
+
+fun indirect_contact($a: person, $b: person) -> { person }:
+    match
+      (contacted: $a, contacted: $intermediary) isa direct-contact;
+      (contacted: $intermediary, contacted: $b) isa direct-contact;
+    return { $b };

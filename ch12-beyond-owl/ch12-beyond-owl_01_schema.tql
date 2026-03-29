@@ -1,0 +1,24 @@
+# Source: manuscript/12-beyond-owl.md:262
+# Chapter: Chapter 8: Beyond OWL and SHACL: Why Dependent Type Theory Is the Future of Knowledge Representation
+# Block: 1 | Type: schema
+define
+  entity person,
+    owns name,
+    owns age;
+
+  entity employee sub person,
+    owns employee-id,
+    owns salary,
+    plays manages:managed-employee;
+
+  entity manager sub employee,
+    plays manages:manager;
+
+  relation manages,
+    relates manager,
+    relates managed-employee;
+
+  attribute name, value string;
+  attribute age, value integer;
+  attribute employee-id, value string;
+  attribute salary, value double;

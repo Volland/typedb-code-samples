@@ -1,0 +1,27 @@
+# Source: manuscript/03-typedb-internals.md:51
+# Chapter: Chapter 3: TypeDB Internals: The Power of Types You Don't Need to Fear
+# Block: 2 | Type: schema
+define
+
+entity person,
+  owns name,
+  owns email,
+  plays parenthood:child,
+  plays employment:employee;
+
+entity company,
+  owns name,
+  owns headquarters,
+  plays employment:employer;
+
+relation employment,
+  relates employee,
+  relates employer;
+
+relation parenthood,
+  relates child,
+  relates parent;
+
+attribute name, value string;
+attribute email, value string;
+attribute headquarters, value string;

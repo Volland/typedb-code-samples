@@ -1,0 +1,51 @@
+# _setup.tql — Chapter 11: OWL Ontology Modeling with TypeDB
+# Auto-generated setup providing all types needed by chapter blocks.
+#
+# Block 01 defines the core logistics schema. Blocks 02-07 add functions,
+# inserts, and queries. This file provides the superset of all types.
+
+define
+
+# ── Attribute types ──────────────────────────────────────────────────────────
+
+attribute license-plate, value string;
+attribute capacity, value integer;
+attribute operational-status, value string;
+attribute max-weight, value double;
+attribute weight, value double;
+attribute destination, value string;
+attribute priority, value string;
+attribute location, value string;
+
+# ── Entity types ─────────────────────────────────────────────────────────────
+
+entity vehicle,
+  owns license-plate,
+  owns capacity,
+  owns operational-status,
+  plays delivery:vehicle;
+
+entity truck sub vehicle,
+  owns max-weight;
+
+entity package,
+  owns weight,
+  owns destination,
+  owns priority,
+  plays delivery:cargo,
+  plays storage:stored-item;
+
+entity warehouse,
+  owns location,
+  owns capacity,
+  plays storage:location;
+
+# ── Relation types ───────────────────────────────────────────────────────────
+
+relation delivery,
+  relates vehicle,
+  relates cargo;
+
+relation storage,
+  relates location,
+  relates stored-item;

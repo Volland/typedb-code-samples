@@ -1,0 +1,8 @@
+# Source: manuscript/13-hypergraphs.md:243
+# Chapter: Chapter 9: Hypergraphs and PERA as Natural Hyperedges
+# Block: 5 | Type: query
+# Note: TypeDB 3.0 uses functions (fun) for derived knowledge.
+fun dosage-requires-medication($enrollment: trial-enrollment) -> { medication }:
+  match
+    $enrollment isa trial-enrollment, links (patient: $p, dosage-value: $d, medication: $m);
+  return { $m };

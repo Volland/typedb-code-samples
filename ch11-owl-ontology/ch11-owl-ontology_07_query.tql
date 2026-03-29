@@ -1,0 +1,8 @@
+# Source: manuscript/11-owl-ontology.md:431
+# Chapter: Chapter 7: OWL Ontology Modeling with TypeDB: A Better Tool for Ontology
+# Block: 7 | Type: query
+# Check for trucks with no license-plate
+match
+$t isa truck;
+not { $t has license-plate $lp; };
+select $t;

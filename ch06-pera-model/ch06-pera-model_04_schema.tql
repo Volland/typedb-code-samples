@@ -1,0 +1,24 @@
+# Source: manuscript/06-pera-model.md:185
+# Chapter: Chapter 2: The PERA Model: Entities, Relations, and Attributes
+# Block: 4 | Type: schema
+define
+
+attribute name, value string;
+attribute email, value string;
+attribute confidence-score, value double;
+attribute timestamp, value datetime;
+
+entity person,
+  owns name,
+  owns email,
+  owns confidence-score;
+
+entity ai-model,
+  owns name,
+  owns confidence-score;
+
+relation prediction,
+  relates model,
+  relates input,
+  owns confidence-score,
+  owns timestamp;

@@ -1,0 +1,10 @@
+# Source: manuscript/05-installation.md:261
+# Chapter: Chapter 1: Getting Started: Installing TypeDB and TypeDB Studio
+# Block: 4 | Type: query
+match
+
+$person isa person,
+  has name $name,
+  has email $email;
+
+select $name, $email;

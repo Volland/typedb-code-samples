@@ -1,0 +1,12 @@
+# Source: manuscript/13-hypergraphs.md:558
+# Chapter: Chapter 9: Hypergraphs and PERA as Natural Hyperedges
+# Block: 16 | Type: query
+# Note: TypeDB 3.0 uses functions (fun) for derived knowledge.
+fun high-risk-enrollment() -> { trial-enrollment }:
+  match
+    $enrollment isa trial-enrollment, links (patient: $p, medication: $m);
+    $p has age $age;
+    $age < 18;
+    $m has warning $w;
+    $w contains "contraindicated in minors";
+  return { $enrollment };

@@ -1,0 +1,22 @@
+# Source: manuscript/03-typedb-internals.md:525
+# Chapter: Chapter 3: TypeDB Internals: The Power of Types You Don't Need to Fear
+# Block: 25 | Type: mixed
+define
+
+entity agent,
+  owns name,
+  plays recommendation:recommender,
+  plays recommendation:item;
+
+relation recommendation,
+  relates recommender,
+  relates item;
+
+attribute name, value string;
+
+fun find_consensus_collaborators($item: entity) -> { agent }:
+    match
+      $rec1 (recommender: $agent1, item: $item) isa recommendation;
+      $rec2 (recommender: $agent2, item: $item) isa recommendation;
+      not { $agent1 is $agent2; };
+    return { $agent1 };

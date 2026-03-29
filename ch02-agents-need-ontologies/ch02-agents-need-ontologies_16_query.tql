@@ -1,0 +1,14 @@
+# Source: manuscript/02-agents-need-ontologies.md:464
+# Chapter: Chapter 2: Why Agents Need Ontologies
+# Block: 16 | Type: query
+# Agent query: Is it safe to prescribe medication M to patient P?
+match
+  $patient isa patient,
+    has patient-id "P12345";
+  $medication isa medication,
+    has medication-id "M67890";
+
+  # Check for contraindications with active medications
+  $am isa active-medication, links (patient: $patient, medication: $active-med);
+  $mc isa medication-contraindication, links (medication-1: $medication, medication-2: $active-med);
+select $active-med;

@@ -1,0 +1,15 @@
+# Source: manuscript/02-agents-need-ontologies.md:765
+# Chapter: Chapter 2: Why Agents Need Ontologies
+# Block: 26 | Type: query
+# Agent query: Can I schedule operation OP123 on equipment EQ456
+# during the time window 10:00-11:30?
+match
+  $operation isa operation,
+    has operation-id "OP123";
+  $equipment isa equipment,
+    has equipment-id "EQ456";
+
+  # Find any conflicting operations scheduled during this time
+  $oc isa operation-conflict, links (operation-1: $conflicting-op, operation-2: $operation);
+  $s isa scheduled-operation, links (operation: $conflicting-op, equipment: $equipment, start-time: $start, end-time: $end);
+select $conflicting-op, $start, $end;

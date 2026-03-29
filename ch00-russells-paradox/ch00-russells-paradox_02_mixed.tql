@@ -1,0 +1,27 @@
+# Source: manuscript/00-russells-paradox.md:207
+# Chapter: Chapter 0: Russell's Paradox and How Type Theory Rebuilt the Foundations of Mathematics and Logic
+# Block: 2 | Type: mixed
+define
+
+entity person,
+    owns name,
+    owns nationality,
+    plays travel-history:traveler;
+
+relation travel-history,
+    relates traveler,
+    relates destination;
+
+entity country,
+    owns name,
+    plays travel-history:destination;
+
+attribute nationality, value string;
+
+fun traveled-to-foreign-countries($person: person) -> { country }:
+    match
+      $travel isa travel-history, links (traveler: $person, destination: $dest);
+      $person has nationality $nat;
+      $dest has name $dest-name;
+      not { $dest-name == $nat; };
+    return { $dest };

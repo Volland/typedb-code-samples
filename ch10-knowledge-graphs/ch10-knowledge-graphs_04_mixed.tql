@@ -1,0 +1,39 @@
+# Source: manuscript/10-knowledge-graphs.md:202
+# Chapter: Chapter 6: Knowledge Graphs and Why TypeDB Is Built for Them
+# Block: 4 | Type: mixed
+define
+
+  entity project,
+    owns project-name;
+
+  entity person,
+    owns person-name;
+
+  entity deliverable,
+    owns deliverable-name;
+
+  attribute project-name, value string;
+  attribute person-name, value string;
+  attribute deliverable-name, value string;
+
+  relation manages,
+    relates manager,
+    relates managed-project;
+
+  relation delivers,
+    relates delivering-person,
+    relates deliverable;
+
+  person plays manages:manager;
+  project plays manages:managed-project;
+  person plays delivers:delivering-person;
+  deliverable plays delivers:deliverable;
+
+  # In TypeDB 3.0, inference rules are expressed as functions:
+  fun manager_delivers_project_deliverables($manager: person) -> { deliverable }:
+    match
+      $project isa project;
+      $deliverable isa deliverable;
+      $m1 isa manages, links (manager: $manager, managed-project: $project);
+      $d1 isa delivers, links (delivering-person: $manager, deliverable: $deliverable);
+    return { $deliverable };

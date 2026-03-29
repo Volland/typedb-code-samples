@@ -1,0 +1,25 @@
+# Source: manuscript/17-promise-graphs.md:443
+# Chapter: Chapter 13: Promise Graph Theory and TypeDB for Edge AI Agents
+# Block: 6 | Type: mixed
+define
+# Note: In TypeDB 2.x these were rules; in 3.0, use functions or application logic.
+# Trustworthiness and reliability should be computed in application code
+# by querying assessments and aggregating scores.
+fun agent-kept-assessments($agent: agent) -> { promise, double }:
+  match
+    $promise isa promise;
+    $a isa assessment-binding, links (assessed-agent: $agent, assessed-promise: $promise),
+      has assessment-id $aid;
+    $assess isa assessment, has assessment-id $aid,
+      has assessment-type "promise-kept",
+      has confidence $conf;
+  return { $promise, $conf };
+
+fun agent-all-assessments($agent: agent) -> { promise, string }:
+  match
+    $promise isa promise;
+    $a isa assessment-binding, links (assessed-agent: $agent, assessed-promise: $promise),
+      has assessment-id $aid;
+    $assess isa assessment, has assessment-id $aid,
+      has assessment-type $atype;
+  return { $promise, $atype };

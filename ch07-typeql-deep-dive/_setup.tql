@@ -1,0 +1,82 @@
+# _setup.tql — Chapter 7: TypeQL Deep Dive and Programmable TypeDB
+# Auto-generated setup providing all types needed by chapter blocks.
+#
+# Block 01 defines core person/message/sends schema. This chapter has many
+# query and function blocks. This file provides the superset of all types
+# referenced across all 32 blocks.
+
+define
+
+# ── Attribute types ──────────────────────────────────────────────────────────
+
+attribute name, value string;
+attribute email, value string;
+attribute age, value integer;
+attribute content, value string;
+attribute timestamp, value datetime;
+attribute status, value string;
+attribute id, value string;
+attribute error, value string;
+attribute config-version, value integer;
+
+# ── Entity types ─────────────────────────────────────────────────────────────
+
+entity person,
+  owns name,
+  owns email,
+  owns age,
+  plays sends:sender,
+  plays sends:recipient,
+  plays knows:knower,
+  plays knows:known,
+  plays friend:person,
+  plays complained-about:person,
+  plays flagged-dispute:person;
+
+entity message,
+  owns content,
+  owns timestamp;
+
+entity agent,
+  owns name,
+  owns id,
+  owns error,
+  owns config-version,
+  plays belongs-to:agent;
+
+entity organization,
+  owns name,
+  owns status,
+  plays belongs-to:organization;
+
+# ── Relation types ───────────────────────────────────────────────────────────
+
+relation sends,
+  relates sender,
+  relates recipient,
+  owns timestamp;
+
+relation knows,
+  relates knower,
+  relates known;
+
+relation friend,
+  relates person;
+
+relation complained-about,
+  relates person,
+  relates complaint;
+
+entity complaint,
+  plays complained-about:complaint;
+
+relation flagged-dispute,
+  relates person,
+  relates dispute;
+
+entity dispute,
+  plays flagged-dispute:dispute;
+
+relation belongs-to,
+  relates agent,
+  relates organization;

@@ -1,0 +1,19 @@
+# Source: manuscript/06-pera-model.md:444
+# Chapter: Chapter 2: The PERA Model: Entities, Relations, and Attributes
+# Block: 12 | Type: schema
+define
+
+entity employee,
+  owns name,
+  plays assignment:employee;
+
+entity project,
+  owns name,
+  plays assignment:project;
+
+relation assignment,
+  relates employee,
+  relates project,
+  owns role-name;
+
+attribute role-name, value string;

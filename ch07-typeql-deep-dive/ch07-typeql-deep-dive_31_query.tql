@@ -1,0 +1,9 @@
+# Source: manuscript/07-typeql-deep-dive.md:549
+# Chapter: Chapter 3: TypeQL Deep Dive and Programmable TypeDB
+# Block: 31 | Type: query
+match
+$message isa message;
+$alice isa person, has name "Alice";
+not {
+  $rel0 isa sends, links (sender: $alice, message: $message);
+};

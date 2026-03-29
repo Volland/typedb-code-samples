@@ -1,0 +1,11 @@
+# SKIP: illustrative fragment or intentional error
+# Source: manuscript/18-what-comes-next.md:52
+# Chapter: Chapter 14: What Comes Next — The Edges We Haven't Reached
+# Block: 2 | Type: query
+# Hypothetical: find concepts semantically similar to a query embedding
+match
+  $concept isa concept,
+    has embedding $emb;
+  $emb similar_to [0.12, -0.45, 0.78, ...] with distance < 0.3;
+  $concept has name $name;
+select $name;

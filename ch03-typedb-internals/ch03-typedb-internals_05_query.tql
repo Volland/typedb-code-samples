@@ -1,0 +1,7 @@
+# Source: manuscript/03-typedb-internals.md:131
+# Chapter: Chapter 3: TypeDB Internals: The Power of Types You Don't Need to Fear
+# Block: 5 | Type: query
+match
+  $person has budget $b;
+  $b == 6;
+select $person, $b;

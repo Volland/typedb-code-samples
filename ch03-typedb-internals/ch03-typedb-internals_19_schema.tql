@@ -1,0 +1,24 @@
+# Source: manuscript/03-typedb-internals.md:449
+# Chapter: Chapter 3: TypeDB Internals: The Power of Types You Don't Need to Fear
+# Block: 19 | Type: schema
+define
+
+entity ai-agent,
+  owns version,
+  plays training:trainee,
+  plays deployment:deployed-agent;
+
+entity training-data,
+  plays training:data-source;
+
+relation training,
+  relates trainee,
+  relates data-source;
+
+relation deployment,
+  relates deployed-agent,
+  relates environment;
+
+entity environment;
+
+attribute version, value integer;

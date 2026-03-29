@@ -1,0 +1,5 @@
+# Source: manuscript/03-typedb-internals.md:232
+# Chapter: Chapter 3: TypeDB Internals: The Power of Types You Don't Need to Fear
+# Block: 10 | Type: query
+student owns matriculation-number;
+teacher owns department;

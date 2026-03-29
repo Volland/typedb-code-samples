@@ -1,0 +1,8 @@
+# Source: manuscript/02-agents-need-ontologies.md:313
+# Chapter: Chapter 2: Why Agents Need Ontologies
+# Block: 11 | Type: query
+# Agent query: What entity types can fill the "prescriber" role?
+match
+  $provider-type sub entity;
+  $provider-type plays medication-prescription:prescriber;
+select $provider-type;

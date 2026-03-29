@@ -1,0 +1,7 @@
+# Source: manuscript/13-hypergraphs.md:604
+# Chapter: Chapter 9: Hypergraphs and PERA as Natural Hyperedges
+# Block: 18 | Type: query
+$task isa navigation-task,
+  links (agent: $agent-a, start-zone: $zone-1, end-zone: $zone-2,
+         obstacle: $obstacle-b, deadline: $time-t,
+         energy-budget: $energy-e);

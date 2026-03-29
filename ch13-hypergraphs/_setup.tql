@@ -1,0 +1,145 @@
+# _setup.tql — Chapter 13 (Ch 9): Hypergraphs and PERA as Natural Hyperedges
+# Auto-generated setup providing all types needed by chapter blocks.
+#
+# Block 06 defines the core clinical-trial schema. This file provides
+# the complete superset of all types across all 18 blocks, including
+# types from blocks 14-18 (reviews, escalations, navigation tasks).
+
+define
+
+# ── Attribute types ──────────────────────────────────────────────────────────
+
+attribute name, value string;
+attribute patient-id, value string;
+attribute trial-id, value string;
+attribute title, value string;
+attribute license-id, value string;
+attribute hospital-id, value string;
+attribute drug-code, value string;
+attribute event-code, value string;
+attribute description, value string;
+attribute start-date, value datetime;
+attribute end-date, value datetime;
+attribute status-code, value string;
+attribute age, value integer;
+attribute warning, value string;
+
+# ── Core entity types ────────────────────────────────────────────────────────
+
+entity patient,
+  owns name,
+  owns patient-id,
+  owns age,
+  plays trial-enrollment:patient,
+  plays adverse-event:patient;
+
+entity trial,
+  owns trial-id,
+  owns title,
+  owns start-date,
+  owns end-date,
+  plays trial-enrollment:trial;
+
+entity doctor,
+  owns name,
+  owns license-id,
+  plays trial-enrollment:prescriber,
+  plays adverse-event:reporting-physician,
+  plays adverse-event-escalation:escalation-reviewer;
+
+entity hospital,
+  owns name,
+  owns hospital-id,
+  plays trial-enrollment:site;
+
+entity medication,
+  owns name,
+  owns drug-code,
+  owns warning,
+  plays trial-enrollment:medication;
+
+entity adverse-event-type,
+  owns event-code,
+  owns description,
+  plays adverse-event:event-type;
+
+entity dosage-definition,
+  owns name,
+  plays trial-enrollment:dosage-value;
+
+# ── Core relation types ──────────────────────────────────────────────────────
+
+relation trial-enrollment,
+  relates patient,
+  relates trial,
+  relates prescriber,
+  relates medication,
+  relates site,
+  relates dosage-value,
+  owns start-date,
+  owns end-date,
+  plays trial-enrollment-review:enrollment;
+
+relation adverse-event,
+  relates patient,
+  relates event-type,
+  relates reporting-physician,
+  relates enrollment,
+  plays adverse-event-escalation:adverse-event;
+
+# ── Block 14-15: trial-enrollment-review (relation over a relation) ──────────
+
+entity reviewer,
+  owns name,
+  plays trial-enrollment-review:reviewer;
+
+entity approval-status,
+  owns status-code,
+  plays trial-enrollment-review:approval-status;
+
+relation trial-enrollment-review,
+  relates enrollment,
+  relates reviewer,
+  relates approval-status;
+
+# ── Block 14: adverse-event-escalation ───────────────────────────────────────
+
+entity escalation-level,
+  owns name,
+  plays adverse-event-escalation:escalation-level;
+
+relation adverse-event-escalation,
+  relates adverse-event,
+  relates escalation-level,
+  relates escalation-reviewer;
+
+# ── Block 18: navigation-task (robotics hyperedge example) ───────────────────
+
+entity robot-agent,
+  owns name,
+  plays navigation-task:agent;
+
+entity zone,
+  owns name,
+  plays navigation-task:start-zone,
+  plays navigation-task:end-zone;
+
+entity obstacle,
+  owns name,
+  plays navigation-task:obstacle;
+
+entity deadline-entity,
+  owns name,
+  plays navigation-task:deadline;
+
+entity energy-budget,
+  owns name,
+  plays navigation-task:energy-budget;
+
+relation navigation-task,
+  relates agent,
+  relates start-zone,
+  relates end-zone,
+  relates obstacle,
+  relates deadline,
+  relates energy-budget;

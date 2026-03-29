@@ -1,0 +1,14 @@
+# Source: manuscript/11-owl-ontology.md:391
+# Chapter: Chapter 7: OWL Ontology Modeling with TypeDB: A Better Tool for Ontology
+# Block: 5 | Type: insert
+# From OWL:
+# ex:vehicle_T1 a ex:Truck ;
+#     ex:maxWeight 5000 ;
+#     ex:licensePlate "TX-001" .
+# ex:vehicle_T1 ex:transports ex:pkg_001 .
+
+# Becomes TypeQL:
+insert
+$v isa truck, has max-weight 5000, has license-plate "TX-001";
+$p isa package;
+(vehicle: $v, cargo: $p) isa delivery;

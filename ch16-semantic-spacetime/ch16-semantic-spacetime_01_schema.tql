@@ -1,0 +1,67 @@
+# Source: manuscript/16-semantic-spacetime.md:119
+# Chapter: Chapter 12: Semantic Space-Time in TypeDB: Extra Benefits of Types
+# Block: 1 | Type: schema
+define
+
+# The four fundamental relation types
+relation similar-edge,
+  relates from-entity,
+  relates to-entity,
+  owns semantic-distance;
+
+relation contains-edge,
+  relates container,
+  relates contained,
+  owns containment-path;
+
+relation has-property-edge,
+  relates owner,
+  relates property-value,
+  owns recorded-at;
+
+relation leads-to-edge,
+  relates cause,
+  relates effect,
+  owns causal-strength;
+
+# Entities that participate in spacetime
+entity agent @abstract,
+  plays similar-edge:from-entity,
+  plays similar-edge:to-entity,
+  plays contains-edge:container,
+  plays contains-edge:contained,
+  plays has-property-edge:owner,
+  plays leads-to-edge:cause,
+  plays leads-to-edge:effect,
+  owns agent-id @key,
+  owns learned-at;
+
+entity fact,
+  plays similar-edge:from-entity,
+  plays similar-edge:to-entity,
+  plays contains-edge:contained,
+  plays has-property-edge:owner,
+  plays leads-to-edge:cause,
+  plays leads-to-edge:effect,
+  owns fact-id @key,
+  owns learned-at,
+  owns expired-at;
+
+entity sensor-reading,
+  plays has-property-edge:owner,
+  plays similar-edge:from-entity,
+  plays similar-edge:to-entity,
+  plays leads-to-edge:effect,
+  owns timestamp @key,
+  owns raw-value;
+
+attribute semantic-distance, value double;
+attribute containment-path, value string;
+attribute recorded-at, value datetime;
+attribute causal-strength, value double;
+attribute agent-id, value string;
+attribute fact-id, value string;
+attribute learned-at, value datetime;
+attribute expired-at, value datetime;
+attribute timestamp, value datetime;
+attribute raw-value, value double;

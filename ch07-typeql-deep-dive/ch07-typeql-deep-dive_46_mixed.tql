@@ -1,0 +1,32 @@
+# Source: manuscript/07-typeql-deep-dive.md:849
+# Chapter: Chapter 3: TypeQL Deep Dive and Programmable TypeDB
+# Block: 46 | Type: mixed
+define
+
+# Note: TypeDB 3.0 uses functions (fun) for derived knowledge.
+fun agent-is-active($agent: agent) -> boolean:
+  match
+    $agent isa agent;
+    $org isa organization;
+    $rel7 isa belongs-to, links (agent: $agent, organization: $org);
+    $org has status "active";
+    let $result = true;
+  return first $result;
+
+fun is-ready-for-activation($agent: agent) -> boolean:
+  match
+    let $active = agent-is-active($agent);
+    $active == true;
+    not { $agent has error $err; };
+    let $configs = has-all-configs($agent);
+    $configs == true;
+    let $result = true;
+  return first $result;
+
+fun has-all-configs($agent: agent) -> boolean:
+  match
+    $agent isa agent;
+    $agent has config-version $version;
+    $version > 0;
+    let $result = true;
+  return first $result;

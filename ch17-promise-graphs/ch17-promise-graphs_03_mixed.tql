@@ -1,0 +1,55 @@
+# Source: manuscript/17-promise-graphs.md:327
+# Chapter: Chapter 13: Promise Graph Theory and TypeDB for Edge AI Agents
+# Block: 3 | Type: mixed
+define
+  # Companies exist
+  entity company,
+    owns company-id,
+    owns company-name;
+
+  # Agents belong to companies
+  entity agent,
+    owns agent-id,
+    owns agent-name,
+    owns company-id;
+
+  # Promise types for API calls
+  entity api-call-promise sub promise,
+    owns api-endpoint,
+    owns timeout-seconds,
+    owns retry-policy;
+
+  attribute api-endpoint, value string;
+  attribute timeout-seconds, value integer;
+  attribute retry-policy, value string;
+
+insert
+
+  # Define companies
+  $acme isa company, has company-id "comp:acme", has company-name "Acme AI Corp";
+  $cloudml isa company, has company-id "comp:cloudml", has company-name "CloudML Inc";
+
+  # Define agents
+  $agent-a isa agent,
+    has agent-id "agent:acme-translator-001",
+    has agent-name "Acme Translator Agent",
+    has company-id "comp:acme";
+
+  $agent-b isa agent,
+    has agent-id "agent:cloudml-lm-001",
+    has agent-name "CloudML Language Model Service",
+    has company-id "comp:cloudml";
+
+  # Agent B promises Agent A reliable API responses
+  $promise-b2a isa api-call-promise,
+    has promise-id "promise:cloudml-lm-translate-001",
+    has promise-type "api-response",
+    has intent-description "Provide translation within timeout",
+    has api-endpoint "/api/v1/translate",
+    has timeout-seconds 5,
+    has retry-policy "exponential-backoff",
+    has created-timestamp 2026-03-28T10:00:00.000,
+    has promise-status "declared";
+
+  $r1 isa promise-binding, links (creator: $agent-b, target: $agent-a),
+    has promise-id "promise:cloudml-lm-translate-001";

@@ -1,0 +1,65 @@
+# _setup.tql — Chapter 1: TypeDB vs the World
+# Auto-generated setup providing all types needed by chapter blocks.
+#
+# Block 07 provides the most complete schema. This file defines the
+# superset of all types referenced across blocks 01-09.
+
+define
+
+# ── Attribute types ──────────────────────────────────────────────────────────
+
+attribute person-name, value string;
+attribute person-age, value integer;
+attribute medication-name, value string;
+attribute medication-dosage, value string;
+attribute site-name, value string;
+attribute doctor-specialty, value string;
+attribute prescription-date, value date;
+attribute surgical-hours, value integer;
+attribute patient-limit, value integer;
+
+# ── Entity types ─────────────────────────────────────────────────────────────
+
+entity patient,
+  owns person-name,
+  owns person-age,
+  plays prescription:subject;
+
+entity doctor,
+  owns person-name,
+  owns person-age,
+  owns doctor-specialty,
+  plays prescription:prescriber;
+
+entity surgeon sub doctor,
+  owns surgical-hours;
+
+entity general-practitioner sub doctor,
+  owns patient-limit;
+
+entity medication,
+  owns medication-name,
+  owns medication-dosage,
+  plays prescription:medication;
+
+entity site,
+  owns site-name,
+  plays prescription:site;
+
+# ── Relation types ───────────────────────────────────────────────────────────
+
+relation prescription,
+  relates subject,
+  relates prescriber,
+  relates medication,
+  relates site,
+  owns prescription-date;
+
+# ── Relation type for treatment (block 01) ───────────────────────────────────
+
+relation treatment,
+  relates patient,
+  relates provider;
+
+patient plays treatment:patient;
+doctor plays treatment:provider;

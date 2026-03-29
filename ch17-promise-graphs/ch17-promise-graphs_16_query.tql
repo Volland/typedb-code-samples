@@ -1,0 +1,17 @@
+# Source: manuscript/17-promise-graphs.md:747
+# Chapter: Chapter 13: Promise Graph Theory and TypeDB for Edge AI Agents
+# Block: 16 | Type: query
+# Find agents whose promises were kept, along with witness details and reputation
+match
+  $agent isa agent, has agent-name $agent-name;
+  $promise isa promise;
+  $rp isa promise-binding, links (creator: $agent, target: $witness), has promise-id $promise-id;
+  $ra isa assessment-binding, links (assessed-agent: $agent, assessed-promise: $promise, witness: $witness),
+    has assessment-id $aid;
+  $assess isa assessment, has assessment-id $aid,
+    has assessment-type "promise-kept",
+    has confidence $confidence;
+  $agent has trustworthiness-score $score;
+  $agent has agent-company $company;
+select $agent-name, $promise-id, $confidence, $score, $company;
+sort $score desc;

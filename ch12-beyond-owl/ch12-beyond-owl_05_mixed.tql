@@ -1,0 +1,21 @@
+# Source: manuscript/12-beyond-owl.md:375
+# Chapter: Chapter 8: Beyond OWL and SHACL: Why Dependent Type Theory Is the Future of Knowledge Representation
+# Block: 5 | Type: mixed
+define
+  # Note: TypeDB 3.0 uses functions (fun) for derived knowledge.
+  fun assign-team-member($member: person, $proj: project) -> boolean:
+    match
+      $proj has security-level $proj-sec;
+      $member has clearance-level $mem-clear;
+      $proj-sec <= $mem-clear;
+      let $result = true;
+    return first $result;
+
+  fun invalid-assignment($member: person) -> boolean:
+    match
+      $ta isa team-assignment, links (member: $member, project: $proj);
+      $proj has security-level $proj-sec;
+      $member has clearance-level $mem-clear;
+      $proj-sec > $mem-clear;
+      let $result = true;
+    return first $result;

@@ -1,0 +1,17 @@
+# Source: manuscript/16-semantic-spacetime.md:538
+# Chapter: Chapter 12: Semantic Space-Time in TypeDB: Extra Benefits of Types
+# Block: 11 | Type: query
+match
+  $outcome isa event, has event-id "production-alert-2026-03-28-14:30";
+  $root-cause isa event,
+    has occurred-at $root-time;
+
+  # Build causal chain
+  $l1 isa leads-to-edge, links (cause: $root-cause, effect: $effect1);
+  $l2 isa leads-to-edge, links (cause: $effect1, effect: $effect2);
+  $l3 isa leads-to-edge, links (cause: $effect2, effect: $outcome);
+
+  $root-time >= 2026-03-28T12:00:00;
+
+select $outcome, $root-cause, $effect1, $effect2;
+limit 5;

@@ -1,0 +1,14 @@
+# Source: manuscript/01-typedb-vs-world.md:576
+# Chapter: Chapter 1: TypeDB vs the World: Why Existing Databases Fall Short
+# Block: 8 | Type: insert
+insert
+  $patient isa patient, has person-name "Alice", has person-age 45;
+  $doctor isa doctor, has person-name "Dr. Smith", has doctor-specialty "Endocrinology";
+  $medication isa medication, has medication-name "Metformin", has medication-dosage "500mg";
+  $site isa site, has site-name "Memorial Hospital";
+  $prescription isa prescription, links (
+    subject: $patient,
+    prescriber: $doctor,
+    medication: $medication,
+    site: $site
+  ), has prescription-date 2025-01-15;

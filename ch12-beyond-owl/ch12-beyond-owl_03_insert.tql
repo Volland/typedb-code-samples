@@ -1,0 +1,8 @@
+# Source: manuscript/12-beyond-owl.md:309
+# Chapter: Chapter 8: Beyond OWL and SHACL: Why Dependent Type Theory Is the Future of Knowledge Representation
+# Block: 3 | Type: insert
+insert
+  $emp isa employee,
+    has name "Alice",
+    has salary 75000.0,
+    has age 35;

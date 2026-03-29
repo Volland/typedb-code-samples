@@ -1,0 +1,23 @@
+# Source: manuscript/18-what-comes-next.md:25
+# Chapter: Chapter 14: What Comes Next — The Edges We Haven't Reached
+# Block: 1 | Type: schema
+define
+
+  # Note: List value types (list<double>) are planned features for a future TypeDB release.
+  attribute embedding, value double;
+  attribute content, value string;
+  attribute name, value string;
+  attribute distance, value double;
+
+  entity document,
+    owns content,
+    owns embedding;
+
+  entity concept,
+    owns name,
+    owns embedding;
+
+  relation similarity,
+    relates source,
+    relates target,
+    owns distance;

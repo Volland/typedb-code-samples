@@ -1,0 +1,10 @@
+# Source: manuscript/07-typeql-deep-dive.md:786
+# Chapter: Chapter 3: TypeQL Deep Dive and Programmable TypeDB
+# Block: 42 | Type: query
+match
+$contact isa person;
+let $hv = is-high-value($contact);
+$hv == true;
+let $count in message-count($contact);
+
+fetch { "name": $contact.name, "total_messages": $count };

@@ -1,0 +1,34 @@
+# _setup.tql — Chapter 9: Open and Closed World Principles
+# Auto-generated setup providing all types needed by chapter blocks.
+#
+# This chapter demonstrates CWA/OWA concepts with simple schemas.
+# This file provides the superset of all types across all 13 blocks.
+
+define
+
+# ── Attribute types ──────────────────────────────────────────────────────────
+
+attribute name, value string;
+attribute age, value integer;
+
+# ── Entity types ─────────────────────────────────────────────────────────────
+
+entity person,
+  owns name,
+  owns age,
+  plays knows:knower,
+  plays knows:known,
+  plays operates:operator;
+
+entity robot,
+  plays operates:equipment;
+
+# ── Relation types ───────────────────────────────────────────────────────────
+
+relation knows,
+  relates knower,
+  relates known;
+
+relation operates,
+  relates operator,
+  relates equipment;

@@ -1,0 +1,14 @@
+# Source: manuscript/03-typedb-internals.md:146
+# Chapter: Chapter 3: TypeDB Internals: The Power of Types You Don't Need to Fear
+# Block: 6 | Type: schema
+define
+
+entity person,
+  plays employment:employee;
+
+entity company,
+  plays employment:employer;
+
+relation employment,
+  relates employee,
+  relates employer;

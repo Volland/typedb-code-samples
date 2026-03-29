@@ -1,0 +1,73 @@
+# Source: manuscript/02-agents-need-ontologies.md:672
+# Chapter: Chapter 2: Why Agents Need Ontologies
+# Block: 23 | Type: mixed
+define
+  # Attributes
+  attribute operation-id, value string;
+  attribute operation-type, value string;
+  attribute duration-minutes, value integer;
+  attribute equipment-id, value string;
+  attribute equipment-type, value string;
+  attribute capacity, value integer;
+  attribute work-order-id, value string;
+  attribute priority, value integer;
+  attribute start-time, value datetime;
+  attribute end-time, value datetime;
+
+  # Manufacturing entities
+  entity operation,
+    owns operation-id,
+    owns operation-type,
+    owns duration-minutes,
+    plays scheduled-operation:operation,
+    plays operation-conflict:operation-1,
+    plays operation-conflict:operation-2,
+    plays operation-dependency:source-operation,
+    plays operation-dependency:target-operation;
+
+  entity equipment,
+    owns equipment-id,
+    owns equipment-type,
+    owns capacity,
+    plays scheduled-operation:equipment;
+
+  entity work-order,
+    owns work-order-id,
+    owns priority,
+    plays scheduled-operation:work-order;
+
+  # Scheduling relationships
+  relation scheduled-operation,
+    relates work-order,
+    relates operation,
+    relates equipment,
+    relates start-time,
+    relates end-time;
+
+  # Safety and dependency constraints
+  relation operation-conflict,
+    relates operation-1,
+    relates operation-2;
+
+  relation operation-dependency,
+    relates source-operation,
+    relates target-operation;
+
+  # Function: find scheduling conflicts for an operation
+  fun find-conflicts($op: operation) -> { operation }:
+    match
+      $oc isa operation-conflict, links (operation-1: $op, operation-2: $conflicting-op);
+      $s1 isa scheduled-operation, links (operation: $op, start-time: $start-1, end-time: $end-1);
+      $s2 isa scheduled-operation, links (operation: $conflicting-op, start-time: $start-2, end-time: $end-2);
+      $start-2 < $end-1;
+      $start-1 < $end-2;
+    return { $conflicting-op };
+
+  # Function: find dependency violations for an operation
+  fun find-dependency-violations($target-op: operation) -> { operation }:
+    match
+      $od isa operation-dependency, links (source-operation: $source-op, target-operation: $target-op);
+      $s1 isa scheduled-operation, links (operation: $source-op, end-time: $end-1);
+      $s2 isa scheduled-operation, links (operation: $target-op, start-time: $start-2);
+      $start-2 < $end-1;
+    return { $source-op };

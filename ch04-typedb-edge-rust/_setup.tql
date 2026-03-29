@@ -1,0 +1,60 @@
+# _setup.tql — Chapter 4: TypeDB at the Edge: Open Source, Rust, and the Future
+# Auto-generated setup providing all types needed by chapter blocks.
+#
+# Block 01 defines functions on a 'network' entity.
+# Blocks 02-03 define sensor/device schemas.
+# Block 04 defines a comprehensive IoT facility schema.
+# This file provides the superset of all types.
+
+define
+
+# ── Attribute types ──────────────────────────────────────────────────────────
+
+attribute readings, value double;
+attribute location, value string;
+attribute status, value string;
+attribute temperature, value double;
+attribute facility-name, value string;
+attribute device-id, value string;
+attribute device-name, value string;
+attribute battery-level, value double;
+attribute last-heartbeat, value datetime;
+attribute timestamp, value datetime;
+attribute value, value double;
+attribute sensor-type, value string;
+attribute throughput, value double;
+attribute latency, value double;
+
+# ── Entity types ─────────────────────────────────────────────────────────────
+
+entity network,
+  owns throughput,
+  owns latency;
+
+entity sensor,
+  owns readings;
+
+entity device,
+  owns device-id,
+  owns device-name,
+  owns status,
+  owns temperature,
+  owns battery-level,
+  owns last-heartbeat,
+  plays reader:device;
+
+entity reading,
+  owns timestamp,
+  owns value,
+  owns sensor-type,
+  plays reader:reading;
+
+entity facility,
+  owns location,
+  owns facility-name;
+
+# ── Relation types ───────────────────────────────────────────────────────────
+
+relation reader,
+  relates device,
+  relates reading;

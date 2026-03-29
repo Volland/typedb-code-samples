@@ -1,0 +1,59 @@
+# Source: manuscript/11-owl-ontology.md:165
+# Chapter: Chapter 7: OWL Ontology Modeling with TypeDB: A Better Tool for Ontology
+# Block: 1 | Type: schema
+define
+
+# Entity types
+entity vehicle,
+    owns license-plate,
+    owns capacity,
+    owns operational-status,
+    plays delivery:vehicle;
+
+entity truck sub vehicle,
+    owns max-weight;
+
+entity package,
+    owns weight,
+    owns destination,
+    owns priority,
+    plays delivery:cargo;
+
+entity warehouse,
+    owns location,
+    owns capacity,
+    plays storage:location;
+
+# Relation types
+relation delivery,
+    relates vehicle,
+    relates cargo;
+
+relation storage,
+    relates location,
+    relates stored-item;
+
+# Attribute types
+attribute license-plate,
+    value string;
+
+attribute capacity,
+    value integer;
+
+attribute operational-status,
+    value string;
+
+attribute max-weight,
+    value double;
+
+attribute weight,
+    value double;
+
+attribute destination,
+    value string;
+
+attribute priority,
+    value string;
+
+attribute location,
+    value string;

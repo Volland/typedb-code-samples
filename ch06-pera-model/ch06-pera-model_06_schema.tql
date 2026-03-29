@@ -1,0 +1,21 @@
+# Source: manuscript/06-pera-model.md:240
+# Chapter: Chapter 2: The PERA Model: Entities, Relations, and Attributes
+# Block: 6 | Type: schema
+define
+
+relation interaction,
+  relates party1,
+  relates party2;
+
+relation conversation sub interaction,
+  relates agent as party1,
+  relates user as party2,
+  owns transcript;
+
+relation collaboration sub interaction,
+  relates worker1 as party1,
+  relates worker2 as party2,
+  owns project;
+
+attribute transcript, value string;
+attribute project, value string;

@@ -1,0 +1,8 @@
+# Source: manuscript/07-typeql-deep-dive.md:819
+# Chapter: Chapter 3: TypeQL Deep Dive and Programmable TypeDB
+# Block: 44 | Type: query
+match
+$me isa person, has name "Agent-7";
+let $other in network-members($me);
+
+fetch { "contact": $other.name };

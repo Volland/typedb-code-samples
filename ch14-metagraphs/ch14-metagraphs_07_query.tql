@@ -1,0 +1,11 @@
+# Source: manuscript/14-metagraphs.md:339
+# Chapter: Chapter 10: Metagraphs in TypeDB: The Bipartite Graph Approach
+# Block: 7 | Type: query
+match
+$event1 isa episodic-event, has description $desc1;
+$event2 isa episodic-event, has description $desc2;
+$causality isa causality, links (cause-event: $event1, effect-event: $event2),
+  has confidence $confidence;
+$confidence > 0.80;
+
+select $desc1, $desc2, $confidence;

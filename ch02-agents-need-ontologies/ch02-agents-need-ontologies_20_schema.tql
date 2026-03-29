@@ -1,0 +1,38 @@
+# Source: manuscript/02-agents-need-ontologies.md:592
+# Chapter: Chapter 2: Why Agents Need Ontologies
+# Block: 20 | Type: schema
+define
+  # Attributes
+  attribute supplier-id, value string;
+  attribute certifications, value string;
+  attribute shipment-id, value string;
+  attribute goods-type, value string;
+  attribute quantity, value integer;
+  attribute special-handling, value string;
+  attribute quality-status, value string;
+  attribute timestamp, value datetime;
+
+  # Supply chain entities
+  entity supplier,
+    owns supplier-id,
+    owns certifications;
+
+  entity shipment,
+    owns shipment-id,
+    owns goods-type,
+    owns quantity,
+    owns special-handling;
+
+  # State of shipment as it moves through the chain
+  relation shipment-state,
+    relates shipment,
+    relates location,
+    relates holder,
+    relates timestamp;
+
+  # Attestation: a party confirms the state of goods
+  relation attestation,
+    relates shipment,
+    relates attesting-party,
+    relates quality-status,
+    relates timestamp;

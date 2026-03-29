@@ -1,0 +1,13 @@
+# Source: manuscript/17-promise-graphs.md:827
+# Chapter: Chapter 13: Promise Graph Theory and TypeDB for Edge AI Agents
+# Block: 19 | Type: mixed
+define
+  fun valid-witnesses($p: promise) -> { agent }:
+    match
+      $p has promise-id $pid;
+      $rp isa promise-binding, links (creator: $creator, target: $target),
+        has promise-id $pid;
+      $witness isa agent;
+      # Only the target can witness (simplified)
+      $witness is $target;
+    return { $witness };

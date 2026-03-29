@@ -1,0 +1,173 @@
+# _setup.tql — Chapter 15 (Ch 11): Metagraph Applications in AI Agent Memory
+# Provides all types needed by chapter blocks.
+# Blocks 01-05 define schemas progressively. This file provides the complete
+# superset matching the manuscript define blocks.
+
+define
+
+# ── Attribute types ──────────────────────────────────────────────────────────
+
+attribute agent-id, value string;
+attribute person-id, value string;
+attribute concept-id, value string;
+attribute event-id, value string;
+attribute relation-id, value string;
+attribute property-id, value string;
+attribute schema-id, value string;
+attribute timestamp, value datetime;
+attribute name, value string;
+attribute concept-label, value string;
+attribute definition, value string;
+attribute biography, value string;
+attribute description, value string;
+attribute category, value string;
+attribute year, value integer;
+attribute month, value integer;
+attribute day, value integer;
+attribute hour, value integer;
+attribute role-type, value string;
+attribute start-time, value datetime;
+attribute end-time, value datetime;
+attribute duration-seconds, value integer;
+attribute gap-minutes, value integer;
+attribute strength, value double;
+attribute confirmed, value boolean;
+attribute property-name, value string;
+attribute property-type, value string;
+attribute property-value, value string;
+attribute confidence, value double;
+attribute composition-type, value string;
+attribute created-at, value datetime;
+attribute last-accessed, value datetime;
+attribute access-count, value integer;
+attribute consolidation-level, value double;
+attribute link-type, value string;
+attribute schema-name, value string;
+attribute frequency, value integer;
+
+# ── Entity types ─────────────────────────────────────────────────────────────
+
+entity agent @abstract,
+  owns agent-id,
+  owns name,
+  plays memory:rememberer,
+  plays interaction:participant;
+
+entity ai-agent sub agent;
+
+entity person,
+  owns person-id,
+  owns name,
+  owns biography,
+  plays interaction:participant,
+  plays has-property:subject,
+  plays is-a:from-entity,
+  plays is-a:to-entity;
+
+entity concept,
+  owns concept-id,
+  owns concept-label,
+  owns definition,
+  plays is-a:from-entity,
+  plays is-a:to-entity;
+
+entity time-point,
+  owns timestamp,
+  owns year,
+  owns month,
+  owns day,
+  owns hour,
+  plays event-timing:occurred-at;
+
+entity event,
+  owns event-id,
+  owns description,
+  owns category,
+  plays memory:episode,
+  plays causality:cause,
+  plays causality:effect,
+  plays sequence:before,
+  plays sequence:after,
+  plays interaction:event,
+  plays event-timing:event,
+  plays schema-instance:event;
+
+entity semantic-link,
+  owns relation-id,
+  plays is-a:from-entity,
+  plays is-a:to-entity,
+  plays has-property:subject;
+
+entity property,
+  owns property-id,
+  owns property-name,
+  owns property-type,
+  plays has-property:property;
+
+entity memory-schema,
+  owns schema-id,
+  owns schema-name,
+  owns frequency,
+  plays schema-instance:schema;
+
+entity meeting-schema sub memory-schema;
+
+# ── Relation types ───────────────────────────────────────────────────────────
+
+relation interaction,
+  relates participant,
+  relates event,
+  owns role-type,
+  owns start-time,
+  owns end-time;
+
+relation event-timing,
+  relates event,
+  relates occurred-at,
+  owns duration-seconds;
+
+relation sequence,
+  relates before,
+  relates after,
+  owns gap-minutes;
+
+relation causality,
+  relates cause,
+  relates effect,
+  owns strength,
+  owns confirmed;
+
+relation is-a,
+  relates from-entity,
+  relates to-entity,
+  owns confidence;
+
+relation part-of,
+  relates from-entity,
+  relates to-entity,
+  owns composition-type;
+
+relation has-property,
+  relates subject,
+  relates property,
+  owns property-value;
+
+relation memory,
+  relates rememberer,
+  relates episode,
+  owns created-at,
+  owns last-accessed,
+  owns access-count,
+  owns consolidation-level,
+  plays memory-link:from-memory,
+  plays memory-link:to-memory;
+
+relation memory-link,
+  relates from-memory,
+  relates to-memory,
+  owns link-type,
+  owns strength;
+
+relation schema-instance,
+  relates schema,
+  relates event;

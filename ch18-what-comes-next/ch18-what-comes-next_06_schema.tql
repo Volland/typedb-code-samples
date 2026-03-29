@@ -1,0 +1,8 @@
+# Source: manuscript/18-what-comes-next.md:276
+# Chapter: Chapter 14: What Comes Next — The Edges We Haven't Reached
+# Block: 6 | Type: schema
+# Hypothetical: calling an external reasoner from TypeQL
+define
+  fun is-reachable($from: node, $to: node) -> boolean:
+    external reasoner "sat-solver"
+    with constraint "path-exists($from, $to, max-depth: 10)";

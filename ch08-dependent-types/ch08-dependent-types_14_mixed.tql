@@ -1,0 +1,47 @@
+# Source: manuscript/08-dependent-types.md:530
+# Chapter: Chapter 4: Dependent Types: A Deep Dive
+# Block: 14 | Type: mixed
+define
+  # Base entities with type constraints
+  entity supplier,
+    owns certification-level;
+
+  attribute certification-level,
+    value integer;
+
+  entity product,
+    owns product-name;
+
+  entity warehouse,
+    owns warehouse-location;
+
+  attribute product-name, value string;
+  attribute warehouse-location, value string;
+
+  # Supply chain relationships with dependent type constraints
+  relation supply-contract,
+    relates supplier,
+    relates product;
+  supplier plays supply-contract:supplier;
+  product plays supply-contract:product;
+
+  # Storage relationship: only certified suppliers can store products
+  relation storage,
+    relates warehouse,
+    relates product,
+    relates stored-by;
+  warehouse plays storage:warehouse;
+  product plays storage:product;
+
+  # Type constraint: stored-by must be a certified supplier
+  entity certified-supplier sub supplier,
+    plays storage:stored-by;
+
+  # Note: TypeDB 3.0 uses functions (fun) for derived knowledge.
+  # Verify supply chain integrity
+  fun certified_storage($supplier: certified-supplier, $product: product) -> { warehouse }:
+    match
+      $supplier has certification-level $level;
+      $level >= 3;
+      $s isa storage, links (stored-by: $supplier, product: $product, warehouse: $warehouse);
+    return { $warehouse };

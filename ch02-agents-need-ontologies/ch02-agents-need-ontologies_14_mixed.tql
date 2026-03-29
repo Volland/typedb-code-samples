@@ -1,0 +1,17 @@
+# Source: manuscript/02-agents-need-ontologies.md:365
+# Chapter: Chapter 2: Why Agents Need Ontologies
+# Block: 14 | Type: mixed
+# TypeDB 3.0 function: find restricted medications for a patient
+define
+  fun restricted-medications($patient: patient) -> { string }:
+    match
+      $enroll isa clinical-trial-enrollment, links (patient: $patient, trial: $trial);
+      $trial has restricted-medications $restricted-med;
+    return { $restricted-med };
+
+# Agent query: What medications are restricted for this patient?
+match
+  $patient isa patient,
+    has patient-id "P12345";
+  $restricted-med in restricted-medications($patient);
+select $restricted-med;

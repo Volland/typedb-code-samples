@@ -1,0 +1,25 @@
+# Source: manuscript/17-promise-graphs.md:496
+# Chapter: Chapter 13: Promise Graph Theory and TypeDB for Edge AI Agents
+# Block: 8 | Type: schema
+define
+  entity shared-task,
+    owns task-id,
+    owns task-description,
+    owns task-status,
+    owns task-deadline,
+    plays task-ownership:task;
+
+  attribute task-id, value string;
+  attribute task-description, value string;
+  attribute task-status, value string;
+  attribute task-deadline, value datetime;
+
+  # Agents own shares of tasks
+  relation task-ownership,
+    relates task,
+    relates responsible-agent;
+
+  # Shared tasks create interdependent promises
+  relation task-promise,
+    relates task,
+    relates dependent-promise;

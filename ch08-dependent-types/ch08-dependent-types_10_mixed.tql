@@ -1,0 +1,21 @@
+# Source: manuscript/08-dependent-types.md:444
+# Chapter: Chapter 4: Dependent Types: A Deep Dive
+# Block: 10 | Type: mixed
+define
+  # Note: TypeDB 3.0 uses functions (fun) for derived knowledge.
+  # Base function: a recommendation is high-quality if from high-reputation reviewer
+  fun high_quality_recommendation($reviewer: verified-account, $product: product) -> { rating }:
+    match
+      $reviewer has reputation-score $score;
+      $score >= 80;
+      $review isa review, links (reviewer: $reviewer, subject: $product);
+      $review has rating $rating;
+      $rating >= 4;
+    return { $rating };
+
+  # Derived function: users should see high-quality recommendations
+  fun relevant_recommendation($user: user) -> { product }:
+    match
+      $fr isa follows-reviewer, links (viewer: $user, reviewer: $reviewer);
+      $review isa tagged-review, links (reviewer: $reviewer, subject: $product, quality: $quality);
+    return { $product };

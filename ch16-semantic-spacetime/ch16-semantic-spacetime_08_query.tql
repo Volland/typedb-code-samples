@@ -1,0 +1,9 @@
+# Source: manuscript/16-semantic-spacetime.md:480
+# Chapter: Chapter 12: Semantic Space-Time in TypeDB: Extra Benefits of Types
+# Block: 8 | Type: query
+# Query biological containment specifically
+# biological-containment sub contains-edge is already defined in schema
+match
+  $organism isa concept, has domain "biology";
+  $bc isa biological-containment, links (organism: $organism, organ: $organ);
+select $organism, $organ;

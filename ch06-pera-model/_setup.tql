@@ -1,0 +1,265 @@
+# _setup.tql — Chapter 6: The PERA Model: Entities, Relations, and Attributes
+# Auto-generated setup providing all types needed by chapter blocks.
+#
+# This chapter has many independent schema blocks demonstrating PERA concepts.
+# This file provides the superset of all types across all 15 blocks.
+
+define
+
+# ── Attribute types ──────────────────────────────────────────────────────────
+
+attribute model, value string;
+attribute serial-number, value string;
+attribute firmware-version, value string;
+attribute unit, value string;
+attribute accuracy, value double;
+attribute resolution, value string;
+attribute frame-rate, value integer;
+attribute name, value string;
+attribute email, value string;
+attribute address, value string;
+attribute latitude, value double;
+attribute longitude, value double;
+attribute agent-model, value string;
+attribute context-window-size, value integer;
+attribute username, value string;
+attribute user-id, value string;
+attribute timestamp, value datetime;
+attribute topic, value string;
+attribute turn-count, value integer;
+attribute measurement-value, value double;
+attribute recorded-at, value datetime;
+attribute confidence, value double;
+attribute confidence-score, value double;
+attribute transcript, value string;
+attribute project-name, value string;
+attribute response-time, value integer;
+attribute employee-id, value string;
+attribute framework, value string;
+attribute reason, value string;
+attribute role-name, value string;
+attribute date, value datetime;
+attribute version, value string;
+attribute device-id, value string;
+attribute location-name, value string;
+attribute input-data, value string;
+attribute request-id, value string;
+attribute output-data, value string;
+attribute inference-time-ms, value integer;
+attribute deployed-at, value datetime;
+attribute execution-time-ms, value integer;
+attribute coordination-method, value string;
+attribute license-plate, value string;
+attribute make, value string;
+attribute vehicle-model, value string;
+attribute software-version, value string;
+attribute object-type, value string;
+attribute x-coord, value double;
+attribute y-coord, value double;
+attribute z-coord, value double;
+attribute predicted-x, value double;
+attribute predicted-y, value double;
+attribute predicted-z, value double;
+attribute time-horizon, value integer;
+attribute processing-time-ms, value integer;
+attribute sensor-confidence, value double;
+attribute algorithm, value string;
+
+# ── Entity types ─────────────────────────────────────────────────────────────
+
+entity device @abstract,
+  owns device-id,
+  owns location-name;
+
+entity sensor sub device,
+  owns unit,
+  owns accuracy,
+  plays observation:sensor,
+  plays sensor-reading:sensor;
+
+entity camera sub sensor,
+  owns resolution,
+  owns frame-rate;
+
+entity temperature-sensor sub sensor;
+
+entity lidar-sensor sub sensor;
+entity camera-sensor sub sensor;
+entity radar-sensor sub sensor;
+
+entity actuator sub device,
+  owns response-time;
+
+entity person,
+  owns name,
+  owns email,
+  owns confidence-score,
+  plays recommendation:recommender,
+  plays recommendation:recommendee,
+  plays attendance:attendee;
+
+entity location-entity,
+  owns address,
+  owns latitude,
+  owns longitude;
+
+entity agent,
+  owns agent-model,
+  owns name,
+  plays conversation:agent;
+
+entity human-agent sub agent,
+  owns employee-id;
+
+entity ai-agent sub agent,
+  owns framework;
+
+entity user,
+  owns username,
+  owns user-id,
+  plays conversation:user;
+
+entity measurement,
+  owns measurement-value,
+  owns unit,
+  plays observation:measurement;
+
+entity ai-model,
+  owns name,
+  owns version,
+  owns framework,
+  owns confidence-score,
+  plays prediction:model,
+  plays deployment:model,
+  plays inference:model,
+  plays model-collaboration:primary-model,
+  plays model-collaboration:secondary-model;
+
+entity employee,
+  owns name,
+  plays assignment:employee;
+
+entity project-entity,
+  owns name,
+  plays assignment:project;
+
+entity conference,
+  owns name,
+  owns location-name,
+  plays attendance:conference;
+
+entity vehicle,
+  owns license-plate,
+  owns make,
+  owns vehicle-model,
+  owns software-version,
+  plays sensor-reading:vehicle,
+  plays collision-risk:vehicle;
+
+entity obstacle-detection,
+  owns object-type,
+  owns confidence,
+  owns x-coord,
+  owns y-coord,
+  owns z-coord,
+  plays detection:detection,
+  plays trajectory-forecast:obstacle,
+  plays collision-risk:obstacle;
+
+entity trajectory-prediction,
+  owns predicted-x,
+  owns predicted-y,
+  owns predicted-z,
+  owns time-horizon,
+  plays trajectory-forecast:prediction;
+
+entity inference-request,
+  owns input-data,
+  owns timestamp,
+  owns request-id,
+  plays inference:request;
+
+entity inference-result,
+  owns output-data,
+  owns confidence,
+  owns inference-time-ms,
+  plays inference:result;
+
+# ── Relation types ───────────────────────────────────────────────────────────
+
+relation interaction,
+  relates party1,
+  relates party2,
+  owns timestamp;
+
+# conversation and collaboration are defined in the chapter blocks
+
+relation observation,
+  relates sensor,
+  relates measurement,
+  relates location,
+  owns recorded-at,
+  owns confidence;
+
+relation prediction,
+  relates model,
+  relates input,
+  owns confidence-score,
+  owns timestamp;
+
+relation trusted-prediction,
+  relates trusted-predictor,
+  relates trusted-prediction;
+
+relation recommendation,
+  relates recommender,
+  relates recommendee,
+  owns confidence,
+  owns reason;
+
+relation attendance,
+  relates attendee,
+  relates conference,
+  owns date;
+
+relation assignment,
+  relates employee,
+  relates project,
+  owns role-name;
+
+relation sensor-reading,
+  relates sensor,
+  relates vehicle,
+  owns timestamp,
+  owns processing-time-ms,
+  plays detection:reading;
+
+relation detection,
+  relates reading,
+  relates detection,
+  owns sensor-confidence;
+
+relation trajectory-forecast,
+  relates obstacle,
+  relates prediction,
+  owns algorithm;
+
+relation collision-risk,
+  relates vehicle,
+  relates obstacle;
+
+relation deployment,
+  relates model,
+  relates device,
+  owns deployed-at;
+
+relation inference,
+  relates model,
+  relates request,
+  relates result,
+  owns execution-time-ms;
+
+relation model-collaboration,
+  relates primary-model,
+  relates secondary-model,
+  owns coordination-method;

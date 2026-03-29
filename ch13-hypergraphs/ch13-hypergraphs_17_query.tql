@@ -1,0 +1,10 @@
+# Source: manuscript/13-hypergraphs.md:574
+# Chapter: Chapter 9: Hypergraphs and PERA as Natural Hyperedges
+# Block: 17 | Type: query
+# Note: TypeDB 3.0 uses functions (fun) for derived knowledge.
+fun co-enrollment($t: trial) -> { patient, patient }:
+  match
+    $e1 isa trial-enrollment, links (patient: $p1, trial: $t);
+    $e2 isa trial-enrollment, links (patient: $p2, trial: $t);
+    $p1 != $p2;
+  return { $p1, $p2 };

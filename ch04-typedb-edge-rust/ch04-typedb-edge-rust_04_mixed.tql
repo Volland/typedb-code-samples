@@ -1,0 +1,62 @@
+# Source: manuscript/04-typedb-edge-rust.md:331
+# Chapter: Chapter 4: TypeDB at the Edge: Open Source, Rust, and the Future
+# Block: 4 | Type: mixed
+define
+
+  entity facility,
+    owns facility-location,
+    owns facility-name;
+
+  entity device,
+    owns device-id,
+    owns device-name,
+    owns status @card(1..1) @values("online", "offline", "degraded", "maintenance"),
+    owns battery-level,
+    owns last-heartbeat,
+    plays reader:device;
+
+  entity reading,
+    owns timestamp,
+    owns reading-value,
+    owns sensor-type,
+    plays reader:reading;
+
+  entity reading-instance sub reading;
+
+  relation reader,
+    relates device,
+    relates reading;
+
+  attribute facility-name, value string;
+  attribute device-id, value string;
+  attribute device-name, value string;
+  attribute last-heartbeat, value datetime;
+  attribute sensor-type, value string;
+  attribute reading-value, value double;
+
+  attribute status, value string;
+
+  attribute battery-level, value double @range(0..100);
+
+  attribute timestamp, value datetime;
+
+  attribute facility-location, value string;
+  # Note: Struct and list value types are planned features for a future TypeDB release.
+  # When available, location would use struct { zone: string, row: string, column: string }.
+
+  # Functions for edge reasoning
+  fun is-critical-device($device: device) -> boolean:
+      match
+        $device has device-id $id;
+        { $id == "DEVICE-001"; } or { $id == "DEVICE-002"; } or { $id == "DEVICE-003"; };
+        let $result = true;
+      return first $result;
+
+  fun is-offline-alert($device: device) -> boolean:
+      match
+        $device has status "offline";
+        $device has last-heartbeat $when;
+        ?elapsed = now - $when;
+        ?elapsed > 600000;
+        let $result = true;
+      return first $result;

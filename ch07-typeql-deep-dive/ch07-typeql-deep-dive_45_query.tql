@@ -1,0 +1,12 @@
+# Source: manuscript/07-typeql-deep-dive.md:831
+# Chapter: Chapter 3: TypeQL Deep Dive and Programmable TypeDB
+# Block: 45 | Type: query
+match
+$sender isa person,
+  has name $sender_name;
+
+$r isa sends, links (sender: $sender, message: $message),
+  has timestamp $timestamp;
+
+select $sender, $sender_name, $timestamp;
+reduce $count = count, $last = max($timestamp), $first = min($timestamp);

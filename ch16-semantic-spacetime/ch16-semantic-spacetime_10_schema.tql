@@ -1,0 +1,15 @@
+# Source: manuscript/16-semantic-spacetime.md:519
+# Chapter: Chapter 12: Semantic Space-Time in TypeDB: Extra Benefits of Types
+# Block: 10 | Type: schema
+define
+
+# Define what types of similarities are meaningful
+attribute similarity-type, value string;
+
+attribute causality-type, value string;
+
+attribute containment-path, value string;
+
+# Type constraints ensure only valid similarity types exist
+relation similar-edge,
+  owns similarity-type;

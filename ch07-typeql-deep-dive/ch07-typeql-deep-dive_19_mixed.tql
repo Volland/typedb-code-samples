@@ -1,0 +1,38 @@
+# Source: manuscript/07-typeql-deep-dive.md:321
+# Chapter: Chapter 3: TypeQL Deep Dive and Programmable TypeDB
+# Block: 19 | Type: mixed
+define
+
+# Simple function: is this person an adult?
+fun is-adult($age: integer) -> boolean:
+  match
+    $age >= 18;
+    let $result = true;
+  return first $result;
+
+# Multi-clause function: classify by age group
+fun age-group($age: integer) -> string:
+  match
+    $age < 18;
+    let $result = "minor";
+  return first $result;
+
+fun age-group($age: integer) -> string:
+  match
+    $age >= 18;
+    $age < 65;
+    let $result = "adult";
+  return first $result;
+
+fun age-group($age: integer) -> string:
+  match
+    $age >= 65;
+    let $result = "senior";
+  return first $result;
+
+# Function with entity type argument
+fun is-active-sender($person: person) -> boolean:
+  match
+    $rel0 isa sends, links (sender: $person, message: $anon);
+    let $result = true;
+  return first $result;

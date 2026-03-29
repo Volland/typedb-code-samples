@@ -1,0 +1,32 @@
+# _setup.tql — Chapter 5: Getting Started: Installing TypeDB and TypeDB Studio
+# Auto-generated setup providing all types needed by chapter blocks.
+#
+# Block 01 defines the complete schema. Blocks 02-03 are inserts.
+# Blocks 04-05 are queries. This file provides all types upfront.
+
+define
+
+# ── Attribute types ──────────────────────────────────────────────────────────
+
+attribute name, value string;
+attribute email, value string;
+attribute device-id, value string;
+attribute status, value string;
+
+# ── Entity types ─────────────────────────────────────────────────────────────
+
+entity person,
+  owns name,
+  owns email,
+  plays uses:user;
+
+entity device,
+  owns device-id,
+  owns status,
+  plays uses:equipment;
+
+# ── Relation types ───────────────────────────────────────────────────────────
+
+relation uses,
+  relates user,
+  relates equipment;

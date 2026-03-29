@@ -1,0 +1,16 @@
+# Source: manuscript/13-hypergraphs.md:220
+# Chapter: Chapter 9: Hypergraphs and PERA as Natural Hyperedges
+# Block: 4 | Type: schema
+define
+  relation trial-enrollment,
+    relates patient @card(1..1),
+    relates trial @card(1..1),
+    relates prescriber @card(1..),
+    relates medication @card(1..),
+    relates dosage-value @card(0..1);
+
+  entity patient, plays trial-enrollment:patient;
+  entity trial, plays trial-enrollment:trial;
+  entity doctor, plays trial-enrollment:prescriber;
+  entity medication, plays trial-enrollment:medication;
+  entity dosage-definition, plays trial-enrollment:dosage-value;

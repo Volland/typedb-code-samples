@@ -1,0 +1,58 @@
+# Source: manuscript/06-pera-model.md:575
+# Chapter: Chapter 2: The PERA Model: Entities, Relations, and Attributes
+# Block: 15 | Type: schema
+define
+
+entity ai-model,
+  owns name,
+  owns version,
+  owns framework,
+  plays deployment:model,
+  plays inference:model,
+  plays model-collaboration:primary-model,
+  plays model-collaboration:secondary-model;
+
+entity device,
+  owns device-id,
+  owns device-location,
+  plays deployment:device;
+
+entity inference-request,
+  owns input-data,
+  owns timestamp,
+  owns request-id,
+  plays inference:request;
+
+entity inference-result,
+  owns output-data,
+  owns confidence,
+  owns inference-time-ms,
+  plays inference:result;
+
+relation deployment,
+  relates model,
+  relates device,
+  owns deployed-at;
+
+relation inference,
+  relates model,
+  relates request,
+  relates result,
+  owns execution-time-ms;
+
+relation model-collaboration,
+  relates primary-model,
+  relates secondary-model,
+  owns coordination-method;
+
+attribute framework, value string;
+attribute version, value string;
+attribute device-id, value string;
+attribute device-location, value string;
+attribute input-data, value string;
+attribute request-id, value string;
+attribute output-data, value string;
+attribute inference-time-ms, value integer;
+attribute deployed-at, value datetime;
+attribute execution-time-ms, value integer;
+attribute coordination-method, value string;

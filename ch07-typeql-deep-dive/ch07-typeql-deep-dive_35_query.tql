@@ -1,0 +1,8 @@
+# Source: manuscript/07-typeql-deep-dive.md:599
+# Chapter: Chapter 3: TypeQL Deep Dive and Programmable TypeDB
+# Block: 35 | Type: query
+match
+$person isa person,
+  has age $age;
+
+reduce $mean = mean($age);

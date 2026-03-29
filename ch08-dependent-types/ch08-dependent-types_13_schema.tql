@@ -1,0 +1,21 @@
+# Source: manuscript/08-dependent-types.md:501
+# Chapter: Chapter 4: Dependent Types: A Deep Dive
+# Block: 13 | Type: schema
+define
+  # A permission type that depends on the role and resource
+  relation access-grant,
+    relates subject,
+    relates action,
+    relates resource;
+
+  # Only authenticated users can grant access
+  entity user;
+  entity authenticated-user sub user;
+  entity action-type;
+  entity data-resource;
+
+  # The schema encodes a dependent type constraint:
+  # An access-grant can only have an authenticated-user as subject
+  authenticated-user plays access-grant:subject;
+  action-type plays access-grant:action;
+  data-resource plays access-grant:resource;

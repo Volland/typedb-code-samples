@@ -1,0 +1,22 @@
+# Source: manuscript/11-owl-ontology.md:230
+# Chapter: Chapter 7: OWL Ontology Modeling with TypeDB: A Better Tool for Ontology
+# Block: 2 | Type: mixed
+define
+
+# Note: TypeDB 3.0 uses functions (fun) for derived knowledge.
+# These express inference logic that runs during query evaluation.
+
+fun route_available($vehicle: vehicle) -> { operational-status }:
+    match
+        $vehicle isa truck;
+        $vehicle has operational-status $status;
+        $status == "active";
+        not { (vehicle: $vehicle) isa delivery; };
+    return { $status };
+
+fun overweight_package($package: package, $truck: truck) -> { weight }:
+    match
+        $package has weight $w;
+        $truck has max-weight $mw;
+        $w > $mw;
+    return { $w };

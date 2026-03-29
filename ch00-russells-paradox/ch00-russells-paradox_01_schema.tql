@@ -1,0 +1,16 @@
+# Source: manuscript/00-russells-paradox.md:173
+# Chapter: Chapter 0: Russell's Paradox and How Type Theory Rebuilt the Foundations of Mathematics and Logic
+# Block: 1 | Type: schema
+define
+
+entity person,
+    owns name,
+    owns age;
+
+entity organization,
+    owns name,
+    owns industry;
+
+attribute age, value integer;
+attribute name, value string;
+attribute industry, value string;

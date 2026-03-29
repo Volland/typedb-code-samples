@@ -1,0 +1,164 @@
+# Source: manuscript/17-promise-graphs.md:72
+# Chapter: Chapter 13: Promise Graph Theory and TypeDB for Edge AI Agents
+# Block: 1 | Type: schema
+define
+  # Core agents with company attribution
+  entity agent,
+    owns agent-id,
+    owns agent-name,
+    owns agent-company,
+    owns company-id,
+    owns agent-role,
+    owns trustworthiness-score,
+    owns reliability-score,
+    owns responsiveness-score,
+    plays promise-binding:creator,
+    plays promise-binding:target,
+    plays assessment-binding:assessed-agent,
+    plays assessment-binding:witness,
+    plays action-binding:executor,
+    plays decision-binding:decider,
+    plays attestation:attester,
+    plays attestation:attested-agent,
+    plays session-participation:participating-agent,
+    plays reputation-for:agent,
+    plays task-ownership:responsible-agent;
+
+  entity company,
+    owns company-id,
+    owns company-name,
+    plays attestation:attesting-company,
+    plays attestation:attested-company;
+
+  # Promise: the core commitment
+  entity promise,
+    owns promise-id,
+    owns promise-type,
+    owns intent-description,
+    owns deadline,
+    owns created-timestamp,
+    owns promise-status,
+    plays promise-chain:predecessor,
+    plays promise-chain:successor,
+    plays assessment-binding:assessed-promise,
+    plays action-binding:promised-action,
+    plays task-promise:dependent-promise,
+    plays decision-binding:assessed-promise;
+
+  # Assessment: evaluation of whether a promise was kept
+  entity assessment,
+    owns assessment-id,
+    owns assessment-timestamp,
+    owns assessment-type,
+    owns confidence,
+    owns assessment-notes,
+    plays witness-agreement:assessment1,
+    plays witness-agreement:assessment2;
+
+  # Action: what the agent actually did
+  entity action,
+    owns action-id,
+    owns action-timestamp,
+    owns action-type,
+    owns execution-result,
+    owns action-notes,
+    plays result-from-action:action;
+
+  # Decision: why the agent acted as it did
+  entity decision,
+    owns decision-id,
+    owns decision-timestamp,
+    owns decision-type,
+    owns reasoning-summary,
+    plays decision-chain:predecessor,
+    plays decision-chain:successor;
+
+  # DataTrace: provenance and signal information
+  entity data-trace,
+    owns trace-id,
+    owns trace-timestamp,
+    owns signal-type,
+    owns signal-value,
+    owns provenance;
+
+  # Result: outcome of a promise or action
+  entity result,
+    owns result-id,
+    owns result-timestamp,
+    owns result-type,
+    owns outcome-data,
+    owns success-indicator,
+    plays result-from-action:result;
+
+  # Session: context for a multi-agent interaction
+  entity session,
+    owns session-id,
+    owns session-start,
+    owns session-end,
+    owns session-task,
+    plays session-participation:session;
+
+  # Reputation: aggregated trust metrics
+  entity reputation,
+    owns reputation-id,
+    owns trustworthiness-score,
+    owns reliability-score,
+    owns responsiveness-score,
+    owns last-computed,
+    plays reputation-for:reputation;
+
+  # Context: metadata about promises
+  entity context,
+    owns context-id,
+    owns context-type,
+    owns context-data;
+
+  # Attributes
+  attribute agent-id, value string;
+  attribute agent-name, value string;
+  attribute agent-company, value string;
+  attribute agent-role, value string;
+  attribute company-id, value string;
+  attribute company-name, value string;
+  attribute promise-id, value string;
+  attribute promise-type, value string;
+  attribute intent-description, value string;
+  attribute deadline, value datetime;
+  attribute created-timestamp, value datetime;
+  attribute promise-status, value string; # declared, assessed, fulfilled, broken
+  attribute assessment-id, value string;
+  attribute assessment-timestamp, value datetime;
+  attribute assessment-type, value string;
+  attribute confidence, value double;
+  attribute assessment-notes, value string;
+  attribute action-id, value string;
+  attribute action-timestamp, value datetime;
+  attribute action-type, value string;
+  attribute execution-result, value string;
+  attribute action-notes, value string;
+  attribute decision-id, value string;
+  attribute decision-timestamp, value datetime;
+  attribute decision-type, value string;
+  attribute reasoning-summary, value string;
+  attribute trace-id, value string;
+  attribute trace-timestamp, value datetime;
+  attribute signal-type, value string;
+  attribute signal-value, value string;
+  attribute provenance, value string;
+  attribute result-id, value string;
+  attribute result-timestamp, value datetime;
+  attribute result-type, value string;
+  attribute outcome-data, value string;
+  attribute success-indicator, value boolean;
+  attribute session-id, value string;
+  attribute session-start, value datetime;
+  attribute session-end, value datetime;
+  attribute session-task, value string;
+  attribute reputation-id, value string;
+  attribute trustworthiness-score, value double;
+  attribute reliability-score, value double;
+  attribute responsiveness-score, value double;
+  attribute last-computed, value datetime;
+  attribute context-id, value string;
+  attribute context-type, value string;
+  attribute context-data, value string;

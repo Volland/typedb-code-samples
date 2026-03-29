@@ -1,0 +1,8 @@
+# Source: manuscript/03-typedb-internals.md:164
+# Chapter: Chapter 3: TypeDB Internals: The Power of Types You Don't Need to Fear
+# Block: 7 | Type: query
+# This query is intentionally INVALID — TypeDB rejects it at analysis time
+match
+  $person plays employment:employee;
+  $person plays employment:employer;
+select $person;

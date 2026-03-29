@@ -1,0 +1,70 @@
+# Source: manuscript/15-ai-memory.md:69
+# Chapter: Chapter 11: Metagraph Applications in AI Agent Memory
+# Block: 1 | Type: schema
+define
+
+# Core agents and persons
+entity agent @abstract,
+  owns agent-id,
+  owns name,
+  plays memory:rememberer,
+  plays interaction:participant;
+
+entity ai-agent sub agent;
+
+entity person,
+  owns person-id,
+  owns name,
+  owns biography,
+  plays interaction:participant,
+  plays has-property:subject,
+  plays is-a:from-entity,
+  plays is-a:to-entity;
+
+# Concepts and semantic objects
+entity concept,
+  owns concept-id,
+  owns concept-label,
+  owns definition,
+  plays is-a:from-entity,
+  plays is-a:to-entity;
+
+# Temporal anchors
+entity time-point,
+  owns timestamp,
+  owns year,
+  owns month,
+  owns day,
+  owns hour,
+  plays event-timing:occurred-at;
+
+# The events themselves
+entity event,
+  owns event-id,
+  owns description,
+  owns category,
+  plays memory:episode,
+  plays causality:cause,
+  plays causality:effect,
+  plays sequence:before,
+  plays sequence:after,
+  plays interaction:event,
+  plays event-timing:event,
+  plays schema-instance:event;
+
+# Attribute definitions
+attribute agent-id, value string;
+attribute person-id, value string;
+attribute concept-id, value string;
+attribute event-id, value string;
+attribute timestamp, value datetime;
+attribute name, value string;
+attribute concept-label, value string;
+attribute definition, value string;
+attribute biography, value string;
+attribute description, value string;
+attribute category, value string;
+attribute year, value integer;
+attribute month, value integer;
+attribute day, value integer;
+attribute hour, value integer;

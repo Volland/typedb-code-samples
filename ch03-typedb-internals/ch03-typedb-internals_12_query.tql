@@ -1,0 +1,8 @@
+# Source: manuscript/03-typedb-internals.md:277
+# Chapter: Chapter 3: TypeDB Internals: The Power of Types You Don't Need to Fear
+# Block: 12 | Type: query
+match
+  $person isa person, has name $n;
+  (employee: $person, employer: $company) isa employment;
+  $company has name $cn;
+select $person, $n, $company, $cn;

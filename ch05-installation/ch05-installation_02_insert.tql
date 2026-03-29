@@ -1,0 +1,14 @@
+# Source: manuscript/05-installation.md:225
+# Chapter: Chapter 1: Getting Started: Installing TypeDB and TypeDB Studio
+# Block: 2 | Type: insert
+insert
+
+$person isa person,
+  has name "Alice Chen",
+  has email "alice@agent.local";
+
+$device isa device,
+  has device-id "edge-001",
+  has status "active";
+
+$uses isa uses, links (user: $person, equipment: $device);

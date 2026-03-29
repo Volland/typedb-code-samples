@@ -1,0 +1,20 @@
+# Source: manuscript/14-metagraphs.md:283
+# Chapter: Chapter 10: Metagraphs in TypeDB: The Bipartite Graph Approach
+# Block: 4 | Type: insert
+match
+$event1 isa episodic-event, has action-type "started-project";
+$event2 isa episodic-event, has action-type "learned-concept";
+$event3 isa episodic-event, has action-type "completed-milestone";
+
+insert
+# Event 1 (starting project) caused Event 2 (learning)
+$causality1 isa causality, links (cause-event: $event1, effect-event: $event2),
+  has timestamp 2026-03-28T11:15:00,
+  has confidence 0.85,
+  has reason "Working on the project prompted learning";
+
+# Event 2 (learning) caused Event 3 (completing milestone)
+$causality2 isa causality, links (cause-event: $event2, effect-event: $event3),
+  has timestamp 2026-03-28T14:30:00,
+  has confidence 0.90,
+  has reason "Knowledge acquired enabled faster completion";

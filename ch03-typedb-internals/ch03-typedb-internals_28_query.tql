@@ -1,0 +1,4 @@
+# Source: manuscript/03-typedb-internals.md:576
+# Chapter: Chapter 3: TypeDB Internals: The Power of Types You Don't Need to Fear
+# Block: 28 | Type: query
+match $x has name $n;  # works for any type that owns name

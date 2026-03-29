@@ -1,0 +1,178 @@
+# Source: manuscript/16-semantic-spacetime.md:261
+# Chapter: Chapter 12: Semantic Space-Time in TypeDB: Extra Benefits of Types
+# Block: 5 | Type: schema
+define
+
+# ============================================================================
+# ENTITY TYPES: Participants in Spacetime
+# ============================================================================
+
+entity agent @abstract,
+  plays similar-edge:from-entity,
+  plays similar-edge:to-entity,
+  plays contains-edge:container,
+  plays contains-edge:contained,
+  plays has-property-edge:owner,
+  plays leads-to-edge:cause,
+  plays leads-to-edge:effect,
+  owns agent-id @key,
+  owns name,
+  owns learned-at,
+  owns expired-at;
+
+entity learning-agent sub agent,
+  plays learning-session:learner;
+
+entity decision-making-agent sub agent,
+  plays decision-record:decider,
+  plays commitment:committer;
+
+entity fact,
+  plays similar-edge:from-entity,
+  plays similar-edge:to-entity,
+  plays contains-edge:contained,
+  plays has-property-edge:owner,
+  plays leads-to-edge:cause,
+  plays leads-to-edge:effect,
+  plays assertion:asserted-fact,
+  owns fact-id @key,
+  owns description,
+  owns learned-at,
+  owns expired-at,
+  owns confidence;
+
+entity sensor-reading,
+  plays has-property-edge:owner,
+  plays similar-edge:from-entity,
+  plays similar-edge:to-entity,
+  plays leads-to-edge:effect,
+  owns timestamp @key,
+  owns raw-value,
+  owns unit;
+
+entity event,
+  plays leads-to-edge:cause,
+  plays leads-to-edge:effect,
+  plays decision-record:chosen-decision,
+  owns event-id @key,
+  owns occurred-at,
+  owns duration;
+
+entity concept,
+  plays similar-edge:from-entity,
+  plays similar-edge:to-entity,
+  plays contains-edge:container,
+  plays contains-edge:contained,
+  plays has-property-edge:owner,
+  owns concept-id @key,
+  owns definition,
+  owns domain;
+
+# ============================================================================
+# RELATION TYPES: The Four Fundamental Relations
+# ============================================================================
+
+relation similar-edge,
+  relates from-entity,
+  relates to-entity,
+  owns semantic-distance,
+  owns similarity-type;
+
+relation contains-edge,
+  relates container,
+  relates contained,
+  owns containment-path,
+  owns composition-strength;
+
+relation has-property-edge,
+  relates owner,
+  relates property-value,
+  owns recorded-at,
+  owns temporal-scope,
+  owns property-name;
+
+relation leads-to-edge,
+  relates cause,
+  relates effect,
+  owns causal-strength,
+  owns temporal-delay,
+  owns causality-type;
+
+# ============================================================================
+# DERIVED RELATION TYPES: Specialized Spacetime Relations
+# ============================================================================
+
+relation entailment-edge sub leads-to-edge,
+  relates premise,
+  relates conclusion;
+
+relation assertion,
+  relates asserter,
+  relates asserted-fact,
+  owns assertion-time,
+  owns certainty;
+
+relation commitment,
+  relates committer,
+  relates committed-goal,
+  relates commitment-value,
+  owns commitment-time,
+  owns commitment-strength;
+
+relation learning-session,
+  relates learner,
+  relates learned-content,
+  owns session-start,
+  owns session-end,
+  owns learning-outcome;
+
+relation decision-record,
+  relates decider,
+  relates chosen-decision,
+  relates decision-context,
+  owns decision-time,
+  owns decision-quality;
+
+# ============================================================================
+# ATTRIBUTE TYPES: Properties Across Spacetime
+# ============================================================================
+
+# Identifiers and metadata
+attribute agent-id, value string;
+attribute fact-id, value string;
+attribute event-id, value string;
+attribute concept-id, value string;
+attribute name, value string;
+attribute description, value string;
+attribute definition, value string;
+attribute domain, value string;
+attribute unit, value string;
+
+# Temporal attributes
+attribute learned-at, value datetime;
+attribute expired-at, value datetime;
+attribute timestamp, value datetime;
+attribute recorded-at, value datetime;
+attribute occurred-at, value datetime;
+attribute assertion-time, value datetime;
+attribute commitment-time, value datetime;
+attribute session-start, value datetime;
+attribute session-end, value datetime;
+attribute decision-time, value datetime;
+attribute temporal-scope, value duration;
+attribute temporal-delay, value duration;
+
+# Semantic/strength attributes
+attribute semantic-distance, value double;
+attribute similarity-type, value string;
+attribute containment-path, value string;
+attribute composition-strength, value double;
+attribute property-name, value string;
+attribute raw-value, value double;
+attribute confidence, value double;
+attribute causal-strength, value double;
+attribute causality-type, value string;
+attribute certainty, value double;
+attribute commitment-strength, value double;
+attribute learning-outcome, value string;
+attribute decision-quality, value double;

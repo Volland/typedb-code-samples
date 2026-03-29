@@ -1,0 +1,13 @@
+# Source: manuscript/11-owl-ontology.md:410
+# Chapter: Chapter 7: OWL Ontology Modeling with TypeDB: A Better Tool for Ontology
+# Block: 6 | Type: query
+# OWL DL reasoning: "If X is a Truck and Truck subClassOf Vehicle, then X is a Vehicle"
+# TypeDB: Handled automatically by type inheritance
+
+# Note: TypeDB 3.0 uses functions (fun) for derived knowledge.
+fun infer-urgent-delivery($vehicle: vehicle) -> { active-high-priority-delivery }:
+    match
+        $package isa package;
+        $package has priority "high";
+        (vehicle: $vehicle, cargo: $package) isa delivery;
+    return { "true" };

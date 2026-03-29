@@ -1,0 +1,228 @@
+# _setup.tql — Chapter 2: Why Agents Need Ontologies
+# Provides missing schema definitions and sample data for standalone query blocks.
+#
+# Several query blocks in this chapter are illustrative fragments that reference
+# types/attributes not defined in the chapter's own schema blocks. This file
+# fills those gaps so every block is parseable against a single schema.
+#
+# Types already defined in chapter blocks (03, 05, 06, 07, 08, 14, 16, 18, 20)
+# are NOT repeated here — but role-plays needed by query blocks ARE declared.
+
+define
+
+# ── Attributes referenced in queries but never formally defined ──────────────
+
+attribute name, value string;
+attribute active-ingredient, value string;
+attribute contraindications, value string;
+attribute patient-id, value string;
+attribute medication-id, value string;
+attribute condition, value string;
+attribute license-status, value string;
+attribute license-number, value string;
+attribute specialization, value string;
+attribute recommended-specialization, value string;
+attribute date-of-birth, value datetime;
+attribute age-group, value string;
+attribute weight-kg, value double;
+attribute min-dosage, value double;
+attribute max-dosage, value double;
+attribute contraindicated-with, value string;
+attribute restricted-medications, value string;
+attribute account-id, value string;
+attribute account-status, value string;
+attribute account-type, value string;
+attribute regulatory-jurisdiction, value string;
+attribute daily-limit, value double;
+attribute per-transaction-limit, value double;
+attribute monthly-limit, value double;
+attribute transaction-type, value string;
+attribute approval-level, value string;
+attribute threshold-amount, value double;
+attribute supplier-id, value string;
+attribute certifications, value string;
+attribute shipment-id, value string;
+attribute goods-type, value string;
+attribute quantity, value integer;
+attribute special-handling, value string;
+attribute quality-status, value string;
+attribute timestamp, value datetime;
+attribute operation-id, value string;
+attribute operation-type, value string;
+attribute duration-minutes, value integer;
+attribute equipment-id, value string;
+attribute equipment-type, value string;
+attribute capacity, value integer;
+attribute work-order-id, value string;
+attribute priority, value integer;
+attribute start-time, value datetime;
+attribute end-time, value datetime;
+
+# ── Entity types ─────────────────────────────────────────────────────────────
+
+entity medication,
+  owns name,
+  owns medication-id,
+  owns active-ingredient,
+  owns contraindications,
+  owns recommended-specialization,
+  owns min-dosage,
+  owns max-dosage,
+  owns contraindicated-with;
+
+entity patient,
+  owns name,
+  owns patient-id,
+  owns date-of-birth,
+  owns age-group,
+  owns weight-kg,
+  owns condition;
+
+entity healthcare-provider,
+  owns license-number,
+  owns specialization;
+
+entity physician sub healthcare-provider,
+  owns name,
+  owns license-status;
+
+entity nurse sub healthcare-provider;
+entity pharmacist sub healthcare-provider;
+
+# ── Relation types needed by query blocks ────────────────────────────────────
+
+relation medication-prescription,
+  relates prescriber,
+  relates medication,
+  relates patient;
+
+entity physician, plays medication-prescription:prescriber;
+entity pharmacist, plays medication-prescription:prescriber;
+entity medication, plays medication-prescription:medication;
+entity patient, plays medication-prescription:patient;
+
+relation active-medication,
+  relates patient,
+  relates medication;
+entity patient, plays active-medication:patient;
+entity medication, plays active-medication:medication;
+
+relation medication-contraindication,
+  relates medication-1,
+  relates medication-2;
+entity medication, plays medication-contraindication:medication-1;
+entity medication, plays medication-contraindication:medication-2;
+
+# Block 13 references clinical-trial-enrollment
+entity trial,
+  owns name,
+  owns restricted-medications;
+
+relation clinical-trial-enrollment,
+  relates patient,
+  relates trial;
+entity patient, plays clinical-trial-enrollment:patient;
+entity trial, plays clinical-trial-enrollment:trial;
+
+# ── Block 16: Account/transaction types ──────────────────────────────────────
+
+entity account,
+  owns account-id,
+  owns account-status,
+  owns account-type,
+  owns regulatory-jurisdiction;
+
+relation transaction,
+  relates initiator,
+  relates recipient,
+  relates account;
+
+entity account, plays transaction:account;
+
+relation transaction-limit,
+  relates account,
+  owns daily-limit,
+  owns per-transaction-limit,
+  owns monthly-limit;
+
+entity account, plays transaction-limit:account;
+
+relation approval-requirement,
+  relates account,
+  owns transaction-type,
+  owns approval-level,
+  owns threshold-amount;
+
+entity account, plays approval-requirement:account;
+
+# ── Block 18-19: Supply chain types ──────────────────────────────────────────
+
+entity supplier,
+  owns supplier-id,
+  owns certifications;
+
+entity shipment,
+  owns shipment-id,
+  owns goods-type,
+  owns quantity,
+  owns special-handling;
+
+entity location,
+  owns name;
+
+relation shipment-state,
+  relates shipment,
+  relates location,
+  relates holder;
+shipment-state owns timestamp;
+
+shipment plays shipment-state:shipment;
+location plays shipment-state:location;
+supplier plays shipment-state:holder;
+
+relation attestation,
+  relates shipment,
+  relates attesting-party;
+attestation owns quality-status;
+attestation owns timestamp;
+
+shipment plays attestation:shipment;
+supplier plays attestation:attesting-party;
+
+# ── Block 20-21: Manufacturing types ────────────────────────────────────────
+
+entity operation,
+  owns operation-id,
+  owns operation-type,
+  owns duration-minutes,
+  plays scheduled-operation:operation,
+  plays operation-conflict:operation-1,
+  plays operation-conflict:operation-2,
+  plays operation-dependency:source-operation,
+  plays operation-dependency:target-operation;
+
+entity equipment,
+  owns equipment-id,
+  owns equipment-type,
+  owns capacity,
+  plays scheduled-operation:equipment;
+
+entity work-order,
+  owns work-order-id,
+  owns priority,
+  plays scheduled-operation:work-order;
+
+relation scheduled-operation,
+  relates work-order,
+  relates operation,
+  relates equipment,
+  relates start-time,
+  relates end-time;
+
+relation operation-conflict,
+  relates operation-1,
+  relates operation-2;
+
+relation operation-dependency,
+  relates source-operation,
+  relates target-operation;

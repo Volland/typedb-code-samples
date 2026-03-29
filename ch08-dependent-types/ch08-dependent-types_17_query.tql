@@ -1,0 +1,11 @@
+# Source: manuscript/08-dependent-types.md:635
+# Chapter: Chapter 4: Dependent Types: A Deep Dive
+# Block: 17 | Type: query
+match
+  $fact isa fact;
+  $sf isa sourced-from, links (sourced-fact: $fact, origin-source: $source);
+  $fv isa fact-validation, links (validated-fact: $sf, validator: $scientist);
+  $fv has confidence-score $conf;
+  $scientist isa reputable-scientist;
+  $conf >= 8;
+select $fact, $source, $scientist;

@@ -1,0 +1,15 @@
+# Source: manuscript/07-typeql-deep-dive.md:79
+# Chapter: Chapter 3: TypeQL Deep Dive and Programmable TypeDB
+# Block: 3 | Type: query
+match
+
+$person isa person,
+  has name "Alice",
+  has email $email;
+
+$message isa message,
+  has timestamp $ts;
+
+$rel0 isa sends, links (sender: $person, message: $message);
+
+fetch { "sender_name": $person.name, "message_content": $message.content, "timestamp": $ts };

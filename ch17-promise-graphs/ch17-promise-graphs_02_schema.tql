@@ -1,0 +1,68 @@
+# Source: manuscript/17-promise-graphs.md:240
+# Chapter: Chapter 13: Promise Graph Theory and TypeDB for Edge AI Agents
+# Block: 2 | Type: schema
+define
+  # Promise binding: agent offers promise to target
+  relation promise-binding,
+    relates creator,
+    relates target,
+    owns promise-id;
+
+  # Promise chain: dependencies between promises
+  relation promise-chain,
+    relates predecessor,
+    relates successor;
+
+  # Assessment binding: witness evaluates whether agent kept promise
+  relation assessment-binding,
+    relates assessed-agent,
+    relates assessed-promise,
+    relates witness,
+    owns assessment-id;
+
+  # Witness agreement: consistency between independent assessments
+  relation witness-agreement,
+    relates assessment1,
+    relates assessment2;
+
+  # Action binding: agent performed an action
+  relation action-binding,
+    relates executor,
+    relates promised-action;
+
+  # Decision binding: agent made decision about promise
+  relation decision-binding,
+    relates decider,
+    relates assessed-promise;
+
+  # Decision chain: dependencies between decisions
+  relation decision-chain,
+    relates predecessor,
+    relates successor;
+
+  # Result from action: action produced result
+  relation result-from-action,
+    relates action,
+    relates result;
+
+  # Data provenance: result comes from data trace
+  relation traced-to,
+    relates traced-entity,
+    relates data-source;
+
+  # Session participation: agents involved in shared task
+  relation session-participation,
+    relates session,
+    relates participating-agent;
+
+  # Company attestation: companies affirm each other
+  relation attestation,
+    relates attester,
+    relates attested-agent,
+    relates attesting-company,
+    relates attested-company;
+
+  # Reputation tracking: agent has reputation
+  relation reputation-for,
+    relates reputation,
+    relates agent;

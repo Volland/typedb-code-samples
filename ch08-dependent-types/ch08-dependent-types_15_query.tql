@@ -1,0 +1,9 @@
+# Source: manuscript/08-dependent-types.md:579
+# Chapter: Chapter 4: Dependent Types: A Deep Dive
+# Block: 15 | Type: query
+match
+  $product isa product, has product-name "Widget-A";
+  $sc isa supply-contract, links (supplier: $supplier, product: $product);
+  $s isa storage, links (stored-by: $supplier, product: $product, warehouse: $warehouse);
+  $warehouse has warehouse-location "EU-Central";
+select $supplier, $warehouse;

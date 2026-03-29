@@ -1,0 +1,6 @@
+# Source: manuscript/07-typeql-deep-dive.md:496
+# Chapter: Chapter 3: TypeQL Deep Dive and Programmable TypeDB
+# Block: 28 | Type: query
+match
+$alice isa person, has name "Alice";
+let $person in can-reach($alice);

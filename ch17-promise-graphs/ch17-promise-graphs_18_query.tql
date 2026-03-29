@@ -1,0 +1,11 @@
+# Source: manuscript/17-promise-graphs.md:812
+# Chapter: Chapter 13: Promise Graph Theory and TypeDB for Edge AI Agents
+# Block: 18 | Type: query
+# When inserting assessments, application logic should verify that
+# assessment-timestamp >= promise created-timestamp.
+# Example query to find violations:
+match
+  $promise isa promise, has promise-id $pid, has created-timestamp $created;
+  $assessment isa assessment, has assessment-id $aid, has assessment-timestamp $assessed;
+  $assessed < $created;
+select $pid, $aid, $created, $assessed;

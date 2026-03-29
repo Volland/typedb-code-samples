@@ -1,0 +1,11 @@
+# Source: manuscript/07-typeql-deep-dive.md:562
+# Chapter: Chapter 3: TypeQL Deep Dive and Programmable TypeDB
+# Block: 32 | Type: mixed
+define
+
+# A person is "isolated" if they're not in any sends relation
+fun is-isolated($person: person) -> boolean:
+  match
+    not { $rel0 isa sends, links (sender: $person, message: $anon); };
+    let $result = true;
+  return first $result;

@@ -1,0 +1,8 @@
+# Source: manuscript/08-dependent-types.md:148
+# Chapter: Chapter 4: Dependent Types: A Deep Dive
+# Block: 3 | Type: query
+match
+  $adult isa adult;
+  $kid isa minor;
+  $r isa parent-of, links (parent: $adult, child: $kid);
+select $adult, $kid;

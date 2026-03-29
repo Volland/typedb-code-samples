@@ -1,0 +1,18 @@
+# Source: manuscript/17-promise-graphs.md:472
+# Chapter: Chapter 13: Promise Graph Theory and TypeDB for Edge AI Agents
+# Block: 7 | Type: mixed
+define
+# Note: In TypeDB 2.x this was a rule; in 3.0, use a function or application logic.
+fun company-attestation-candidates($company-x: company, $company-y: company) -> { agent, agent }:
+  match
+    $company-x has company-id $cx-id;
+    $company-y has company-id $cy-id;
+    $agent-x isa agent, has company-id $cx-id;
+    $agent-y isa agent, has company-id $cy-id;
+    $promise isa promise;
+    $a isa assessment-binding, links (assessed-agent: $agent-y, assessed-promise: $promise, witness: $agent-x),
+      has assessment-id $aid;
+    $assess isa assessment, has assessment-id $aid,
+      has assessment-type "promise-kept";
+    # Application logic should count and check threshold >= 10
+  return { $agent-x, $agent-y };

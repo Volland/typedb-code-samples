@@ -1,0 +1,6 @@
+# Source: manuscript/07-typeql-deep-dive.md:268
+# Chapter: Chapter 3: TypeQL Deep Dive and Programmable TypeDB
+# Block: 15 | Type: query
+match
+
+$r isa $rel, links ($actor, $patient);

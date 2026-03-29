@@ -1,0 +1,86 @@
+# _setup.tql — Chapter 14 (Ch 10): Metagraphs in TypeDB
+# Provides all types needed by chapter blocks.
+# Block 02 defines the comprehensive schema including @key annotations.
+# This setup must match block 02 exactly to avoid DEX14 conflicts,
+# plus provide any additional types needed by later blocks.
+
+define
+
+# ── Attribute types ──────────────────────────────────────────────────────────
+
+attribute timestamp, value datetime;
+attribute duration, value duration;
+attribute confidence, value double;
+attribute description, value string;
+attribute agent-id, value string;
+attribute person-id, value string;
+attribute project-id, value string;
+attribute concept-id, value string;
+attribute name, value string;
+attribute email, value string;
+attribute status, value string;
+attribute domain, value string;
+attribute model-version, value string;
+attribute action-type, value string;
+attribute reason, value string;
+
+# ── Entity types ─────────────────────────────────────────────────────────────
+
+entity agent,
+  owns agent-id @key,
+  owns name,
+  owns model-version,
+  plays episodic-event:actor,
+  plays agent-learns-concept:learner;
+
+entity person,
+  owns person-id @key,
+  owns name,
+  owns email,
+  plays episodic-event:actor,
+  plays project-involvement:participant;
+
+entity project,
+  owns project-id @key,
+  owns name,
+  owns status,
+  plays project-involvement:project,
+  plays episodic-event:action-target;
+
+entity concept,
+  owns concept-id @key,
+  owns name,
+  owns domain,
+  plays episodic-event:action-target,
+  plays agent-learns-concept:concept-learned;
+
+# ── Relation types ───────────────────────────────────────────────────────────
+
+relation episodic-event,
+  relates actor,
+  relates action-target,
+  owns timestamp,
+  owns action-type,
+  owns description,
+  plays causality:cause-event,
+  plays causality:effect-event;
+
+relation project-involvement,
+  relates participant,
+  relates project,
+  relates assigned-role,
+  owns timestamp,
+  owns duration;
+
+relation agent-learns-concept,
+  relates learner,
+  relates concept-learned,
+  owns timestamp,
+  owns confidence;
+
+relation causality,
+  relates cause-event,
+  relates effect-event,
+  owns timestamp,
+  owns confidence,
+  owns reason;

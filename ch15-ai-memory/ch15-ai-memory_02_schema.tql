@@ -1,0 +1,39 @@
+# Source: manuscript/15-ai-memory.md:141
+# Chapter: Chapter 11: Metagraph Applications in AI Agent Memory
+# Block: 2 | Type: schema
+define
+
+# Events have participants
+relation interaction,
+  relates participant,
+  relates event,
+  owns role-type,
+  owns start-time,
+  owns end-time;
+
+# Events have timestamps and duration
+relation event-timing,
+  relates event,
+  relates occurred-at,
+  owns duration-seconds;
+
+# Episodic sequence—what happened before/after
+relation sequence,
+  relates before,
+  relates after,
+  owns gap-minutes;
+
+# Causality—episodic events cause others
+relation causality,
+  relates cause,
+  relates effect,
+  owns strength, # 0.0 to 1.0
+  owns confirmed; # boolean
+
+attribute role-type, value string;
+attribute start-time, value datetime;
+attribute end-time, value datetime;
+attribute duration-seconds, value integer;
+attribute gap-minutes, value integer;
+attribute strength, value double;
+attribute confirmed, value boolean;

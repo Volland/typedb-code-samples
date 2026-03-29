@@ -1,0 +1,14 @@
+# Source: manuscript/07-typeql-deep-dive.md:741
+# Chapter: Chapter 3: TypeQL Deep Dive and Programmable TypeDB
+# Block: 40 | Type: query
+match
+$sender isa person,
+  has age $age;
+$age > 30;
+
+$message isa message,
+  has timestamp $ts;
+
+$rel0 isa sends, links (sender: $sender, message: $message);
+
+fetch { "sender": $sender.name, "message": $message.content, "sent_at": $ts };

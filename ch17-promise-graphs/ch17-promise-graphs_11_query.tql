@@ -1,0 +1,20 @@
+# Source: manuscript/17-promise-graphs.md:649
+# Chapter: Chapter 13: Promise Graph Theory and TypeDB for Edge AI Agents
+# Block: 11 | Type: query
+# Find all promises in the task, in execution order
+match
+  $task isa shared-task, has task-id "task:translate-user-input-2026-03";
+  $tp isa task-promise, links (task: $task, dependent-promise: $promise);
+  $pc isa promise-chain, links (predecessor: $pre, successor: $promise);
+  $pre has promise-id $pre-id;
+  $promise has promise-id $promise-id, has promise-type $type;
+  $rp isa promise-binding, links (creator: $creator, target: $target), has promise-id $promise-id;
+  $creator has agent-name $creator-name;
+  $target has agent-name $target-name;
+  $ra isa assessment-binding, links (assessed-agent: $creator, assessed-promise: $promise, witness: $witness),
+    has assessment-id $aid;
+  $assess isa assessment, has assessment-id $aid,
+    has assessment-type "promise-kept",
+    has confidence $conf;
+  $witness has agent-name $witness-name;
+select $promise-id, $type, $creator-name, $target-name, $witness-name, $conf;

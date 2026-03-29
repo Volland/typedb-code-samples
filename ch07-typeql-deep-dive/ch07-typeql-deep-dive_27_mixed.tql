@@ -1,0 +1,18 @@
+# Source: manuscript/07-typeql-deep-dive.md:476
+# Chapter: Chapter 3: TypeQL Deep Dive and Programmable TypeDB
+# Block: 27 | Type: mixed
+define
+
+# Note: TypeDB 3.0 uses functions (fun) for derived knowledge.
+# If Alice knows Bob and Bob knows Charlie, then Alice can reach Charlie
+
+fun can-reach($person1: person) -> { person }:
+  match
+    $rel1 isa knows, links (knower: $person1, known: $person2);
+  return { $person2 };
+
+fun can-reach($person1: person) -> { person }:
+  match
+    $rel1 isa knows, links (knower: $person1, known: $person2);
+    let $person3 in can-reach($person2);
+  return { $person3 };

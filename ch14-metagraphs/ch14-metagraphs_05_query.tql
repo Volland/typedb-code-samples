@@ -1,0 +1,9 @@
+# Source: manuscript/14-metagraphs.md:311
+# Chapter: Chapter 10: Metagraphs in TypeDB: The Bipartite Graph Approach
+# Block: 5 | Type: query
+match
+$event isa episodic-event, has action-type "completed-milestone";
+$causality isa causality, links (cause-event: $cause, effect-event: $event);
+$cause has action-type $action, has description $desc;
+
+select $action, $desc;

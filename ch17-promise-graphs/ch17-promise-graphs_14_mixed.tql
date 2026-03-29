@@ -1,0 +1,12 @@
+# Source: manuscript/17-promise-graphs.md:715
+# Chapter: Chapter 13: Promise Graph Theory and TypeDB for Edge AI Agents
+# Block: 14 | Type: mixed
+# Automatically flag high-trust agents
+define
+# Note: In TypeDB 2.x this was a rule; in 3.0, use a function or application logic.
+fun high-trust-agents() -> { agent, trustworthiness-score }:
+  match
+    $agent isa agent,
+      has trustworthiness-score $trust;
+    $trust >= 0.9;
+  return { $agent, $trust };

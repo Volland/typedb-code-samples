@@ -1,0 +1,16 @@
+# Source: manuscript/13-hypergraphs.md:184
+# Chapter: Chapter 9: Hypergraphs and PERA as Natural Hyperedges
+# Block: 3 | Type: insert
+# Insert a trial enrollment directly—no reified intermediate node
+insert
+  $alice isa patient, has name "Alice";
+  $t1 isa trial, has trial-id "T1";
+  $dr-smith isa doctor, has name "Dr. Smith";
+  $m1 isa medication, has name "Medication X";
+  $enrollment isa trial-enrollment,
+    links (patient: $alice,
+           trial: $t1,
+           prescriber: $dr-smith,
+           medication: $m1),
+    has start-date 2026-01-01,
+    has end-date 2026-03-01;

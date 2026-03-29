@@ -1,0 +1,13 @@
+# Source: manuscript/07-typeql-deep-dive.md:213
+# Chapter: Chapter 3: TypeQL Deep Dive and Programmable TypeDB
+# Block: 12 | Type: query
+match
+
+$sender isa person;
+
+$recipient isa person;
+
+$r isa sends, links (sender: $sender, recipient: $recipient),
+  has timestamp $when;
+
+$when > 2026-01-01;

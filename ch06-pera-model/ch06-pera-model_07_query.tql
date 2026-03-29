@@ -1,0 +1,8 @@
+# Source: manuscript/06-pera-model.md:267
+# Chapter: Chapter 2: The PERA Model: Entities, Relations, and Attributes
+# Block: 7 | Type: query
+match
+  $i isa interaction;
+  $i has timestamp $t;
+  $t >= 2025-01-01T00:00:00;
+fetch { $i.* };

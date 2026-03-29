@@ -1,0 +1,15 @@
+# Source: manuscript/17-promise-graphs.md:426
+# Chapter: Chapter 13: Promise Graph Theory and TypeDB for Edge AI Agents
+# Block: 5 | Type: mixed
+define
+# Note: In TypeDB 2.x this was a rule; in 3.0, use a function or application logic.
+fun consistently-kept-promises($promise: promise) -> { promise-id }:
+  match
+    $promise has promise-id $promise-id,
+      has promise-status "declared";
+    $agent-creator isa agent;
+    $agent-witness isa agent;
+    $r isa promise-binding, links (creator: $agent-creator, target: $agent-witness),
+      has promise-id $promise-id;
+    # Application logic should count assessments and check thresholds
+  return { $promise-id };

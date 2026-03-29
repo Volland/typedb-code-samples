@@ -1,0 +1,9 @@
+# Source: manuscript/07-typeql-deep-dive.md:276
+# Chapter: Chapter 3: TypeQL Deep Dive and Programmable TypeDB
+# Block: 16 | Type: query
+match
+
+$entity isa $entity-type;
+$entity has $attr-type $attr-value;
+$attr-type sub attribute;
+select $entity, $entity-type, $attr-type, $attr-value;

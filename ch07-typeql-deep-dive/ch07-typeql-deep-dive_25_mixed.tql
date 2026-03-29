@@ -1,0 +1,26 @@
+# Source: manuscript/07-typeql-deep-dive.md:432
+# Chapter: Chapter 3: TypeQL Deep Dive and Programmable TypeDB
+# Block: 25 | Type: mixed
+define
+
+fun is-trusted($person: person) -> boolean:
+  match
+    let $active = is-active-sender($person);
+    $active == true;
+    let $reputable = has-good-reputation($person);
+    $reputable == true;
+    let $result = true;
+  return first $result;
+
+fun has-good-reputation($person: person) -> boolean:
+  match
+    not { let $complaints = has-complaints($person); $complaints == true; };
+    let $result = true;
+  return first $result;
+
+fun has-complaints($person: person) -> boolean:
+  match
+    $person isa person;
+    $rel2 isa complained-about, links (person: $person, complaint: $complaint);
+    let $result = true;
+  return first $result;

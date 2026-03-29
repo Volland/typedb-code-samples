@@ -1,0 +1,19 @@
+# Source: manuscript/16-semantic-spacetime.md:573
+# Chapter: Chapter 12: Semantic Space-Time in TypeDB: Extra Benefits of Types
+# Block: 13 | Type: query
+match
+  $root isa agent, has name $root-name;
+
+  # Direct containment
+  $c1 isa contains-edge, links (container: $root, contained: $level1);
+
+  # Level 2 containment
+  $c2 isa contains-edge, links (container: $level1, contained: $level2);
+
+  # Level 3 containment
+  $c3 isa contains-edge, links (container: $level2, contained: $level3);
+
+  # Level 4 containment
+  $c4 isa contains-edge, links (container: $level3, contained: $leaf);
+
+select $root-name, $level1, $level2, $level3, $leaf;

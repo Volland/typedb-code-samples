@@ -1,0 +1,27 @@
+# Source: manuscript/06-pera-model.md:302
+# Chapter: Chapter 2: The PERA Model: Entities, Relations, and Attributes
+# Block: 9 | Type: schema
+define
+
+entity agent,
+  owns agent-model,
+  plays conversation:agent;
+
+entity human-agent sub agent,
+  owns employee-id;
+
+entity ai-agent sub agent,
+  owns framework;
+
+entity user,
+  owns username,
+  plays conversation:user;
+
+relation conversation,
+  relates agent,
+  relates user,
+  owns transcript;
+
+attribute transcript, value string;
+attribute employee-id, value string;
+attribute framework, value string;

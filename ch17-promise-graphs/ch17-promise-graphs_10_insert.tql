@@ -1,0 +1,63 @@
+# Source: manuscript/17-promise-graphs.md:584
+# Chapter: Chapter 13: Promise Graph Theory and TypeDB for Edge AI Agents
+# Block: 10 | Type: insert
+match
+  $agent-a isa agent, has agent-id "agent:acme-translator-001";
+  $agent-b isa agent, has agent-id "agent:cloudml-lm-001";
+  $promise-validate isa promise, has promise-id "promise:acme-validate-001";
+  $promise-translate isa promise, has promise-id "promise:cloudml-translate-001";
+  $promise-report isa promise, has promise-id "promise:acme-report-001";
+insert
+  # Agent A executes validation
+  $action-validate isa action,
+    has action-id "action:acme-validate-001",
+    has action-timestamp 2026-03-28T11:05:00.000,
+    has action-type "input-validation",
+    has execution-result "success",
+    has action-notes "Validated 1024 characters, no injection patterns";
+
+  $ra1 isa action-binding, links (executor: $agent-a, promised-action: $promise-validate);
+
+  # Agent B receives request, translates
+  $action-translate isa action,
+    has action-id "action:cloudml-translate-001",
+    has action-timestamp 2026-03-28T11:05:15.000,
+    has action-type "api-call",
+    has execution-result "success",
+    has action-notes "Translated to Spanish, confidence 0.99";
+
+  $ra2 isa action-binding, links (executor: $agent-b, promised-action: $promise-translate);
+
+  # Result from Agent B's action
+  $result-translate isa result,
+    has result-id "result:cloudml-translate-001",
+    has result-timestamp 2026-03-28T11:05:16.000,
+    has result-type "translation-output",
+    has outcome-data "{\"original\": \"hello\", \"translated\": \"hola\", \"lang\": \"es\"}",
+    has success-indicator true;
+
+  $rfa isa result-from-action, links (action: $action-translate, result: $result-translate);
+
+  # Agent A assesss Agent B's promise keeping
+  $assess-translate isa assessment,
+    has assessment-id "assess:cloudml-translate-task-001",
+    has assessment-timestamp 2026-03-28T11:05:20.000,
+    has assessment-type "promise-kept",
+    has confidence 0.99,
+    has assessment-notes "Response within SLA, high confidence translation";
+
+  $ras isa assessment-binding, links (assessed-agent: $agent-b, assessed-promise: $promise-translate, witness: $agent-a),
+    has assessment-id "assess:cloudml-translate-task-001";
+
+  # Agent A reports results
+  $action-report isa action,
+    has action-id "action:acme-report-001",
+    has action-timestamp 2026-03-28T11:06:00.000,
+    has action-type "api-response",
+    has execution-result "success",
+    has action-notes "User received translation results";
+
+  $ra3 isa action-binding, links (executor: $agent-a, promised-action: $promise-report);
+
+  # Note: Task completion status update would be done separately
+  # via a match/update query.

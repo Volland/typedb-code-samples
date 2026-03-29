@@ -1,0 +1,34 @@
+# Source: manuscript/17-promise-graphs.md:386
+# Chapter: Chapter 13: Promise Graph Theory and TypeDB for Edge AI Agents
+# Block: 4 | Type: insert
+match
+  $agent-a isa agent, has agent-id "agent:acme-translator-001";
+  $agent-b isa agent, has agent-id "agent:cloudml-lm-001";
+  $promise-b2a isa promise, has promise-id "promise:cloudml-lm-translate-001";
+  $acme isa company, has company-id "comp:acme";
+  $cloudml isa company, has company-id "comp:cloudml";
+insert
+  # Assessment 1: Promise was kept
+  $assessment-1 isa assessment,
+    has assessment-id "assess:cloudml-001",
+    has assessment-timestamp 2026-03-28T10:15:32.456,
+    has assessment-type "promise-kept",
+    has confidence 0.98,
+    has assessment-notes "Response received in 2.3 seconds";
+
+  $r2 isa assessment-binding, links (assessed-agent: $agent-b, assessed-promise: $promise-b2a, witness: $agent-a),
+    has assessment-id "assess:cloudml-001";
+
+  # Assessment 2: Another successful call
+  $assessment-2 isa assessment,
+    has assessment-id "assess:cloudml-002",
+    has assessment-timestamp 2026-03-28T10:16:45.123,
+    has assessment-type "promise-kept",
+    has confidence 0.97,
+    has assessment-notes "Response received in 1.8 seconds";
+
+  $r3 isa assessment-binding, links (assessed-agent: $agent-b, assessed-promise: $promise-b2a, witness: $agent-a),
+    has assessment-id "assess:cloudml-002";
+
+  # Company-level attestation: Acme attests CloudML
+  $r4 isa attestation, links (attester: $agent-a, attesting-company: $acme, attested-company: $cloudml);

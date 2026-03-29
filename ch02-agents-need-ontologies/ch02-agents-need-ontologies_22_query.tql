@@ -1,0 +1,11 @@
+# Source: manuscript/02-agents-need-ontologies.md:648
+# Chapter: Chapter 2: Why Agents Need Ontologies
+# Block: 22 | Type: query
+# Agent query: What attestations have been completed for this shipment?
+match
+  $shipment isa shipment,
+    has shipment-id "SHP001";
+  $att isa attestation, links (shipment: $shipment, attesting-party: $attesting-party);
+  $att has quality-status $status;
+  $att has timestamp $time;
+select $attesting-party, $status, $time;

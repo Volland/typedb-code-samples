@@ -1,0 +1,269 @@
+# _setup.tql — Chapter 17: Promise Graph Theory and TypeDB for Edge AI Agents
+# Auto-generated setup providing all types needed by chapter blocks.
+#
+# Blocks 01-02 define the core schema (entities, attributes, relations).
+# Block 03 adds api-call-promise subtypes and inserts data.
+# Block 08 adds shared-task types.
+# Block 13 adds polymorphic agent/promise subtypes.
+# This file provides the superset of all types so every block can execute.
+
+define
+
+# ── Attribute types ──────────────────────────────────────────────────────────
+
+attribute agent-id, value string;
+attribute agent-name, value string;
+attribute agent-company, value string;
+attribute agent-role, value string;
+attribute company-id, value string;
+attribute company-name, value string;
+attribute promise-id, value string;
+attribute promise-type, value string;
+attribute intent-description, value string;
+attribute deadline, value datetime;
+attribute created-timestamp, value datetime;
+attribute promise-status, value string;
+attribute assessment-id, value string;
+attribute assessment-timestamp, value datetime;
+attribute assessment-type, value string;
+attribute confidence, value double;
+attribute assessment-notes, value string;
+attribute action-id, value string;
+attribute action-timestamp, value datetime;
+attribute action-type, value string;
+attribute execution-result, value string;
+attribute action-notes, value string;
+attribute decision-id, value string;
+attribute decision-timestamp, value datetime;
+attribute decision-type, value string;
+attribute reasoning-summary, value string;
+attribute trace-id, value string;
+attribute trace-timestamp, value datetime;
+attribute signal-type, value string;
+attribute signal-value, value string;
+attribute provenance, value string;
+attribute result-id, value string;
+attribute result-timestamp, value datetime;
+attribute result-type, value string;
+attribute outcome-data, value string;
+attribute success-indicator, value boolean;
+attribute session-id, value string;
+attribute session-start, value datetime;
+attribute session-end, value datetime;
+attribute session-task, value string;
+attribute reputation-id, value string;
+attribute trustworthiness-score, value double;
+attribute reliability-score, value double;
+attribute responsiveness-score, value double;
+attribute last-computed, value datetime;
+attribute context-id, value string;
+attribute context-type, value string;
+attribute context-data, value string;
+attribute api-endpoint, value string;
+attribute timeout-seconds, value integer;
+attribute retry-policy, value string;
+attribute rate-limit, value integer;
+attribute task-id, value string;
+attribute task-description, value string;
+attribute task-status, value string;
+attribute task-deadline, value datetime;
+attribute milestone-count, value integer;
+
+# ── Relation types ───────────────────────────────────────────────────────────
+
+relation promise-binding,
+  relates creator,
+  relates target,
+  owns promise-id;
+
+relation promise-chain,
+  relates predecessor,
+  relates successor;
+
+relation assessment-binding,
+  relates assessed-agent,
+  relates assessed-promise,
+  relates witness,
+  owns assessment-id;
+
+relation witness-agreement,
+  relates assessment1,
+  relates assessment2;
+
+relation action-binding,
+  relates executor,
+  relates promised-action;
+
+relation decision-binding,
+  relates decider,
+  relates assessed-promise;
+
+relation decision-chain,
+  relates predecessor,
+  relates successor;
+
+relation result-from-action,
+  relates action,
+  relates result;
+
+relation traced-to,
+  relates traced-entity,
+  relates data-source;
+
+relation session-participation,
+  relates session,
+  relates participating-agent;
+
+relation attestation,
+  relates attester,
+  relates attested-agent,
+  relates attesting-company,
+  relates attested-company;
+
+relation reputation-for,
+  relates reputation,
+  relates agent;
+
+relation task-ownership,
+  relates task,
+  relates responsible-agent;
+
+relation task-promise,
+  relates task,
+  relates dependent-promise;
+
+relation witness-role,
+  relates witness-certifier;
+
+# ── Entity types ─────────────────────────────────────────────────────────────
+
+entity agent,
+  owns agent-id @key,
+  owns agent-name,
+  owns agent-company,
+  owns company-id,
+  owns agent-role,
+  owns trustworthiness-score,
+  owns reliability-score,
+  owns responsiveness-score,
+  plays promise-binding:creator,
+  plays promise-binding:target,
+  plays assessment-binding:assessed-agent,
+  plays assessment-binding:witness,
+  plays action-binding:executor,
+  plays decision-binding:decider,
+  plays attestation:attester,
+  plays attestation:attested-agent,
+  plays session-participation:participating-agent,
+  plays reputation-for:agent,
+  plays task-ownership:responsible-agent,
+  plays witness-role:witness-certifier;
+
+entity translation-agent sub agent;
+entity validation-agent sub agent;
+entity orchestration-agent sub agent;
+
+entity company,
+  owns company-id,
+  owns company-name,
+  plays attestation:attesting-company,
+  plays attestation:attested-company;
+
+entity promise,
+  owns promise-id @key,
+  owns promise-type,
+  owns intent-description,
+  owns deadline,
+  owns created-timestamp,
+  owns promise-status,
+  plays promise-chain:predecessor,
+  plays promise-chain:successor,
+  plays assessment-binding:assessed-promise,
+  plays action-binding:promised-action,
+  plays task-promise:dependent-promise,
+  plays decision-binding:assessed-promise;
+
+entity api-call-promise sub promise,
+  owns api-endpoint,
+  owns timeout-seconds,
+  owns retry-policy;
+
+entity api-promise sub promise,
+  owns api-endpoint,
+  owns timeout-seconds,
+  owns rate-limit;
+
+entity task-coordination-promise sub promise,
+  owns task-id,
+  owns milestone-count;
+
+entity input-validation-promise sub promise;
+entity translation-promise sub promise;
+
+entity assessment,
+  owns assessment-id @key,
+  owns assessment-timestamp,
+  owns assessment-type,
+  owns confidence,
+  owns assessment-notes,
+  plays witness-agreement:assessment1,
+  plays witness-agreement:assessment2;
+
+entity action,
+  owns action-id,
+  owns action-timestamp,
+  owns action-type,
+  owns execution-result,
+  owns action-notes,
+  plays result-from-action:action;
+
+entity decision,
+  owns decision-id,
+  owns decision-timestamp,
+  owns decision-type,
+  owns reasoning-summary,
+  plays decision-chain:predecessor,
+  plays decision-chain:successor;
+
+entity data-trace,
+  owns trace-id,
+  owns trace-timestamp,
+  owns signal-type,
+  owns signal-value,
+  owns provenance;
+
+entity result,
+  owns result-id,
+  owns result-timestamp,
+  owns result-type,
+  owns outcome-data,
+  owns success-indicator,
+  plays result-from-action:result;
+
+entity session,
+  owns session-id,
+  owns session-start,
+  owns session-end,
+  owns session-task,
+  plays session-participation:session;
+
+entity reputation,
+  owns reputation-id,
+  owns trustworthiness-score,
+  owns reliability-score,
+  owns responsiveness-score,
+  owns last-computed,
+  plays reputation-for:reputation;
+
+entity context,
+  owns context-id,
+  owns context-type,
+  owns context-data;
+
+entity shared-task,
+  owns task-id,
+  owns task-description,
+  owns task-status,
+  owns task-deadline,
+  plays task-ownership:task,
+  plays task-promise:task;
